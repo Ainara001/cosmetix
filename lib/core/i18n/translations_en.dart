@@ -1540,6 +1540,8 @@ You are responsible for the accuracy of the data you provide and for keeping you
   'Отклонить': 'Dismiss',
   'Не удалось открыть фото': 'Could not open the photo',
   'Виртуальная примерка': 'Virtual try-on',
+  'Примерка': 'Try-on',
+  'Примерка макияжа': 'Makeup try-on',
   'Ищем лицо…': 'Looking for the face…',
   'Лицо не найдено. Выберите фото, где лицо хорошо видно и смотрит в камеру.':
       'No face found. Choose a photo where the face is clearly visible and looks at the camera.',
@@ -1557,6 +1559,10 @@ You are responsible for the accuracy of the data you provide and for keeping you
       'The head is turned: lips, eyelids and blush may be placed less precisely.',
   'Голова наклонена: зоны могут лечь неточно.':
       'The head is tilted: the zones may be placed less precisely.',
+  'Лицо освещено слабо: цвета макияжа на фото выйдут темнее и тусклее, чем в жизни. Лучше снимать при дневном свете.':
+      'The face is poorly lit: the makeup colours will look darker and duller than in real life. Daylight is better.',
+  'Часть кожи пересвечена: там нет цвета, и макияж на этих местах будет неточным. Уберите прямой свет или вспышку.':
+      'Part of the skin is blown out: there is no colour there, so the makeup will be inaccurate in those places. Avoid direct light or the flash.',
   'Лицо на фото маленькое: зоны состоят из малого числа точек, результат грубее.':
       'The face in the photo is small: the zones are made of few pixels, the result is rougher.',
   'На фото несколько лиц.': 'There are several faces in the photo.',

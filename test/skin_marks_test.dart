@@ -406,6 +406,9 @@ void main() {
         await open(t, size: const Size(375, 667), text: text);
         expect(t.takeException(), isNull);
         await t.scrollUntilVisible(find.byKey(const Key('feature-acne')), 200);
+        // fully into view: half under the bottom bar a tap would hit the bar
+        await t.ensureVisible(find.byKey(const Key('feature-acne')));
+        await t.pumpAndSettle();
         await t.tap(find.byKey(const Key('feature-acne')));
         await t.pump();
         expect(t.takeException(), isNull);

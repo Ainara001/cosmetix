@@ -37,12 +37,22 @@ class PreparedFace {
     RgbaImage image,
     FacePoints points, {
     int faceCount = 1,
-  }) => PreparedFace(
-    image: image,
-    points: points,
-    masks: ZoneMaskBuilder.build(points, image.width, image.height),
-    quality: FaceQuality.assess(points, image.width, count: faceCount),
-  );
+  }) {
+    final masks = ZoneMaskBuilder.build(points, image.width, image.height);
+    final light = FaceLight.measure(image, masks.skin);
+    return PreparedFace(
+      image: image,
+      points: points,
+      masks: masks,
+      quality: FaceQuality.assess(
+        points,
+        image.width,
+        count: faceCount,
+        faceP95Luma: light?.p95Luma,
+        clippedPct: light?.clippedPct,
+      ),
+    );
+  }
 
   final RgbaImage image;
   final FacePoints points;
@@ -97,4 +107,46 @@ abstract interface class MakeupBackend {
 /// evaluation tool use this to compare engines on the same photos.
 abstract interface class SyncMakeupBackend implements MakeupBackend {
   RgbaImage renderSync(MakeupRequest request);
+}
+
+/// How the face skin is lit, measured like the photo check of the skin
+/// analysis (BT.601 luma): the brightest 5% and the share blown out (250+).
+/// Measured on the skin mask (the face oval without eyes, brows and lips).
+class FaceLight {
+  const FaceLight(this.p95Luma, this.clippedPct);
+
+  final double p95Luma;
+  final double clippedPct;
+
+  /// Null when the mask has no skin pixel.
+  static FaceLight? measure(RgbaImage image, MaskPatch skin) {
+    final hist = List<int>.filled(256, 0);
+    var n = 0, clipped = 0;
+    for (var py = 0; py < skin.height; py++) {
+      for (var px = 0; px < skin.width; px++) {
+        if (skin.data[py * skin.width + px] < 0.5) continue;
+        final x = skin.x0 + px, y = skin.y0 + py;
+        if (x < 0 || y < 0 || x >= image.width || y >= image.height) continue;
+        final o = (y * image.width + x) * 4;
+        final p = image.pixels;
+        final l = (0.299 * p[o] + 0.587 * p[o + 1] + 0.114 * p[o + 2])
+            .round()
+            .clamp(0, 255);
+        hist[l]++;
+        n++;
+        if (l >= 250) clipped++;
+      }
+    }
+    if (n == 0) return null;
+    final want = (0.95 * n).ceil();
+    var acc = 0, p95 = 255;
+    for (var v = 0; v < 256; v++) {
+      acc += hist[v];
+      if (acc >= want) {
+        p95 = v;
+        break;
+      }
+    }
+    return FaceLight(p95.toDouble(), 100.0 * clipped / n);
+  }
 }
