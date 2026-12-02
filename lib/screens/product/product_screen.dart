@@ -35,6 +35,7 @@ import 'package:cosmetix/widgets/app_card.dart';
 import 'package:cosmetix/widgets/common_widgets.dart';
 import 'package:cosmetix/widgets/custom_button.dart';
 import 'package:cosmetix/widgets/page_scaffold.dart';
+import 'package:cosmetix/widgets/product_feedback_card.dart';
 import 'package:cosmetix/widgets/product_kind_card.dart';
 import 'package:cosmetix/widgets/product_mini_card.dart';
 import 'package:cosmetix/widgets/routine_issues_card.dart';
@@ -421,6 +422,7 @@ class _ProductBodyState extends State<_ProductBody> {
                       TryOnButton(productId: product.id),
                       CompareButton(productId: product.id),
                       SimilarShadesSection(productId: product.id),
+                      ProductFeedbackCard(product: product),
                       const SizedBox(height: 8),
                       _StockSummary(
                         availability: product.availability,

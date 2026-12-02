@@ -1,9 +1,11 @@
 import 'package:cosmetix/core/beauty/beauty_codes.dart';
 import 'package:cosmetix/core/beauty/color_palettes.dart';
+import 'package:cosmetix/core/colour/colour_science.dart';
 import 'package:cosmetix/models/beauty_profile.dart';
 import 'package:cosmetix/models/care_models.dart';
 import 'package:cosmetix/models/reaction_insights.dart';
 import 'package:cosmetix/repositories/care_repository.dart';
+import 'package:cosmetix/repositories/feedback_repository.dart';
 import 'package:cosmetix/models/product.dart';
 import 'package:cosmetix/models/recommendation.dart';
 import 'package:cosmetix/models/safety_models.dart';
@@ -11,6 +13,7 @@ import 'package:cosmetix/repositories/product_repository.dart';
 import 'package:cosmetix/repositories/safety_repository.dart';
 import 'package:cosmetix/repositories/user_repository.dart';
 import 'package:cosmetix/services/age_safety.dart';
+import 'package:cosmetix/services/catalog/product_classifier.dart';
 import 'package:cosmetix/services/ingredient_analyzer.dart';
 import 'package:cosmetix/services/ingredient_catalog.dart';
 
@@ -48,23 +51,43 @@ class RecommendationService {
     this._safety,
     this._users, [
     this._care,
+    this._feedback,
   ]);
 
   final ProductRepository _products;
   final SafetyRepository _safety;
   final UserRepository _users;
   final CareRepository? _care;
+  final FeedbackRepository? _feedback;
+
+  static const _classifier = ProductClassifier();
 
   Future<PersonalizationContext> loadContext(int userId) async {
     final user = await _users.getById(userId);
+    final candidates = await _products.candidates(userId);
+    // history is used only when the user agreed to it; the person's own
+    // feedback is always used (they gave it to adapt the picks)
+    final base = (user?.recoUseHistory ?? false)
+        ? await _loadHistory(userId)
+        : const PersonalHistory.empty();
+    final feedback = await _feedback?.all(userId) ?? const {};
+    final shades = feedback.isEmpty
+        ? const <int, ShadeColour>{}
+        : await _feedback!.trustedShades();
     return PersonalizationContext(
       profile: user?.beautyProfile ?? const BeautyProfile(),
       blacklist: await _safety.blacklist(userId),
-      candidates: await _products.candidates(userId),
-      // history is used only when the user agreed to it
-      history: (user?.recoUseHistory ?? false)
-          ? await _loadHistory(userId)
-          : const PersonalHistory.empty(),
+      candidates: candidates,
+      history: feedback.isEmpty
+          ? base
+          : PersonalHistory(
+              reactedProducts: base.reactedProducts,
+              ownedProductIds: base.ownedProductIds,
+              sharedRiskIngredients: base.sharedRiskIngredients,
+              feedback: feedback,
+              liked: likedOf(candidates, feedback, shades),
+              shades: shades,
+            ),
     );
   }
 
@@ -226,6 +249,7 @@ class RecommendationService {
         w.stock * stock;
     total += _adjustForPreferences(c, profile, reasons);
     total += _adjustForHistory(c, history, reasons);
+    total += _adjustForFeedback(c, history, reasons);
     if (!reasons.any((r) => r.type == MatchReasonType.gentle)) {
       reasons.add(const MatchReason(MatchReasonType.noBlacklist));
     }
@@ -359,6 +383,109 @@ class RecommendationService {
     }
     return adj;
   }
+
+  /// The products the person liked, with what the "similar" boosts compare.
+  static List<LikedProduct> likedOf(
+    Iterable<ProductCandidate> candidates,
+    Map<int, ProductFeedback> feedback, [
+    Map<int, ShadeColour> shades = const {},
+  ]) => [
+    for (final c in candidates)
+      if (feedback[c.product.id] case final f?)
+        if (f.suited == true || f.shadeLiked == true || f.wantSimilar == true)
+          LikedProduct(
+            productId: c.product.id,
+            title: '${c.product.brand} ${c.product.name}',
+            form: _formOf(c.product),
+            actives: _similarityActives(c.product),
+            shade: shades[c.product.id],
+            wantSimilar: f.wantSimilar ?? (f.suited == true),
+            shadeLiked: f.shadeLiked == true,
+          ),
+  ];
+
+  /// Classifier v2 form name, null when unknown.
+  static String? _formOf(Product p) => _classifier
+      .classify(name: p.name, category: p.category, inci: p.inci, zone: p.zone)
+      .form
+      ?.name;
+
+  /// Groups present in almost every skincare product (glycerin is in most of
+  /// the catalog's serums, toners and creams): sharing one says nothing about
+  /// two products being alike, so the "similar" boost ignores them.
+  static const _baseGroups = {'glycerin'};
+
+  static Set<String> _similarityActives(Product p) =>
+      IngredientCatalog.of(p).difference(_baseGroups);
+
+  /// Shades closer than this (CIEDE2000) count as "close to a liked shade".
+  static const likedShadeDeltaE = 10.0;
+
+  /// The person's own feedback (engineering weights, docs/adaptive-profile.md):
+  /// suited +0.10, not suited -0.30, shade disliked -0.15; a product of the
+  /// same form sharing an active with a liked one +0.08; a shade close to a
+  /// liked shade of the same kind +0.06 (trustworthy colours only). Each change
+  /// is a reason the person can read.
+  static double _adjustForFeedback(
+    ProductCandidate c,
+    PersonalHistory history,
+    List<MatchReason> reasons,
+  ) {
+    if (history.feedback.isEmpty) return 0;
+    var adj = 0.0;
+    final own = history.feedback[c.product.id];
+    if (own?.suited == true) {
+      adj += 0.10;
+      reasons.add(const MatchReason(MatchReasonType.feedbackSuited));
+    } else if (own?.suited == false) {
+      adj -= 0.30;
+      reasons.add(const MatchReason(MatchReasonType.feedbackNotSuited));
+    }
+    if (own?.shadeLiked == false) {
+      adj -= 0.15;
+      reasons.add(const MatchReason(MatchReasonType.shadeDisliked));
+    }
+    if (own?.suited == false) return adj; // no "similar" boost for it
+    final similar = history.liked.where(
+      (l) => l.productId != c.product.id && l.wantSimilar,
+    );
+    if (similar.isNotEmpty) {
+      final form = _formOf(c.product);
+      final actives = _similarityActives(c.product);
+      for (final l in similar) {
+        if (form != null && form == l.form && actives.any(l.actives.contains)) {
+          adj += 0.08;
+          reasons.add(MatchReason(MatchReasonType.similarToLiked, l.title));
+          break;
+        }
+      }
+    }
+    final shade = history.shades[c.product.id];
+    if (shade != null) {
+      for (final l in history.liked) {
+        final ls = l.shade;
+        if (l.productId == c.product.id ||
+            !l.shadeLiked ||
+            ls == null ||
+            ls.kind != shade.kind) {
+          continue;
+        }
+        if (ColourScience.deltaE2000(_lab(ls.colour), _lab(shade.colour)) <=
+            likedShadeDeltaE) {
+          adj += 0.06;
+          reasons.add(MatchReason(MatchReasonType.closeToLikedShade, l.title));
+          break;
+        }
+      }
+    }
+    return adj;
+  }
+
+  static Lab _lab(int argb) => ColourScience.fromRgb(
+    (argb >> 16) & 0xFF,
+    (argb >> 8) & 0xFF,
+    argb & 0xFF,
+  );
 
   static double _adjustForSensitivity(
     ProductCandidate c,
