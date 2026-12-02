@@ -2,6 +2,7 @@ import 'package:sqflite/sqflite.dart';
 
 import 'package:cosmetix/database/catalog_data.dart';
 import 'package:cosmetix/database/catalog_structure_data.dart';
+import 'package:cosmetix/database/foundation_shade_data.dart';
 import 'package:cosmetix/database/store_data.dart';
 
 import 'package:cosmetix/core/utils/password_hasher.dart';
@@ -80,6 +81,7 @@ class SeedData {
 
     await applyTryOn(db, catalog);
     await applyCatalogStructure(db, catalog);
+    await applyFoundationShades(db, catalog);
     await insertUserDefaults(db, 1, demo: true);
     await _insertReviews(db, now);
   }
@@ -422,6 +424,65 @@ class SeedData {
           'product_id': id,
           'position': pos,
           'colour_status': PanColourStatus.missing,
+        }, conflictAlgorithm: ConflictAlgorithm.ignore);
+      }
+    }
+    await batch.commit(noResult: true);
+  }
+
+  /// Migration step (DB v20): complexion products and their shades from
+  /// `assets/catalog/foundation_shades.json`. Safe to run again: the product
+  /// facts are rewritten; a shade is only ADDED when missing, so a colour that
+  /// was measured and stored later is never overwritten.
+  static Future<void> applyFoundationShades(
+    DatabaseExecutor db, [
+    CatalogData? from,
+    FoundationShadeData? shades,
+  ]) async {
+    final catalog = from ?? await CatalogData.load();
+    final data = shades ?? await FoundationShadeData.load();
+    data.validateAgainst(catalog);
+    final ids = {
+      for (final r in await db.query(
+        'products',
+        columns: ['id', 'brand', 'name'],
+      ))
+        '${r['brand']}|${r['name']}': r['id']! as int,
+    };
+    final batch = db.batch();
+    for (final p in data.products) {
+      final id = ids[p.productKey];
+      if (id == null) continue; // a fresh install fills it after the products
+      batch.insert('complexion_products', {
+        'product_id': id,
+        'type': p.type,
+        'coverage': p.coverage,
+        'finish': p.finish,
+        'spf': p.spf,
+        'source_url': p.sourceUrl,
+        'checked_at': p.checkedAt,
+        'confidence': p.confidence,
+        'note': p.note,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+      for (final s in p.shades) {
+        batch.insert('foundation_shades', {
+          'product_id': id,
+          'shade_code': s.code,
+          'shade_name': s.name,
+          'colour': s.rgb,
+          'lab_l': s.labL,
+          'lab_a': s.labA,
+          'lab_b': s.labB,
+          'colour_status': s.colourStatus,
+          'colour_source': s.colourSource,
+          'measurement_ref': s.measurementRef,
+          'undertone': s.undertone,
+          'undertone_source': s.undertoneSource,
+          'depth_label': s.depthLabel,
+          'source_url': s.sourceUrl,
+          'checked_at': s.checkedAt,
+          'confidence': s.confidence,
+          'note': s.note,
         }, conflictAlgorithm: ConflictAlgorithm.ignore);
       }
     }

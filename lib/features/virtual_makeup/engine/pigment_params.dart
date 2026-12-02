@@ -7,6 +7,9 @@ import '../domain/makeup_look.dart';
 /// it overrides these (see `ZoneLook.opacity`).
 class PigmentParams {
   const PigmentParams({
+    this.foundationOpacity = 0.6,
+    this.foundationEvening = 0.5,
+    this.foundationChromaFloor = 12.0,
     this.lipsOpacity = 0.9,
     this.eyeshadowOpacity = 0.9,
     this.blushOpacity = 0.6,
@@ -92,11 +95,31 @@ class PigmentParams {
   final double lipsChromaFloor;
   final double skinChromaFloor;
 
-  double chromaFloorOf(MakeupZone zone) =>
-      zone == MakeupZone.lips ? lipsChromaFloor : skinChromaFloor;
+  double chromaFloorOf(MakeupZone zone) => switch (zone) {
+    MakeupZone.lips => lipsChromaFloor,
+    // a foundation covers acne, redness and spots: they are skin and must take
+    // it, so the gate tolerates a much larger spread of colour; hair and the
+    // background still differ in lightness and colour together
+    MakeupZone.foundation => foundationChromaFloor,
+    _ => skinChromaFloor,
+  };
+
+  final double foundationChromaFloor;
 
   double colourTextureOf(MakeupZone zone) =>
       zone == MakeupZone.lips ? lipsColourTexture : 1.0;
+
+  /// A foundation evens out COLOUR differences (redness, spots) in proportion
+  /// to its coverage: at opacity a the part of a pixel's colour that differs
+  /// from the skin's typical colour keeps 1 - [foundationEvening] * a of its
+  /// strength. Lightness differences (pores, relief, freckles' darkness) are
+  /// not touched: the texture stays. An engineering choice, see
+  /// docs/foundation-tryon.md.
+  double foundationColourTexture(double opacity) =>
+      1 - foundationEvening * opacity.clamp(0.0, 1.0);
+
+  final double foundationOpacity;
+  final double foundationEvening;
 
   /// Pixels much paler than the zone's typical colour (the rim of the lips, where
   /// they blend into the skin; a reflection): from [paleStart] to [paleEnd] times
@@ -115,6 +138,7 @@ class PigmentParams {
   final double highlightKeep;
 
   double opacityOf(MakeupZone zone) => switch (zone) {
+    MakeupZone.foundation => foundationOpacity,
     MakeupZone.lips => lipsOpacity,
     MakeupZone.eyeshadow => eyeshadowOpacity,
     MakeupZone.blush => blushOpacity,

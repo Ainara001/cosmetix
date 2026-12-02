@@ -50,6 +50,7 @@ class PreparedFace {
   final FaceQuality quality;
 
   MaskPatch maskOf(MakeupZone zone) => switch (zone) {
+    MakeupZone.foundation => masks.foundation ?? MaskPatch(0, 0, 0, 0),
     MakeupZone.lips => masks.lips,
     MakeupZone.eyeshadow => masks.eyeshadow,
     MakeupZone.blush => masks.blush,

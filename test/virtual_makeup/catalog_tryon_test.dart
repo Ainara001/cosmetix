@@ -419,7 +419,13 @@ void main() {
       await reveal(t, find.byKey(const Key('vm-zone-lips')));
       expect(find.byKey(const Key('vm-zone-lips')), findsOneWidget);
       expect(find.byKey(const Key('vm-selected-lips')), findsNothing);
-      await reveal(t, find.byKey(const Key('vm-colour-mode')));
+      // the mode bar is ABOVE the zone controls (the tone control came first)
+      await t.scrollUntilVisible(
+        find.byKey(const Key('vm-colour-mode')),
+        -150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pump();
       await t.tap(find.text('Каталог').first);
       await t.pump();
       await settle(t, find.byKey(const Key('vm-selected-lips')));

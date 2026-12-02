@@ -15,7 +15,7 @@ class DatabaseHelper {
   static const dbName = 'cosmetix.db';
 
   /// Increase this number and extend [_onUpgrade] when the schema changes.
-  static const dbVersion = 19;
+  static const dbVersion = 21;
 
   final String? path;
   Database? _db;
@@ -200,7 +200,76 @@ class DatabaseHelper {
     19: (db) async {
       await db.execute(_schemaV19);
     },
+    // complexion products (foundation, cushion, BB, CC, concealer) and their
+    // shades with the source of every fact. New tables only; user data is not
+    // touched.
+    20: (db) async {
+      for (final sql in _schemaV20) {
+        await db.execute(sql);
+      }
+      await SeedData.applyFoundationShades(db);
+    },
+    // the skin colour measured on the phone from the person's last reliable
+    // photo (CIELAB median of the face zones) and when: only numbers, the
+    // photo itself is never stored. Columns added, nothing else touched.
+    21: (db) async {
+      await _addColumn(db, 'users', 'skin_lab_l', 'REAL');
+      await _addColumn(db, 'users', 'skin_lab_a', 'REAL');
+      await _addColumn(db, 'users', 'skin_lab_b', 'REAL');
+      await _addColumn(db, 'users', 'skin_lab_at', 'INTEGER');
+    },
   };
+
+  static const _schemaV20 = [
+    '''
+CREATE TABLE IF NOT EXISTS complexion_products (
+  product_id INTEGER PRIMARY KEY REFERENCES products(id) ON DELETE CASCADE,
+  type TEXT NOT NULL CHECK (type IN
+    ('foundation', 'cushion', 'bb', 'cc', 'concealer')),
+  coverage TEXT CHECK (coverage IS NULL OR coverage IN
+    ('sheer', 'light', 'medium', 'full')),
+  finish TEXT CHECK (finish IS NULL OR finish IN ('matte', 'natural', 'radiant')),
+  spf TEXT,
+  source_url TEXT NOT NULL,
+  checked_at TEXT,
+  confidence TEXT NOT NULL CHECK (confidence IN
+    ('official_page', 'official_page_unchecked', 'third_party', 'unconfirmed')),
+  note TEXT
+)''',
+    '''
+CREATE TABLE IF NOT EXISTS foundation_shades (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  shade_code TEXT NOT NULL,
+  shade_name TEXT,
+  colour INTEGER CHECK (colour IS NULL OR
+    (colour >= 4278190080 AND colour <= 4294967295)),
+  lab_l REAL CHECK (lab_l IS NULL OR (lab_l BETWEEN 0 AND 100)),
+  lab_a REAL,
+  lab_b REAL,
+  colour_status TEXT NOT NULL DEFAULT 'missing' CHECK (colour_status IN
+    ('missing', 'manufacturer_swatch', 'measured_swatch')),
+  colour_source TEXT,
+  measurement_ref TEXT,
+  undertone TEXT CHECK (undertone IS NULL OR undertone IN
+    ('cool', 'neutral', 'warm', 'olive')),
+  undertone_source TEXT,
+  depth_label TEXT,
+  source_url TEXT NOT NULL,
+  checked_at TEXT,
+  confidence TEXT NOT NULL CHECK (confidence IN
+    ('official_page', 'official_page_unchecked', 'third_party', 'unconfirmed')),
+  note TEXT,
+  UNIQUE (product_id, shade_code),
+  CHECK ((colour IS NULL AND lab_l IS NULL) = (colour_status = 'missing')),
+  CHECK (colour_status = 'missing' OR colour_source IS NOT NULL),
+  CHECK (colour_status <> 'measured_swatch' OR
+    (measurement_ref IS NOT NULL AND lab_l IS NOT NULL)),
+  CHECK ((lab_l IS NULL) = (lab_a IS NULL) AND (lab_l IS NULL) = (lab_b IS NULL)),
+  CHECK (undertone IS NULL OR undertone_source IS NOT NULL)
+)''',
+    'CREATE INDEX IF NOT EXISTS idx_foundation_shades_product ON foundation_shades(product_id)',
+  ];
 
   static const _schemaV19 = '''
 CREATE TABLE IF NOT EXISTS skin_zone_marks (

@@ -266,4 +266,56 @@ class UserRepository {
       [bonus, id],
     );
   }
+
+  /// Stores the skin colour estimated from a photo (CIELAB), never the photo.
+  Future<void> saveSkinColour(int id, double l, double a, double b) async {
+    final db = await _helper.database;
+    await db.update(
+      'users',
+      {
+        'skin_lab_l': l,
+        'skin_lab_a': a,
+        'skin_lab_b': b,
+        'skin_lab_at': DateTime.now().millisecondsSinceEpoch,
+      },
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  /// The last stored skin colour, or null.
+  Future<({double l, double a, double b, DateTime at})?> skinColour(
+    int id,
+  ) async {
+    final db = await _helper.database;
+    final r = await db.query(
+      'users',
+      columns: ['skin_lab_l', 'skin_lab_a', 'skin_lab_b', 'skin_lab_at'],
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    if (r.isEmpty || r.first['skin_lab_l'] == null) return null;
+    final m = r.first;
+    return (
+      l: (m['skin_lab_l']! as num).toDouble(),
+      a: (m['skin_lab_a']! as num).toDouble(),
+      b: (m['skin_lab_b']! as num).toDouble(),
+      at: DateTime.fromMillisecondsSinceEpoch(m['skin_lab_at']! as int),
+    );
+  }
+
+  Future<void> forgetSkinColour(int id) async {
+    final db = await _helper.database;
+    await db.update(
+      'users',
+      {
+        'skin_lab_l': null,
+        'skin_lab_a': null,
+        'skin_lab_b': null,
+        'skin_lab_at': null,
+      },
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
 }

@@ -161,5 +161,13 @@ void main() {
     expect(find.byKey(const Key('vm-disclaimer')), findsOneWidget);
     expect(find.byKey(const Key('vm-picker')), findsOneWidget);
     expect(AppRoutes.virtualMakeup, '/virtual-makeup');
+    // let the catalog's background queries (personalization) finish before
+    // the test ends: under a loaded full run they were still pending
+    for (var i = 0; i < 10; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await t.pump(const Duration(milliseconds: 50));
+    }
   });
 }

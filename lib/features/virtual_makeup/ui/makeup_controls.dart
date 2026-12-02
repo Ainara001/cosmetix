@@ -9,6 +9,16 @@ import '../domain/makeup_look.dart';
 import 'makeup_palettes.dart';
 
 /// One zone: on/off, colour and intensity.
+/// Coverage of a foundation as the opacity of its pigment layer: an
+/// engineering scale until the opacity of real shades is measured.
+const coverages = [
+  ('Прозрачное', 0.3),
+  ('Лёгкое', 0.45),
+  ('Среднее', 0.6),
+  ('Плотное', 0.8),
+];
+const defaultFoundationOpacity = 0.6;
+
 class ZoneControl extends StatelessWidget {
   const ZoneControl({
     super.key,
@@ -87,6 +97,29 @@ class ZoneControl extends StatelessWidget {
                     value: look.intensity,
                     onChanged: (v) => onChanged(look.copyWith(intensity: v)),
                   ),
+                  if (zone == MakeupZone.foundation) ...[
+                    Text(
+                      tr('Покрытие'),
+                      style: AppTextStyles.small.copyWith(color: pal.subtext),
+                    ),
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final (label, opacity) in coverages)
+                          ChoiceChip(
+                            key: Key('vm-coverage-$label'),
+                            label: Text(tr(label)),
+                            selected:
+                                (look.opacity ?? defaultFoundationOpacity) ==
+                                opacity,
+                            onSelected: (_) =>
+                                onChanged(look.copyWith(opacity: opacity)),
+                          ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),

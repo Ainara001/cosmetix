@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
+import 'package:cosmetix/core/beauty/beauty_codes.dart';
 import 'package:cosmetix/core/i18n/tr.dart';
 import 'package:cosmetix/core/theme/app_colors.dart';
 import 'package:cosmetix/core/theme/app_text_styles.dart';
@@ -62,6 +63,10 @@ class _BeautyPhotoScreenState extends State<BeautyPhotoScreen> {
 
   /// Why the local check refused (or warned about) the photo.
   List<PhotoIssue> _issues = const [];
+
+  /// The skin tone measured on the phone from the checked photo (ITA°), or
+  /// null when the estimate was not reliable.
+  SkinTone? _measuredTone;
   bool _saving = false;
 
   @override
@@ -178,6 +183,17 @@ class _BeautyPhotoScreenState extends State<BeautyPhotoScreen> {
       );
     }
     if (!mounted) return;
+    _measuredTone = checked.skinColour?.skinTone;
+    final colour = checked.skinColour;
+    final lab = colour != null && colour.reliable ? colour.overall : null;
+    if (lab != null) {
+      // only three numbers stay on the phone (for the shade matching); the
+      // photo itself is never stored
+      try {
+        await context.read<AuthProvider>().saveSkinColour(lab.l, lab.a, lab.b);
+      } catch (_) {}
+      if (!mounted) return;
+    }
     if (!checked.verdict.accepted) {
       _discardPhoto();
       setState(() {
@@ -286,6 +302,7 @@ class _BeautyPhotoScreenState extends State<BeautyPhotoScreen> {
       skinType: a.skinType,
       concerns: a.concerns,
       vision: vision,
+      measuredTone: _measuredTone,
     );
     final p = merged.profile;
     if (p.colorType == null) {

@@ -199,6 +199,21 @@ class CareSelectionService {
   };
 
   /// Every care function that applies to this need, in a stable order.
+  /// When to see a dermatologist instead of only picking care: the public
+  /// guidance of the American Academy of Dermatology, "How to treat different
+  /// types of acne" (https://www.aad.org/public/diseases/acne/diy/types-breakouts):
+  /// no result after six to eight weeks of treatment, and nodules or cysts,
+  /// which need a dermatologist (and leave scars). Russian source strings.
+  static List<String> doctorAdvice(CareNeed need) => [
+    if (need.concerns.contains(SkinConcern.acne)) ...[
+      'Если за 6–8 недель ухода результата нет, обратитесь к дерматологу.',
+      'Глубокие болезненные узлы и кисты лечит дерматолог, и чем раньше, тем меньше рубцов: уход из каталога их не заменяет.',
+    ],
+  ];
+
+  static const doctorAdviceSource =
+      'American Academy of Dermatology: How to treat different types of acne';
+
   static List<CareFunction> functionsOf(CareNeed need) {
     final f = <CareFunction>[];
     if (need.skinType != null) {

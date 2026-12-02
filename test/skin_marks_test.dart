@@ -85,7 +85,7 @@ void main() {
     tearDown(() => helper.close());
 
     test('the schema is at version 19 with the marks table', () async {
-      expect(DatabaseHelper.dbVersion, 19);
+      expect(DatabaseHelper.dbVersion, 21);
       final db = await helper.database;
       final cols = await db.rawQuery('PRAGMA table_info(skin_zone_marks)');
       expect(
@@ -178,7 +178,7 @@ void main() {
     final v19 = DatabaseHelper(path: path);
     final db = await v19.database;
     addTearDown(v19.close);
-    expect(await db.getVersion(), 19);
+    expect(await db.getVersion(), DatabaseHelper.dbVersion);
     expect((await db.query('users')).length, users);
     await SkinMarksRepository(
       v19,
@@ -335,6 +335,7 @@ void main() {
               FacePoints(meanFace(const Offset(300, 380), 320)),
               imageSize: const Size(600, 800),
             ),
+            redder: const <FaceZone>[],
           ),
         );
         await t.tap(find.text('Отметить на своём фото'));
@@ -351,6 +352,52 @@ void main() {
         await t.tap(find.text('Вернуться к схеме'));
         await t.pump();
         expect(find.text('Отметить на своём фото'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'a redder zone on the photo is suggested; marked only after a tap',
+      (t) async {
+        final img = await t.runAsync(() async {
+          final r = ui.PictureRecorder();
+          Canvas(r).drawColor(const Color(0xFFC8A890), BlendMode.src);
+          return r.endRecording().toImage(600, 800);
+        });
+        await open(
+          t,
+          pick: () async => Uint8List(4),
+          locate: (_) async => (
+            image: img!,
+            face: FaceGeometry(
+              FacePoints(meanFace(const Offset(300, 380), 320)),
+              imageSize: const Size(600, 800),
+            ),
+            redder: const [FaceZone.cheekRight],
+          ),
+        );
+        await t.tap(find.text('Отметить на своём фото'));
+        for (var i = 0; i < 4; i++) {
+          await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 30)),
+          );
+          await t.pump(const Duration(milliseconds: 50));
+        }
+        expect(find.byKey(const Key('redness-hint')), findsOneWidget);
+        expect(find.textContaining('Правая щека'), findsWidgets);
+        // nothing is marked by the hint itself
+        await t.tap(find.text('Правая щека').last);
+        await t.pump();
+        final chip = find.byKey(const Key('feature-redness'));
+        await t.scrollUntilVisible(chip, 200);
+        expect(t.widget<FilterChip>(chip).selected, isFalse);
+        await t.scrollUntilVisible(
+          find.byKey(const Key('redness-hint-mark')),
+          -200,
+        );
+        await t.tap(find.byKey(const Key('redness-hint-mark')));
+        await t.pump();
+        await t.scrollUntilVisible(chip, 200);
+        expect(t.widget<FilterChip>(chip).selected, isTrue);
       },
     );
 

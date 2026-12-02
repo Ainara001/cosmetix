@@ -151,6 +151,13 @@ class _CareScreenState extends State<CareScreen> {
             onPressed: () =>
                 Navigator.pushNamed(context, AppRoutes.careSelection),
           ),
+          const SizedBox(height: 8),
+          CustomButton(
+            label: tr('Подбор тона'),
+            icon: Icons.palette_outlined,
+            outlined: true,
+            onPressed: () => Navigator.pushNamed(context, AppRoutes.shadeMatch),
+          ),
           const SizedBox(height: 16),
           Text(
             _period == CarePeriod.morning
