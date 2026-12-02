@@ -50,6 +50,8 @@ void main() {
           )).single['id']!
           as int);
 
+  final now = DateTime(2026, 12, 2);
+
   Future<Recommendation?> recOf(int id) async {
     final ctx = await reco.loadContext(1);
     final all = RecommendationService.rank(
@@ -57,6 +59,7 @@ void main() {
       profile: ctx.profile,
       blacklist: ctx.blacklist,
       history: ctx.history,
+      now: now, // fixed: the newness part of the score depends on the time
     );
     return all.where((r) => r.product.id == id).firstOrNull;
   }
