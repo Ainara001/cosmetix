@@ -9,6 +9,7 @@ import 'package:cosmetix/database/database_helper.dart';
 import 'package:cosmetix/providers/auth_provider.dart';
 import 'package:cosmetix/providers/cart_provider.dart';
 import 'package:cosmetix/providers/catalog_provider.dart';
+import 'package:cosmetix/providers/compare_provider.dart';
 import 'package:cosmetix/services/shade_matching/shade_matcher.dart';
 import 'package:cosmetix/repositories/foundation_shade_repository.dart';
 import 'package:cosmetix/core/colour/colour_science.dart';
@@ -264,6 +265,7 @@ class _CosmetixAppState extends State<CosmetixApp> {
               ),
             ),
             ChangeNotifierProvider(create: (_) => NavProvider()),
+            ChangeNotifierProvider(create: (_) => CompareProvider()),
             ChangeNotifierProvider<CatalogProvider>.value(
               value: _catalogProvider,
             ),
