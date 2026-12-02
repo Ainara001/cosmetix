@@ -239,6 +239,7 @@ test('admin API protection', { skip: SKIP }, async (t) => {
         'PATCH /admin/api/products/:id',
         'POST /admin/api/login',
         'POST /admin/api/logout',
+        'POST /admin/api/offers/import',
         'PUT /admin/api/offers',
       ],
     );

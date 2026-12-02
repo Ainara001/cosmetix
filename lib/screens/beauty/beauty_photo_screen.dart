@@ -554,13 +554,31 @@ class _BeautyPhotoScreenState extends State<BeautyPhotoScreen> {
           style: AppTextStyles.small.copyWith(color: pal.subtext),
         ),
         const SizedBox(height: 20),
+        // the year is the only thing missing: let the person give it here, and
+        // come back to the photo step, instead of a dead end
+        if (ai.ageUnknown) ...[
+          CustomButton(
+            key: const Key('photo-age-give-year'),
+            label: tr('Указать год рождения'),
+            onPressed: () async {
+              await Navigator.pushNamed(context, AppRoutes.editProfile);
+              if (mounted) setState(() {});
+            },
+          ),
+          const SizedBox(height: 10),
+        ],
         if (_needsPhoto)
           CustomButton(
+            outlined: ai.ageUnknown,
             label: tr('Вернуться к вопросам'),
             onPressed: _backToQuestions,
           )
         else
-          CustomButton(label: tr('Продолжить без фото'), onPressed: _skip),
+          CustomButton(
+            outlined: ai.ageUnknown,
+            label: tr('Продолжить без фото'),
+            onPressed: _skip,
+          ),
       ],
     );
   }

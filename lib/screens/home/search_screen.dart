@@ -167,11 +167,16 @@ class _SearchScreenState extends State<SearchScreen> {
                       children: [
                         Icon(c.$2, color: context.pal.accent, size: 28),
                         const SizedBox(height: 6),
-                        Text(
-                          tr(c.$1),
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          style: AppTextStyles.caption,
+                        // a small phone: the tile is short, the label shrinks
+                        // instead of overflowing it
+                        Flexible(
+                          child: Text(
+                            tr(c.$1),
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.caption,
+                          ),
                         ),
                       ],
                     ),

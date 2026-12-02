@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cosmetix/routes/app_routes.dart';
 import 'package:provider/provider.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -33,7 +34,11 @@ void main() {
     concerns: {SkinConcern.dryness},
   );
 
-  Future<void> open(WidgetTester t, int? age) async {
+  // the age can change while the screen is open (the year is given in the profile)
+  int? age;
+
+  Future<void> open(WidgetTester t, int? startAge) async {
+    age = startAge;
     t.view.physicalSize = const Size(1080, 4200);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
@@ -45,6 +50,7 @@ void main() {
     );
     ai.status = AiStatus.online; // no network in this test
     ai.ageSource = () => age;
+    addTearDown(() => age = null);
     ai.photoAnalysis =
         true; // the server accepts photos: only the age is tested
     await t.pumpWidget(
@@ -59,6 +65,17 @@ void main() {
         child: MaterialApp(
           theme: AppTheme.light(),
           home: const BeautyPhotoScreen(args: args),
+          routes: {
+            AppRoutes.editProfile: (ctx) => Scaffold(
+              body: TextButton(
+                onPressed: () {
+                  age = 30; // the person saved a year of birth
+                  Navigator.of(ctx).pop();
+                },
+                child: const Text('PROFILE'),
+              ),
+            ),
+          },
         ),
       ),
     );
@@ -86,5 +103,24 @@ void main() {
     await open(t, 30);
     expect(find.text('Анализ по фото доступен с 18 лет'), findsNothing);
     expect(find.text('Сделать фото', skipOffstage: false), findsOneWidget);
+  });
+
+  testWidgets('an unknown age can give the year right from the photo step', (
+    t,
+  ) async {
+    await open(t, null);
+    expect(find.byKey(const Key('photo-age-give-year')), findsOneWidget);
+    await t.tap(find.byKey(const Key('photo-age-give-year')));
+    await t.pumpAndSettle();
+    await t.tap(find.text('PROFILE'));
+    await t.pumpAndSettle();
+    // back on the photo step, now open
+    expect(find.text('Анализ по фото доступен с 18 лет'), findsNothing);
+    expect(find.text('Сделать фото', skipOffstage: false), findsOneWidget);
+  });
+
+  testWidgets('a minor gets no button to change the year', (t) async {
+    await open(t, 16);
+    expect(find.byKey(const Key('photo-age-give-year')), findsNothing);
   });
 }

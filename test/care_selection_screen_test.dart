@@ -195,4 +195,38 @@ void main() {
       isFalse,
     );
   });
+
+  testWidgets('a small screen: the keyboard closes and the results scroll into view', (
+    t,
+  ) async {
+    await pump(t, [
+      _p(1, 'Water, Niacinamide, Salicylic Acid', price: 4500, name: 'Сыворотка'),
+    ], height: 1700);
+
+    final list = find.byType(Scrollable).first;
+    await t.scrollUntilVisible(find.byType(TextField), 200, scrollable: list);
+    await t.tap(find.byType(TextField));
+    await t.enterText(find.byType(TextField), '10000');
+    await t.scrollUntilVisible(find.text('Подобрать'), 200, scrollable: list);
+    await t.tap(find.text('Подобрать'));
+    await t.pumpAndSettle();
+
+    // the keyboard (text focus) is gone
+    expect(FocusManager.instance.primaryFocus?.debugLabel, isNot('EditableText'));
+    // the first result line is on the screen, not below it
+    final top = t.getTopLeft(find.textContaining('Найдено товаров')).dy;
+    expect(top, lessThan(1700 / 3));
+    expect(top, greaterThanOrEqualTo(0));
+  });
+
+  testWidgets('the search key of the keyboard runs the selection', (t) async {
+    await pump(t, [
+      _p(1, 'Water, Niacinamide, Salicylic Acid', price: 4500, name: 'Сыворотка'),
+    ]);
+    await t.ensureVisible(find.byType(TextField));
+    await t.enterText(find.byType(TextField), '10000');
+    await t.testTextInput.receiveAction(TextInputAction.search);
+    await t.pumpAndSettle();
+    expect(find.textContaining('Найдено товаров'), findsOneWidget);
+  });
 }

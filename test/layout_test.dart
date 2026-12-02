@@ -117,4 +117,21 @@ void main() {
       await settle(t);
     });
   }
+
+  testWidgets('the search screen fits a 320x568 phone (iPhone SE 1st gen)', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(320 * 2, 568 * 2);
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    final helper = DatabaseHelper(path: inMemoryDatabasePath);
+    addTearDown(() => t.runAsync(helper.close));
+    await t.runAsync(() => UserRepository(helper).setCurrentUser(1));
+    await t.pumpWidget(CosmetixApp(helper: helper));
+    await pumpUntil(t, find.text('Кабинет'));
+    await settle(t);
+    t.state<NavigatorState>(find.byType(Navigator).first)
+        .pushNamed(AppRoutes.search);
+    await settle(t); // an overflow would throw here
+  });
 }
