@@ -1937,4 +1937,8 @@ You are responsible for the accuracy of the data you provide and for keeping you
   'Цена не подтверждена: {p}. Сравнить цены нельзя.': 'Price not confirmed: {p}. Prices cannot be compared.',
   '{p} дешевле всех: на {d} ₸ меньше самого дорогого.': '{p} is the cheapest: {d} ₸ less than the most expensive.',
   'По вашему профилю приложение ставит выше {p} ({a}% против {b}%).': 'For your profile the app ranks {p} higher ({a}% vs {b}%).',
+  'Товаров с проверенной ценой пока нет.': 'No products with a verified price yet.',
+  'Подходят по составу, цена не подтверждена: {n}': 'Fit by ingredients, price not confirmed: {n}',
+  'Проверенной цены нет, поэтому уложиться в бюджет или нет, сказать нельзя. Цену уточните в магазине.': 'There is no verified price, so whether it fits the budget cannot be said. Check the price in the shop.',
+  'Не средство ухода за кожей': 'Not a skin care product',
 };
