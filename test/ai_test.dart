@@ -25,6 +25,7 @@ import 'package:cosmetix/services/ai/recommendation_refiner.dart';
 import 'package:cosmetix/services/ai/vision_analyzer.dart';
 import 'package:cosmetix/models/product.dart';
 import 'package:cosmetix/services/assistant_service.dart';
+import 'package:cosmetix/core/colour/colour_science.dart';
 import 'package:cosmetix/services/recommendation_service.dart';
 
 /// A tiny fake Cosmetix AI proxy on the loopback interface.
@@ -725,7 +726,131 @@ void main() {
       },
     );
 
-        test('the catalog is capped to save tokens', () async {
+    group('complexion shades in the chat', () {
+      ShadeContext ctxWith({bool skin = true}) => ShadeContext(
+        skin: skin ? const Lab(66.1, 11.2, 17.3) : null,
+        skinAt: skin ? DateTime(2026, 12, 1) : null,
+        matches: const [],
+        notCompared: 2,
+      );
+
+      test(
+        'a shade question with consent sends only the app numbers',
+        () async {
+          var calls = 0;
+          final b = AssistantService(
+            RecommendationService(
+              ProductRepository(h),
+              SafetyRepository(h),
+              UserRepository(h),
+            ),
+            client,
+            shades: (_) async {
+              calls++;
+              return ctxWith();
+            },
+          );
+          fake.chatAnswer = 'ok';
+          await b.reply(
+            userId: 1,
+            text: 'Какой тональный подойдёт к моему тону кожи?',
+            history: const [],
+            shareProfile: true,
+          );
+          expect(calls, 1);
+          final system = fake.requests.last['system']! as String;
+          expect(system, contains('COMPLEXION SHADES'));
+          expect(system, contains('L* 66.1, a* 11.2, b* 17.3'));
+          expect(system, contains('not calibrated'));
+          expect(system, contains('never state a skin colour'));
+          expect(system, contains('2 catalog shade(s) not compared'));
+          expect(system, contains('no shade with a measured colour'));
+        },
+      );
+
+      test(
+        'without consent or off topic, nothing about the skin colour is sent',
+        () async {
+          var calls = 0;
+          final b = AssistantService(
+            RecommendationService(
+              ProductRepository(h),
+              SafetyRepository(h),
+              UserRepository(h),
+            ),
+            client,
+            shades: (_) async {
+              calls++;
+              return ctxWith();
+            },
+          );
+          fake.chatAnswer = 'ok';
+          await b.reply(
+            userId: 1,
+            text: 'Какой тональный крем подойдёт?',
+            history: const [],
+          );
+          await b.reply(
+            userId: 1,
+            text: 'Как использовать сыворотку с ниацинамидом?',
+            history: const [],
+            shareProfile: true,
+          );
+          expect(calls, 0);
+          for (final r in fake.requests) {
+            expect(r['system'], isNot(contains('COMPLEXION SHADES')));
+          }
+        },
+      );
+
+      test(
+        'in a shade question a complexion product loses its catalog fits',
+        () async {
+          final ctx = await RecommendationService(
+            ProductRepository(h),
+            SafetyRepository(h),
+            UserRepository(h),
+          ).loadContext(1);
+          final cushion = ctx.candidates.firstWhere(
+            (c) => c.product.name == 'Magic Cushion Moist Up',
+          );
+          final shades = ShadeContext(
+            skin: const Lab(64, 10.5, 18),
+            skinAt: null,
+            matches: const [],
+            notCompared: 2,
+            complexionIds: {cushion.product.id},
+          );
+          String lineOf(String system) => system
+              .split('\n')
+              .firstWhere(
+                (l) =>
+                    l.contains('[#${cushion.product.id}]') &&
+                    l.contains('Magic Cushion'),
+              );
+          final withShades = AssistantService.buildSystemPrompt(
+            ctx: ctx,
+            question: 'Какой тон кушона?',
+            language: 'Russian',
+            shades: shades,
+          );
+          expect(
+            lineOf(withShades),
+            contains('shade match only from COMPLEXION SHADES'),
+          );
+          expect(lineOf(withShades), isNot(contains('fits:')));
+          expect(withShades, contains('NOT a colour match'));
+        },
+      );
+
+      test('no skin estimate: the model is told the photo test is needed', () {
+        final text = AssistantService.shadeLines(ctxWith(skin: false));
+        expect(text, contains('beauty test with a photo is needed'));
+        expect(text, isNot(contains('L*')));
+      });
+    });
+
+    test('the catalog is capped to save tokens', () async {
       final ctx = await RecommendationService(
         ProductRepository(h),
         SafetyRepository(h),

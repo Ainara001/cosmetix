@@ -104,24 +104,15 @@ class _ShadeMatchScreenState extends State<ShadeMatchScreen> {
     } on ProviderNotFoundException {
       catalog = null;
     }
-    final candidates = <ShadeCandidate>[];
-    for (final info in _complexion) {
-      final p = catalog?.byId(info.productId);
-      for (final s in info.shades) {
-        candidates.add(
-          ShadeCandidate(
-            productId: info.productId,
-            productName: p == null
-                ? '#${info.productId}'
-                : '${p.brand} ${p.name}',
-            price: p?.price ?? 0,
-            blacklisted: catalog?.isBlacklisted(info.productId) ?? false,
-            info: info,
-            shade: s,
-          ),
-        );
-      }
-    }
+    final candidates = shadeCandidates(
+      _complexion,
+      nameOf: (id) {
+        final p = catalog?.byId(id);
+        return p == null ? '#$id' : '${p.brand} ${p.name}';
+      },
+      priceOf: (id) => catalog?.byId(id)?.price ?? 0,
+      blacklisted: (id) => catalog?.isBlacklisted(id) ?? false,
+    );
     setState(() {
       _result = ShadeMatcher.match(
         ShadeNeed(

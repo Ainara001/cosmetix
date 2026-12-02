@@ -170,3 +170,24 @@ abstract final class ShadeMatcher {
     return 'Сильно отличается';
   }
 }
+
+/// Every shade of the complexion catalog as a matcher candidate, with the
+/// product facts the app knows (used by the shade match screen and by the
+/// assistant, so both see the same thing).
+List<ShadeCandidate> shadeCandidates(
+  Iterable<ComplexionInfo> complexion, {
+  required String Function(int productId) nameOf,
+  required int Function(int productId) priceOf,
+  required bool Function(int productId) blacklisted,
+}) => [
+  for (final info in complexion)
+    for (final s in info.shades)
+      ShadeCandidate(
+        productId: info.productId,
+        productName: nameOf(info.productId),
+        price: priceOf(info.productId),
+        blacklisted: blacklisted(info.productId),
+        info: info,
+        shade: s,
+      ),
+];

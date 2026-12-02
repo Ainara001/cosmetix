@@ -12,6 +12,8 @@ import 'package:cosmetix/services/ingredient_analyzer.dart';
 import 'package:cosmetix/services/ingredient_catalog.dart';
 import 'package:cosmetix/services/routine_checks.dart';
 import 'package:cosmetix/services/recommendation_service.dart';
+import 'package:cosmetix/services/shade_matching/shade_matcher.dart';
+import 'package:cosmetix/core/colour/colour_science.dart';
 
 /// What the assistant knows about shops: the nearest ones and, for the
 /// products in question, the price and stock in every shop. Addresses are real;
@@ -32,6 +34,33 @@ class StoreContext {
   final Map<int, List<StorePrice>> offers;
 }
 
+/// What the app computed about complexion shades for this user: the skin
+/// colour estimated on the phone (null when there is none) and the shade
+/// matches (CIEDE2000). The model only explains these numbers.
+class ShadeContext {
+  const ShadeContext({
+    required this.skin,
+    required this.skinAt,
+    required this.matches,
+    required this.notCompared,
+    this.complexionIds = const {},
+  });
+
+  final Lab? skin;
+  final DateTime? skinAt;
+  final List<ShadeMatch> matches;
+
+  /// Catalog shades without a measured colour (not compared).
+  final int notCompared;
+
+  /// The complexion products of the catalog: in a shade question their
+  /// catalog "fits" (traits like "suits a light tone") are NOT sent, because
+  /// the model took them for a colour match of the shade.
+  final Set<int> complexionIds;
+}
+
+typedef ShadeContextLoader = Future<ShadeContext?> Function(int userId);
+
 typedef StoreContextLoader =
     Future<StoreContext> Function(List<int> productIds);
 
@@ -41,13 +70,31 @@ typedef StoreContextLoader =
 /// Throws [AiException] when the server is not available: the caller shows a
 /// friendly message, nothing else in the app depends on the chat.
 class AssistantService {
-  AssistantService(this._reco, this._client, {StoreContextLoader? stores})
-    // ignore: prefer_initializing_formals
-    : _stores = stores;
+  AssistantService(
+    this._reco,
+    this._client, {
+    StoreContextLoader? stores,
+    ShadeContextLoader? shades,
+  }) // named parameters cannot be private: keep the public names
+     // ignore: prefer_initializing_formals
+     : _stores = stores,
+       // ignore: prefer_initializing_formals
+       _shades = shades;
 
   final RecommendationService _reco;
   final AiClient _client;
   final StoreContextLoader? _stores;
+  final ShadeContextLoader? _shades;
+
+  /// A question about complexion products or the skin colour.
+  static final _shadeQuestion = RegExp(
+    r'тон|оттен|кушон|консил|цвет кожи|подтон|\bbb\b|\bcc\b|'
+    r'foundation|shade|cushion|concealer|skin tone|undertone|'
+    r'реңк|тон',
+    caseSensitive: false,
+  );
+
+  static bool isShadeQuestion(String text) => _shadeQuestion.hasMatch(text);
 
   /// How many previous messages are sent as conversation context.
   static const historyLimit = 8;
@@ -95,6 +142,15 @@ class AssistantService {
     } catch (_) {
       shops = null; // the answer works without shop data
     }
+    // the skin colour is profile data: only with the consent to share it
+    ShadeContext? shades;
+    if (shareProfile && isShadeQuestion(text)) {
+      try {
+        shades = await _shades?.call(userId);
+      } catch (_) {
+        shades = null;
+      }
+    }
     final system = buildSystemPrompt(
       ctx: ctx,
       question: text,
@@ -102,6 +158,7 @@ class AssistantService {
       language: currentLang.englishName,
       shareProfile: shareProfile,
       stores: shops,
+      shades: shades,
     );
     final recent = history.length > historyLimit
         ? history.sublist(history.length - historyLimit)
@@ -273,6 +330,7 @@ class AssistantService {
     int? productId,
     bool shareProfile = true,
     StoreContext? stores,
+    ShadeContext? shades,
   }) {
     final p = ctx.profile;
     String v(Object? x) => x == null ? 'unknown' : '$x';
@@ -307,7 +365,7 @@ class AssistantService {
           '- [#${c.product.id}] ${c.product.brand} ${c.product.name} (${c.product.category}, '
               '${_priceForAi(c.product.price)})'
               '${_actives(c.product)}'
-              '${fits[c.product.id] == null ? '' : _fits(fits[c.product.id]!)}'
+              '${shades != null && shades.complexionIds.contains(c.product.id) ? ' [complexion product: shade match only from COMPLEXION SHADES]' : fits[c.product.id] == null ? '' : _fits(fits[c.product.id]!)}'
               '${shareProfile && RecommendationService.isBlacklisted(c, ctx.blacklist) ? ' [CONTAINS BLACKLISTED INGREDIENT - never recommend]' : ''}',
     ].take(maxCatalogLines).toList();
     final focus = _focusProducts(ctx, question, productId, shareProfile);
@@ -342,7 +400,7 @@ USER BEAUTY PROFILE:
 $profile
 
 USER BLACKLIST: $blacklistLine
-${detail.isEmpty ? '' : '\nPRODUCT(S) IN QUESTION:\n$detail\n'}${pair.isEmpty ? '' : '\nAPP CHECK of these products together:\n$pair\n'}
+${shareProfile && shades != null ? '\n${shadeLines(shades)}\n' : ''}${detail.isEmpty ? '' : '\nPRODUCT(S) IN QUESTION:\n$detail\n'}${pair.isEmpty ? '' : '\nAPP CHECK of these products together:\n$pair\n'}
 SHOPS (addresses real; a price with a check date was confirmed by a person on that date, a price without a date or marked demo is a demo value, "price not confirmed" means the current price is unknown):
 $shops
 
@@ -356,6 +414,55 @@ ${catalogLines.join('\n')}''';
       text = assemble(lines);
     }
     return text;
+  }
+
+  /// The COMPLEXION SHADES section: only numbers the app computed.
+  static String shadeLines(ShadeContext s) {
+    final b = StringBuffer(
+      'COMPLEXION SHADES (computed by the app with CIEDE2000 from the skin colour ESTIMATED on the user\'s phone photo; the camera is not calibrated, so it is an estimate, not a measurement. Explain only these facts in plain words; never state a skin colour, a shade colour, a delta E, a match or a percentage that is not listed here. For foundation, cushion, BB, CC or concealer, whether a SHADE matches the skin may be said ONLY from the lines below: the catalog "fits:" facts and the tone in the profile are NOT a colour match of a shade, so never say a complexion product\'s shade suits, matches or corresponds to the user\'s skin tone unless that shade is listed below with its delta E):\n',
+    );
+    final skin = s.skin;
+    if (skin == null) {
+      b.writeln(
+        '- no skin colour estimate: say the beauty test with a photo is needed for a shade match',
+      );
+    } else {
+      final d = s.skinAt;
+      b.writeln(
+        '- skin estimate: L* ${skin.l.toStringAsFixed(1)}, a* ${skin.a.toStringAsFixed(1)}, b* ${skin.b.toStringAsFixed(1)}, ITA ${skin.ita.toStringAsFixed(0)} degrees${d == null ? '' : ', photo of ${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}'}',
+      );
+    }
+    for (final m in s.matches) {
+      final c = m.candidate;
+      b.writeln(
+        '- [#${c.productId}] ${c.productName} ${c.shade.code}${c.shade.name == null ? '' : ' ${c.shade.name}'}: '
+        'delta E00 ${m.deltaE.toStringAsFixed(1)}, '
+        '${switch (m.lightness) {
+          Lightness.lighter => 'lighter than the skin',
+          Lightness.darker => 'darker than the skin',
+          Lightness.close => 'close in lightness',
+        }}, '
+        '${switch (m.hueShift) {
+          HueShift.pinker => 'pinker',
+          HueShift.yellower => 'yellower',
+          HueShift.close => 'close in hue',
+        }}'
+        '${c.info.coverage == null ? '' : ', stated coverage ${c.info.coverage}'}'
+        '${c.info.finish == null ? '' : ', stated finish ${c.info.finish}'}'
+        ', colour ${m.measured ? 'measured on a sample' : 'from a brand image (approximate)'}',
+      );
+    }
+    if (skin != null && s.matches.isEmpty) {
+      b.writeln(
+        '- no shade could be compared: say the catalog has no shade with a measured colour yet',
+      );
+    }
+    if (s.notCompared > 0) {
+      b.writeln(
+        '- ${s.notCompared} catalog shade(s) not compared: their colour is not measured',
+      );
+    }
+    return b.toString().trimRight();
   }
 
   /// The SHOPS section, for tests.
@@ -397,6 +504,7 @@ ${catalogLines.join('\n')}''';
       return '${o.storeName}, ${o.address}${dist ? ', ${km(o.distanceM)}' : ''}: '
           '$price, ${stockOf(o)}';
     }
+
     if (s.offers.length <= 2) {
       // one or two products: every shop, nothing left to guess
       for (final e in s.offers.entries) {
