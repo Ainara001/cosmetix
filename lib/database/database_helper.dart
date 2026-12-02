@@ -15,7 +15,7 @@ class DatabaseHelper {
   static const dbName = 'cosmetix.db';
 
   /// Increase this number and extend [_onUpgrade] when the schema changes.
-  static const dbVersion = 24;
+  static const dbVersion = 25;
 
   final String? path;
   Database? _db;
@@ -220,6 +220,13 @@ class DatabaseHelper {
     },
     // the person's own feedback on products (suited, liked the shade, wants
     // similar ones): it adapts the next picks. A new table only.
+    25: (db) async {
+      // catalog fixes: a renamed product keeps its id (favourites, cart,
+      // reviews stay), and a note says when a composition is a list given
+      // for a whole line, not for this product
+      await _addColumn(db, 'products', 'inci_note', 'TEXT');
+      await SeedData.applyCatalogFixes(db);
+    },
     24: (db) async {
       // reviews: where a review comes from (a person on this phone or the
       // bundled DEMO examples) and the author's skin type and undertone when

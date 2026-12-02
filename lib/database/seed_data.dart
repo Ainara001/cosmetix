@@ -133,6 +133,7 @@ class SeedData {
     'description': p.description,
     'inci': p.inci,
     'source_url': p.sourceUrl,
+    'inci_note': p.inciNote,
     if (withCountry) ...{
       'country': p.country,
       'country_source': p.countrySource,
@@ -532,6 +533,43 @@ class SeedData {
   /// products that have one with a source (`country`, `country_source` in
   /// products.json). Products without a verified country are left empty: the
   /// value is never guessed. Rows the catalog has nothing for are not touched.
+  /// Migration step (DB v25): products renamed in the catalog keep their row
+  /// (found by the previous name), and every product gets its composition
+  /// note from the catalog.
+  static Future<void> applyCatalogFixes(
+    DatabaseExecutor db, [
+    CatalogData? from,
+  ]) async {
+    final catalog = from ?? await CatalogData.load();
+    for (final p in catalog.products) {
+      final old = p.previousName;
+      if (old == null) continue;
+      final taken = await db.query(
+        'products',
+        columns: ['id'],
+        where: 'brand = ? AND name = ?',
+        whereArgs: [p.brand, p.name],
+      );
+      if (taken.isNotEmpty) continue; // already renamed (or added anew)
+      await db.update(
+        'products',
+        {'name': p.name},
+        where: 'brand = ? AND name = ?',
+        whereArgs: [p.brand, old],
+      );
+    }
+    final batch = db.batch();
+    for (final p in catalog.products) {
+      batch.update(
+        'products',
+        {'inci_note': p.inciNote},
+        where: 'brand = ? AND name = ?',
+        whereArgs: [p.brand, p.name],
+      );
+    }
+    await batch.commit(noResult: true);
+  }
+
   static Future<void> applyCountries(
     DatabaseExecutor db, [
     CatalogData? from,

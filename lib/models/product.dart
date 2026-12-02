@@ -17,6 +17,7 @@ class Product {
     required this.createdAt,
     this.inci = '',
     this.sourceUrl = '',
+    this.inciNote,
     this.country,
     this.countrySource,
     this.shade,
@@ -64,6 +65,10 @@ class Product {
   final String inci;
   final String sourceUrl;
 
+  /// How far [inci] is the composition of THIS product (for example a list
+  /// given for a whole line); null when there is nothing to add.
+  final String? inciNote;
+
   /// Country of manufacture and the page that states it. Both are null when
   /// no checkable source was found: the value is never guessed.
   final String? country;
@@ -103,6 +108,7 @@ class Product {
     createdAt: createdAt,
     inci: inci,
     sourceUrl: sourceUrl,
+    inciNote: inciNote,
     country: country,
     countrySource: countrySource,
     shade: shade,
@@ -137,6 +143,7 @@ class Product {
     createdAt: m['created_at'] as int? ?? 0,
     inci: m['inci'] as String? ?? '',
     sourceUrl: m['source_url'] as String? ?? '',
+    inciNote: m['inci_note'] as String?,
     country: _nonEmpty(m['country']),
     countrySource: _nonEmpty(m['country_source']),
     shade: m['shade'] as int?,
