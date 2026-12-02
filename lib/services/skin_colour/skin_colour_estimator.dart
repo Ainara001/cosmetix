@@ -10,13 +10,19 @@ import 'package:cosmetix/core/colour/colour_science.dart';
 
 /// The colour measured in one zone of the face.
 class ZoneColour {
-  const ZoneColour(this.zone, this.lab, this.samples);
+  ZoneColour(this.zone, this.lab, this.samples, {double? a85})
+    : a85 = a85 ?? lab.a;
 
   final FaceZone zone;
 
   /// Median L*, a*, b* of the kept skin pixels.
   final Lab lab;
   final int samples;
+
+  /// The 85th percentile of a* of the zone's skin pixels (before the
+  /// lightness trim): the redness of the reddest part of the zone (a patch
+  /// that covers only part of a cheek).
+  final double a85;
 }
 
 /// Why an estimate is not reliable. Each one is a reason to ask for a new
@@ -181,14 +187,19 @@ class SkinColourEstimator {
     final cut = (labs.length * trim).floor();
     final kept = labs.sublist(cut, labs.length - cut);
     if (kept.length < minSamples) return null;
+    final as = [for (final c in kept) c.a]..sort();
+    // redness: over ALL skin pixels of the zone, before the lightness trim (a
+    // red patch is often darker than the skin and would be trimmed away)
+    final asAll = [for (final c in labs) c.a]..sort();
     return ZoneColour(
       z,
       Lab(
         _median([for (final c in kept) c.l]),
-        _median([for (final c in kept) c.a]),
+        _median(as),
         _median([for (final c in kept) c.b]),
       ),
       kept.length,
+      a85: asAll[(asAll.length * 0.85).floor().clamp(0, asAll.length - 1)],
     );
   }
 }
@@ -213,14 +224,16 @@ List<FaceZone> redderZones(SkinColourEstimate e, {double minDeltaA = 4.0}) {
       e.issues.contains(SkinColourIssue.colourCast)) {
     return const [];
   }
+  // the whole zone (median) or its reddest part (85th percentile), each
+  // against the same measure of the other zones
+  double others(FaceZone z, double Function(ZoneColour) f) => _median([
+    for (final o in e.zones)
+      if (o.zone != z) f(o),
+  ]);
   return [
     for (final z in e.zones)
-      if (z.lab.a -
-              _median([
-                for (final o in e.zones)
-                  if (o.zone != z.zone) o.lab.a,
-              ]) >=
-          minDeltaA)
+      if (z.lab.a - others(z.zone, (o) => o.lab.a) >= minDeltaA ||
+          z.a85 - others(z.zone, (o) => o.a85) >= minDeltaA)
         z.zone,
   ];
 }

@@ -1,6 +1,7 @@
 import 'package:cosmetix/core/beauty/beauty_codes.dart';
 import 'package:cosmetix/models/product.dart';
 import 'package:cosmetix/services/age_safety.dart';
+import 'package:cosmetix/services/catalog/product_classifier.dart';
 import 'package:cosmetix/services/ingredient_catalog.dart';
 
 /// One care function (what a product should do) and the active-ingredient
@@ -74,10 +75,19 @@ class CareExclusion {
 }
 
 class CareSelectionResult {
-  const CareSelectionResult({required this.matches, required this.exclusions});
+  const CareSelectionResult({
+    required this.matches,
+    required this.exclusions,
+    this.unpriced = const [],
+  });
 
   final List<CareMatch> matches;
   final List<CareExclusion> exclusions;
+
+  /// Products that fit the need by their INCI list and pass every safety rule
+  /// but have no verified price: shown apart, never as a price, and never
+  /// claimed to fit the budget (that cannot be checked).
+  final List<CareMatch> unpriced;
 }
 
 /// Deterministic "need -> function -> active -> restriction -> product"
@@ -214,6 +224,25 @@ class CareSelectionService {
   static const doctorAdviceSource =
       'American Academy of Dermatology: How to treat different types of acne';
 
+  static const _classifier = ProductClassifier();
+
+  /// Makeup, perfume, gift sets and shampoo are not skin care, whatever their
+  /// INCI says (classifier v2 reads the name and the category together).
+  static bool isSkincare(Product p) {
+    final form = _classifier
+        .classify(
+          name: p.name,
+          category: p.category,
+          inci: p.inci,
+          zone: p.zone,
+        )
+        .form;
+    return form != ProductForm.makeup &&
+        form != ProductForm.perfume &&
+        form != ProductForm.giftSet &&
+        form != ProductForm.shampoo;
+  }
+
   static List<CareFunction> functionsOf(CareNeed need) {
     final f = <CareFunction>[];
     if (need.skinType != null) {
@@ -239,9 +268,10 @@ class CareSelectionService {
     return m;
   }
 
-  /// Selects and ranks the products. Only products with a verified price
-  /// (`Product.hasPrice`) and within [CareNeed.budget] are considered; the
-  /// rest are reported as exclusions.
+  /// Selects and ranks the products. Products with a verified price
+  /// (`Product.hasPrice`) within [CareNeed.budget] are the matches; products
+  /// that fit by INCI and safety but have no verified price go to
+  /// [CareSelectionResult.unpriced]; the rest are reported as exclusions.
   static CareSelectionResult select(CareNeed need, Iterable<Product> products) {
     final target = targetActives(need);
     final avoid = avoidReasons(need);
@@ -250,12 +280,15 @@ class CareSelectionService {
     final matches = <CareMatch>[];
     final exclusions = <CareExclusion>[];
 
+    final unpriced = <CareMatch>[];
     for (final p in products) {
-      if (!p.hasPrice) {
-        exclusions.add(CareExclusion(p, 'Нет проверенной цены'));
+      // a cushion with niacinamide is still makeup: care is picked among
+      // skincare only (a manual check found the Missha cushion in acne care)
+      if (!isSkincare(p)) {
+        exclusions.add(CareExclusion(p, 'Не средство ухода за кожей'));
         continue;
       }
-      if (need.budget > 0 && p.price > need.budget) {
+      if (p.hasPrice && need.budget > 0 && p.price > need.budget) {
         exclusions.add(CareExclusion(p, 'Дороже бюджета'));
         continue;
       }
@@ -274,17 +307,16 @@ class CareSelectionService {
         exclusions.add(CareExclusion(p, 'Нет подходящих активов'));
         continue;
       }
-      matches.add(
-        CareMatch(
-          product: p,
-          functions: [
-            for (final f in functions)
-              if (f.actives.any(matched.contains)) f,
-          ],
-          matchedActives: matched,
-          price: p.price,
-        ),
+      final match = CareMatch(
+        product: p,
+        functions: [
+          for (final f in functions)
+            if (f.actives.any(matched.contains)) f,
+        ],
+        matchedActives: matched,
+        price: p.hasPrice ? p.price : 0,
       );
+      (p.hasPrice ? matches : unpriced).add(match);
     }
 
     matches.sort((a, b) {
@@ -294,6 +326,13 @@ class CareSelectionService {
       if (byScore != 0) return byScore;
       return a.price.compareTo(b.price);
     });
-    return CareSelectionResult(matches: matches, exclusions: exclusions);
+    unpriced.sort(
+      (a, b) => b.matchedActives.length.compareTo(a.matchedActives.length),
+    );
+    return CareSelectionResult(
+      matches: matches,
+      exclusions: exclusions,
+      unpriced: unpriced,
+    );
   }
 }

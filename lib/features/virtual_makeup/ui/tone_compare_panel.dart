@@ -3,8 +3,11 @@ import 'package:cosmetix/core/theme/app_colors.dart';
 import 'package:cosmetix/core/theme/app_text_styles.dart';
 import 'package:cosmetix/core/colour/colour_difference.dart';
 import 'package:cosmetix/widgets/app_card.dart';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
+import '../domain/makeup_look.dart';
 import '../engine/tone_compare.dart';
 import 'makeup_controls.dart';
 import 'makeup_palettes.dart';
@@ -60,9 +63,8 @@ class ToneComparePanel extends StatelessWidget {
                 label: Text(tr(s.name)),
                 onPressed: c.toneOptions.length >= ToneCompare.maxOptions
                     ? null
-                    : () => c.addTone(
-                        ToneOption(colour: s.color, label: s.name),
-                      ),
+                    : () =>
+                          c.addTone(ToneOption(colour: s.color, label: s.name)),
               ),
           ],
         ),
@@ -109,7 +111,10 @@ class ToneComparePanel extends StatelessWidget {
             aspectRatio: 3 / 4,
             child: img == null
                 ? const Center(child: CircularProgressIndicator())
-                : RawImage(image: img, fit: BoxFit.cover),
+                : CustomPaint(
+                    painter: _FaceCrop(img, _faceRect(c)),
+                    child: const SizedBox.expand(),
+                  ),
           ),
           const SizedBox(height: 4),
           Row(
@@ -136,22 +141,16 @@ class ToneComparePanel extends StatelessWidget {
               'ΔE00 ${d.deltaE.toStringAsFixed(1)}',
               style: AppTextStyles.caption.copyWith(color: pal.subtext),
             ),
-            Text(
-              switch (d.lightness) {
-                Lightness.lighter => tr('Кожа светлее'),
-                Lightness.darker => tr('Кожа темнее'),
-                Lightness.close => tr('Светлота почти та же'),
-              },
-              style: AppTextStyles.caption,
-            ),
-            Text(
-              switch (d.hueShift) {
-                HueShift.pinker => tr('Розовее'),
-                HueShift.yellower => tr('Желтее'),
-                HueShift.close => tr('Оттенок почти тот же'),
-              },
-              style: AppTextStyles.caption,
-            ),
+            Text(switch (d.lightness) {
+              Lightness.lighter => tr('Кожа светлее'),
+              Lightness.darker => tr('Кожа темнее'),
+              Lightness.close => tr('Светлота почти та же'),
+            }, style: AppTextStyles.caption),
+            Text(switch (d.hueShift) {
+              HueShift.pinker => tr('Розовее'),
+              HueShift.yellower => tr('Желтее'),
+              HueShift.close => tr('Оттенок почти тот же'),
+            }, style: AppTextStyles.caption),
           ],
           if (o.productId != null) ...[
             if (onOpenProduct != null)
@@ -169,4 +168,55 @@ class ToneComparePanel extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The face part of the photo (the foundation zone with a margin), so the
+/// three results are compared on the face, not on the background.
+Rect? _faceRect(VirtualMakeupController c) {
+  final f = c.face;
+  if (f == null) return null;
+  final m = f.maskOf(MakeupZone.foundation);
+  if (m.isEmpty) return null;
+  final pad = 0.12 * m.width;
+  return Rect.fromLTWH(
+    m.x0 - pad,
+    m.y0 - pad,
+    m.width + 2 * pad,
+    m.height + 2 * pad,
+  ).intersect(
+    Rect.fromLTWH(0, 0, f.image.width.toDouble(), f.image.height.toDouble()),
+  );
+}
+
+class _FaceCrop extends CustomPainter {
+  _FaceCrop(this.image, this.face);
+
+  final ui.Image image;
+  final Rect? face;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    var src =
+        face ??
+        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble());
+    // keep the box's aspect ratio: widen or heighten the source around its
+    // centre instead of stretching the face
+    final want = size.width / size.height;
+    if (src.width / src.height > want) {
+      final h = src.width / want;
+      src = Rect.fromCenter(center: src.center, width: src.width, height: h);
+    } else {
+      final w = src.height * want;
+      src = Rect.fromCenter(center: src.center, width: w, height: src.height);
+    }
+    canvas.drawImageRect(
+      image,
+      src,
+      Offset.zero & size,
+      Paint()..filterQuality = FilterQuality.medium,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_FaceCrop old) => old.image != image || old.face != face;
 }

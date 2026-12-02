@@ -105,6 +105,27 @@ void main() {
     expect(redderZones(r), [FaceZone.cheekRight]);
   });
 
+  test('a red patch on part of a cheek is pointed out (85th percentile)', () {
+    final zones = FaceZones.of(_geometry(mesh, w, h));
+    // a patch over roughly a quarter of the person's left cheek
+    final cheek = zones.polygon(FaceZone.cheekLeft);
+    var cx = 0.0, cy = 0.0;
+    for (final p in cheek) {
+      cx += p.dx;
+      cy += p.dy;
+    }
+    final centre = Offset(cx / cheek.length, cy / cheek.length);
+    final photo = paint((x, y, c) {
+      final p = Offset(x.toDouble(), y.toDouble());
+      if ((p - centre).distance < 28 && zones.zoneAt(p) == FaceZone.cheekLeft) {
+        return const [222, 150, 135][c];
+      }
+      return skin[c];
+    });
+    final r = est.estimate(photo, mesh);
+    expect(redderZones(r), [FaceZone.cheekLeft]);
+  });
+
   test('no face area in the picture: too few zones', () {
     final small = meanFace(const Offset(30, 30), 8); // a face of a few pixels
     final r = est.estimate(paint((x, y, c) => skin[c]), small);

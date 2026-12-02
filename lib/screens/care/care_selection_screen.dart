@@ -224,10 +224,17 @@ class _CareSelectionScreenState extends State<CareSelectionScreen> {
     if (r.matches.isEmpty) {
       return [
         ..._doctor(context),
-        EmptyState(
-          icon: Icons.spa_outlined,
-          title: tr('Подходящих товаров не найдено'),
-        ),
+        if (r.unpriced.isEmpty)
+          EmptyState(
+            icon: Icons.spa_outlined,
+            title: tr('Подходящих товаров не найдено'),
+          )
+        else
+          Text(
+            tr('Товаров с проверенной ценой пока нет.'),
+            style: AppTextStyles.subtitle,
+          ),
+        ..._unpriced(context, r),
         ..._left(context, r),
       ];
     }
@@ -246,7 +253,33 @@ class _CareSelectionScreenState extends State<CareSelectionScreen> {
       ),
       const SizedBox(height: 12),
       for (final m in r.matches) _card(context, m),
+      ..._unpriced(context, r),
       ..._left(context, r),
+    ];
+  }
+
+  /// Fit by INCI and safety, but no verified price: listed apart, and never
+  /// said to fit the budget (it cannot be checked).
+  List<Widget> _unpriced(BuildContext context, CareSelectionResult r) {
+    if (r.unpriced.isEmpty) return const [];
+    return [
+      const SizedBox(height: 14),
+      Text(
+        trf('Подходят по составу, цена не подтверждена: {n}', {
+          'n': r.unpriced.length,
+        }),
+        key: const Key('care-unpriced'),
+        style: AppTextStyles.subtitle,
+      ),
+      const SizedBox(height: 4),
+      Text(
+        tr(
+          'Проверенной цены нет, поэтому уложиться в бюджет или нет, сказать нельзя. Цену уточните в магазине.',
+        ),
+        style: AppTextStyles.caption.copyWith(color: context.pal.subtext),
+      ),
+      const SizedBox(height: 10),
+      for (final m in r.unpriced) _card(context, m),
     ];
   }
 
