@@ -116,11 +116,11 @@ class AssistantService {
         AiMessage('user', text),
       ],
     );
+    // a product with a blacklisted ingredient never gets a card under the
+    // answer, even when the model names it to say it is excluded
     var out = withProductMarkers(plainText(reply.text), [
       for (final c in ctx.candidates)
-        if (shareProfile ||
-            !RecommendationService.isBlacklisted(c, ctx.blacklist))
-          c.product,
+        if (!RecommendationService.isBlacklisted(c, ctx.blacklist)) c.product,
     ]);
     if (isSeriousReaction(text)) out = '$out\n\n$safetyNote';
     return out;

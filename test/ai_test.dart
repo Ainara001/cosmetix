@@ -693,7 +693,39 @@ void main() {
       },
     );
 
-    test('the catalog is capped to save tokens', () async {
+    test(
+      'a blacklisted product named in the answer gets no product card',
+      () async {
+        final db = await h.database;
+        await db.update('blacklist', {
+          'enabled': 1,
+        }, where: "group_key = 'parabens'");
+        final ctx = await RecommendationService(
+          ProductRepository(h),
+          SafetyRepository(h),
+          UserRepository(h),
+        ).loadContext(1);
+        final banned = ctx.candidates.firstWhere(
+          (c) => RecommendationService.isBlacklisted(c, ctx.blacklist),
+        );
+        // the model names it to say it is excluded, and even adds its marker
+        fake.chatAnswer =
+            'Не могу советовать ${banned.product.name} [#${banned.product.id}]: '
+            'в нём компонент из вашего списка исключений.';
+        final out = await bot.reply(
+          userId: 1,
+          text: 'Можно мне ${banned.product.name}?',
+          history: const [],
+          shareProfile: true,
+        );
+        expect(
+          AssistantService.parseReply(out).productIds,
+          isNot(contains(banned.product.id)),
+        );
+      },
+    );
+
+        test('the catalog is capped to save tokens', () async {
       final ctx = await RecommendationService(
         ProductRepository(h),
         SafetyRepository(h),

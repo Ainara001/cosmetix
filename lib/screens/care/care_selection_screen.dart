@@ -48,6 +48,10 @@ class _CareSelectionScreenState extends State<CareSelectionScreen> {
   final _budget = TextEditingController();
   CareSelectionResult? _result;
 
+  /// The first line of the results: the screen scrolls to it after a search,
+  /// so the answer is not left hidden below the keyboard.
+  final _resultsKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -89,9 +93,20 @@ class _CareSelectionScreenState extends State<CareSelectionScreen> {
   );
 
   void _run() {
+    // the number keyboard has no "done" key: close it, or it covers the results
+    FocusScope.of(context).unfocus();
     final products =
         widget.products ?? context.read<CatalogProvider>().products;
     setState(() => _result = CareSelectionService.select(_need(), products));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _resultsKey.currentContext;
+      if (target == null || !mounted) return;
+      Scrollable.ensureVisible(
+        target,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOut,
+      );
+    });
   }
 
   @override
@@ -152,12 +167,22 @@ class _CareSelectionScreenState extends State<CareSelectionScreen> {
             controller: _budget,
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            textInputAction: TextInputAction.search,
+            onSubmitted: (_) => _run(),
+            onTapOutside: (_) => FocusScope.of(context).unfocus(),
             decoration: InputDecoration(labelText: tr('Бюджет (₸)')),
           ),
           const SizedBox(height: 14),
           CustomButton(label: tr('Подобрать'), onPressed: _run),
           const SizedBox(height: 20),
-          if (_result != null) ..._results(context),
+          if (_result != null)
+            KeyedSubtree(
+              key: _resultsKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: _results(context),
+              ),
+            ),
         ],
       ),
     );
