@@ -8,7 +8,7 @@ import 'package:cosmetix/core/face/face_points.dart';
 import 'package:cosmetix/core/face/face_zones.dart';
 import 'package:cosmetix/core/face/mean_mesh.dart';
 import 'package:cosmetix/services/photo_check/photo_pixels.dart';
-import 'package:cosmetix/services/skin_colour/colour_science.dart';
+import 'package:cosmetix/core/colour/colour_science.dart';
 import 'package:cosmetix/services/skin_colour/skin_colour_estimator.dart';
 
 /// The local skin colour estimate on synthetic photos whose true colour is

@@ -21,9 +21,10 @@ import 'makeup_controls.dart';
 import 'mask_editor.dart';
 import 'photo_io.dart';
 import 'photo_view.dart';
+import 'tone_compare_panel.dart';
 import 'virtual_makeup_controller.dart';
 
-enum _Tab { makeup, protection }
+enum _Tab { makeup, compare, protection }
 
 /// Virtual try-on of lipstick, eyeshadow and blush on the user's own photo.
 /// Self-contained: it does not read the catalog, the database or the skin
@@ -207,6 +208,11 @@ class _VirtualMakeupScreenState extends State<VirtualMakeupScreen> {
                 label: tr('Макияж'),
               ),
               PillSegment(
+                value: _Tab.compare,
+                icon: Icons.compare,
+                label: tr('Сравнение'),
+              ),
+              PillSegment(
                 value: _Tab.protection,
                 icon: Icons.shield_outlined,
                 label: tr('Защита кожи'),
@@ -228,6 +234,11 @@ class _VirtualMakeupScreenState extends State<VirtualMakeupScreen> {
                 ),
                 const SizedBox(height: 8),
               ]
+          else if (_tab == _Tab.compare)
+            ToneComparePanel(
+              controller: _c,
+              onOpenProduct: widget.onOpenProduct,
+            )
           else
             MaskEditorPanel(
               controller: _c,

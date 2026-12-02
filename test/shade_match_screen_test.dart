@@ -11,7 +11,7 @@ import 'package:cosmetix/providers/nav_provider.dart';
 import 'package:cosmetix/repositories/foundation_shade_repository.dart';
 import 'package:cosmetix/repositories/user_repository.dart';
 import 'package:cosmetix/screens/care/shade_match_screen.dart';
-import 'package:cosmetix/services/skin_colour/colour_science.dart';
+import 'package:cosmetix/core/colour/colour_science.dart';
 
 void main() {
   sqfliteFfiInit();

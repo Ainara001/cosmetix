@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:cosmetix/repositories/foundation_shade_repository.dart';
 import 'package:cosmetix/services/shade_matching/shade_matcher.dart';
-import 'package:cosmetix/services/skin_colour/colour_science.dart';
+import 'package:cosmetix/core/colour/colour_science.dart';
 
 /// The shade matching on TEST shades (made-up colours, never shipped data).
 void main() {

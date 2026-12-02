@@ -1,6 +1,6 @@
 # Оценка цвета кожи по фото на телефоне (этап 2)
 
-Код: `lib/services/skin_colour/` (`colour_science.dart`, `skin_colour_estimator.dart`); подключено в `PhotoCheck` и в шаге фото бьюти-теста.
+Код: `lib/core/colour/colour_science.dart` (общая математика цвета), `lib/services/skin_colour/skin_colour_estimator.dart`; подключено в `PhotoCheck` и в шаге фото бьюти-теста.
 
 ## Алгоритм
 
