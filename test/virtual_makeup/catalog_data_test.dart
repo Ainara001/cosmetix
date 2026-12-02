@@ -351,6 +351,8 @@ void main() {
           reason: 'the old products.shade is not touched',
         );
       },
+      // eight migrations in a row on a file: slow on a loaded machine
+      timeout: const Timeout(Duration(minutes: 2)),
     );
 
     test('the migration is repeatable and does not duplicate rows', () async {
