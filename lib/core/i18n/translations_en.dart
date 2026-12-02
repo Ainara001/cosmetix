@@ -1853,4 +1853,10 @@ You are responsible for the accuracy of the data you provide and for keeping you
       'Pure vitamin C may sting sensitive skin.',
   'Не вошли в подбор': 'Left out of the selection',
   'Указать год рождения': 'Enter year of birth',
+  'На этом фото краснее остальных: {z}.': 'The redder ones on this photo: {z}.',
+  'Это подсказка по цвету снимка, а не диагноз: свет и камера тоже влияют. Отметьте покраснение, только если видите его сами.': 'This is a hint from the colour of the picture, not a diagnosis: light and the camera matter too. Mark redness only if you see it yourself.',
+  'Отметить покраснение на этих зонах': 'Mark redness on these zones',
+  'Когда к дерматологу': 'When to see a dermatologist',
+  'Если за 6–8 недель ухода результата нет, обратитесь к дерматологу.': 'If there is no result after 6–8 weeks of care, see a dermatologist.',
+  'Глубокие болезненные узлы и кисты лечит дерматолог, и чем раньше, тем меньше рубцов: уход из каталога их не заменяет.': 'Deep painful nodules and cysts are treated by a dermatologist, and the sooner, the fewer scars: care from the catalog does not replace that.',
 };

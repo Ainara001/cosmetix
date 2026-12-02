@@ -108,11 +108,17 @@ class SkinColourEstimator {
   /// Cheeks further apart than this in L* (median) mean light from one side.
   static const maxCheekDeltaL = 8.0;
 
-  SkinColourEstimate estimate(PhotoPixels photo, List<Offset> mesh) {
-    final face = FaceGeometry(
-      FacePoints(mesh),
-      imageSize: Size(photo.width.toDouble(), photo.height.toDouble()),
-    );
+  SkinColourEstimate estimate(PhotoPixels photo, List<Offset> mesh) =>
+      estimateFace(
+        photo,
+        FaceGeometry(
+          FacePoints(mesh),
+          imageSize: Size(photo.width.toDouble(), photo.height.toDouble()),
+        ),
+      );
+
+  /// The same, for a face already in the photo's pixel coordinates.
+  SkinColourEstimate estimateFace(PhotoPixels photo, FaceGeometry face) {
     final zones = FaceZones.of(face);
     final out = <ZoneColour>[];
     for (final z in zonesUsed) {
@@ -191,4 +197,30 @@ double _median(List<double> v) {
   final s = [...v]..sort();
   final n = s.length;
   return n.isOdd ? s[n ~/ 2] : (s[n ~/ 2 - 1] + s[n ~/ 2]) / 2;
+}
+
+/// Zones that look redder than the rest of the face on this photo: the a* of
+/// the zone minus the median a* of the other measured zones (the lesional vs
+/// non-lesional Δa* of Logger et al. 2020, Skin Res. Technol. 26:804,
+/// doi:10.1111/srt.12878). A HINT for the person, who decides whether to mark
+/// redness; never a diagnosis. a* from an uncalibrated phone photo separates
+/// degrees of redness only roughly (Sensors 2021, 21:1285,
+/// doi:10.3390/s21041285), so nothing is decided from it automatically.
+///
+/// [minDeltaA] is an engineering threshold, not a published one.
+List<FaceZone> redderZones(SkinColourEstimate e, {double minDeltaA = 4.0}) {
+  if (e.zones.length < SkinColourEstimator.minZones ||
+      e.issues.contains(SkinColourIssue.colourCast)) {
+    return const [];
+  }
+  return [
+    for (final z in e.zones)
+      if (z.lab.a -
+              _median([
+                for (final o in e.zones)
+                  if (o.zone != z.zone) o.lab.a,
+              ]) >=
+          minDeltaA)
+        z.zone,
+  ];
 }

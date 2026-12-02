@@ -19,13 +19,16 @@ import 'package:cosmetix/models/skin_marks.dart';
 import 'package:cosmetix/providers/auth_provider.dart';
 import 'package:cosmetix/repositories/skin_marks_repository.dart';
 import 'package:cosmetix/services/photo_check/photo_pixels.dart';
+import 'package:cosmetix/services/skin_colour/skin_colour_estimator.dart';
 import 'package:cosmetix/widgets/app_card.dart';
 import 'package:cosmetix/widgets/common_widgets.dart';
 import 'package:cosmetix/widgets/custom_button.dart';
 import 'package:cosmetix/widgets/page_scaffold.dart';
 
 /// A face of the person's own photo: the picture and its mesh.
-typedef PhotoFace = ({ui.Image image, FaceGeometry face});
+/// [redder]: zones that look redder than the rest of this face on the photo
+/// (a hint from the colour, see `redderZones`; the person decides).
+typedef PhotoFace = ({ui.Image image, FaceGeometry face, List<FaceZone> redder});
 
 /// Finds the one face of a photo, on the phone; null when there is not
 /// exactly one. Tests pass a fake.
@@ -66,7 +69,15 @@ Future<PhotoFace?> locateOnPhone(Uint8List bytes) async {
     codec.dispose();
     descriptor.dispose();
     buffer.dispose();
-    return (image: image, face: faces.first);
+    List<FaceZone> redder;
+    try {
+      redder = redderZones(
+        const SkinColourEstimator().estimateFace(px, faces.first),
+      );
+    } catch (_) {
+      redder = const []; // only a hint: the marks work without it
+    }
+    return (image: image, face: faces.first, redder: redder);
   } finally {
     await engine.dispose();
   }
@@ -207,6 +218,15 @@ class _SkinMarksScreenState extends State<SkinMarksScreen> {
                           label: Text(tr('Вернуться к схеме')),
                         ),
                 ),
+                if (_photo != null && _photo!.redder.isNotEmpty)
+                  _RednessHint(
+                    zones: _photo!.redder,
+                    onMark: () => setState(() {
+                      for (final z in _photo!.redder) {
+                        _marks.add(SkinZoneMark(z, SkinFeature.redness));
+                      }
+                    }),
+                  ),
                 if (_photo != null)
                   Text(
                     tr(
@@ -429,4 +449,48 @@ class _ZonesPainter extends CustomPainter {
       !old.marked.containsAll(marked) ||
       old.image != image ||
       old.zones.face != zones.face;
+}
+
+/// "These zones look redder than the rest": a hint from the colour of the
+/// photo. Nothing is marked until the person taps the button.
+class _RednessHint extends StatelessWidget {
+  const _RednessHint({required this.zones, required this.onMark});
+
+  final List<FaceZone> zones;
+  final VoidCallback onMark;
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.pal;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: AppCard(
+        key: const Key('redness-hint'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              trf('На этом фото краснее остальных: {z}.', {
+                'z': zones.map((z) => tr(z.label)).join(', '),
+              }),
+              style: AppTextStyles.bodyBold,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              tr(
+                'Это подсказка по цвету снимка, а не диагноз: свет и камера тоже влияют. Отметьте покраснение, только если видите его сами.',
+              ),
+              style: AppTextStyles.caption.copyWith(color: pal.subtext),
+            ),
+            const SizedBox(height: 6),
+            TextButton(
+              key: const Key('redness-hint-mark'),
+              onPressed: onMark,
+              child: Text(tr('Отметить покраснение на этих зонах')),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

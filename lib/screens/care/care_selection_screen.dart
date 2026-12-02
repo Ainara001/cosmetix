@@ -188,10 +188,42 @@ class _CareSelectionScreenState extends State<CareSelectionScreen> {
     );
   }
 
+  /// When to see a dermatologist (acne): shown with every result, even an
+  /// empty one, because the catalog cannot replace a doctor.
+  List<Widget> _doctor(BuildContext context) {
+    final advice = CareSelectionService.doctorAdvice(_need());
+    if (advice.isEmpty) return const [];
+    return [
+      AppCard(
+        key: const Key('care-doctor-advice'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr('Когда к дерматологу'), style: AppTextStyles.subtitle),
+            const SizedBox(height: 6),
+            for (final a in advice)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text('• ${tr(a)}', style: AppTextStyles.small),
+              ),
+            Text(
+              trf('Источник: {v0}', {
+                'v0': CareSelectionService.doctorAdviceSource,
+              }),
+              style: AppTextStyles.caption.copyWith(color: context.pal.subtext),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 12),
+    ];
+  }
+
   List<Widget> _results(BuildContext context) {
     final r = _result!;
     if (r.matches.isEmpty) {
       return [
+        ..._doctor(context),
         EmptyState(
           icon: Icons.spa_outlined,
           title: tr('Подходящих товаров не найдено'),
@@ -200,6 +232,7 @@ class _CareSelectionScreenState extends State<CareSelectionScreen> {
       ];
     }
     return [
+      ..._doctor(context),
       Text(
         tr('Найдено товаров: {n}').replaceAll('{n}', '${r.matches.length}'),
         style: AppTextStyles.subtitle,
