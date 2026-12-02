@@ -22,6 +22,7 @@ import 'package:cosmetix/screens/care/care_history_screen.dart';
 import 'package:cosmetix/screens/care/care_screen.dart';
 import 'package:cosmetix/screens/care/care_selection_screen.dart';
 import 'package:cosmetix/screens/care/shade_match_screen.dart';
+import 'package:cosmetix/screens/product/compare_screen.dart';
 import 'package:cosmetix/screens/care/skin_marks_screen.dart';
 import 'package:cosmetix/screens/cart/order_success_screen.dart';
 import 'package:cosmetix/screens/cart/orders_screen.dart';
@@ -87,6 +88,7 @@ class AppRoutes {
   static const skinMarks = '/skin-marks';
   static const careSelection = '/care-selection';
   static const shadeMatch = '/shade-match';
+  static const compare = '/compare';
 
   static Route<dynamic> onGenerate(RouteSettings s) {
     final a = s.arguments;
@@ -164,6 +166,8 @@ class AppRoutes {
         page = const CareSelectionScreen();
       case shadeMatch:
         page = const ShadeMatchScreen();
+      case compare:
+        page = const CompareScreen();
       case careHistory:
         page = const CareHistoryScreen();
       case skinMarks:

@@ -12,6 +12,7 @@ import 'package:cosmetix/widgets/offer_widgets.dart';
 import 'package:cosmetix/models/safety_models.dart';
 import 'package:cosmetix/providers/auth_provider.dart';
 import 'package:cosmetix/screens/product/palette_section.dart';
+import 'package:cosmetix/screens/product/compare_button.dart';
 import 'package:cosmetix/screens/product/similar_shades_section.dart';
 import 'package:cosmetix/screens/product/try_on_button.dart';
 import 'package:cosmetix/providers/cart_provider.dart';
@@ -418,6 +419,7 @@ class _ProductBodyState extends State<_ProductBody> {
                       ..._shadePicker(context, product),
                       PaletteSection(productId: product.id),
                       TryOnButton(productId: product.id),
+                      CompareButton(productId: product.id),
                       SimilarShadesSection(productId: product.id),
                       const SizedBox(height: 8),
                       _StockSummary(
