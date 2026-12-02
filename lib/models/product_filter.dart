@@ -1,5 +1,6 @@
 import 'package:cosmetix/core/constants/app_constants.dart';
 import 'package:cosmetix/models/product.dart';
+import 'package:cosmetix/services/catalog/product_classifier.dart';
 import 'package:cosmetix/services/ingredient_catalog.dart';
 
 enum ProductStatus {
@@ -45,6 +46,7 @@ class ProductFilter {
     this.withIngredients = const {},
     this.withoutIngredients = const {},
     this.anyIngredient = false,
+    this.forms = const {},
   });
 
   final String name;
@@ -61,6 +63,21 @@ class ProductFilter {
   /// With several wanted ingredients: any of them (true) or all (false).
   final bool anyIngredient;
 
+  /// The texture / format the product must have (classifier v2); empty: any.
+  /// A product whose form the classifier cannot tell is not shown when a form
+  /// is chosen.
+  final Set<ProductForm> forms;
+
+  static const _classifier = ProductClassifier();
+
+  /// The form of a product as the classifier sees it, null when unknown.
+  static ProductForm? formOf(Product p) => _classifier
+      .classify(name: p.name, category: p.category, inci: p.inci, zone: p.zone)
+      .form;
+
+  /// A price range other than "any" is chosen.
+  bool get hasBudget => minPrice > 0 || maxPrice < AppConstants.maxPrice;
+
   bool get hasIngredientFilter =>
       withIngredients.isNotEmpty || withoutIngredients.isNotEmpty;
 
@@ -71,7 +88,8 @@ class ProductFilter {
       status == ProductStatus.any &&
       minPrice == 0 &&
       maxPrice == AppConstants.maxPrice &&
-      !hasIngredientFilter;
+      !hasIngredientFilter &&
+      forms.isEmpty;
 
   ProductFilter copyWith({
     String? name,
@@ -83,6 +101,7 @@ class ProductFilter {
     Set<String>? withIngredients,
     Set<String>? withoutIngredients,
     bool? anyIngredient,
+    Set<ProductForm>? forms,
   }) {
     return ProductFilter(
       name: name ?? this.name,
@@ -96,6 +115,7 @@ class ProductFilter {
       withIngredients: withIngredients ?? this.withIngredients,
       withoutIngredients: withoutIngredients ?? this.withoutIngredients,
       anyIngredient: anyIngredient ?? this.anyIngredient,
+      forms: forms ?? this.forms,
     );
   }
 
@@ -117,7 +137,11 @@ class ProductFilter {
       case ProductStatus.sale:
         if (!p.hasDiscount) return false;
     }
+    if (forms.isNotEmpty && !forms.contains(formOf(p))) return false;
     final price = priceOverride ?? p.price;
+    // a product without a verified price (0) cannot be confirmed to fit a
+    // budget: with a price range chosen it is not shown
+    if (hasBudget && price <= 0) return false;
     return price >= minPrice && price <= maxPrice;
   }
 

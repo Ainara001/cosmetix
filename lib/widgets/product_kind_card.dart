@@ -70,6 +70,18 @@ class ProductKindCard extends StatelessWidget {
     return null;
   }
 
+  static final _percentInName = RegExp(
+    r'([A-Za-z][A-Za-z-]*(?:\s+[A-Za-z][A-Za-z-]*)?)\s*(\d+(?:[.,]\d+)?)\s*%',
+  );
+
+  /// The concentrations the MANUFACTURER put in the product name
+  /// ("Niacinamide 10% + Zinc 1%" -> ["Niacinamide 10%", "Zinc 1%"]). The
+  /// composition (INCI) never gives a concentration, so nothing else is shown.
+  static List<String> concentrationsInName(String name) => [
+    for (final m in _percentInName.allMatches(name))
+      '${m.group(1)!.trim()} ${m.group(2)!.replaceAll(',', '.')}%',
+  ];
+
   /// Makeup, perfume and gift sets have no skincare purpose to explain; a
   /// product the rules cannot place is shown with a "waiting for review" note.
   static bool applies(Product p) {
@@ -94,6 +106,7 @@ class ProductKindCard extends StatelessWidget {
         if (h.rank <= v2.ProductClassifier.meaningfulRank)
           if (activeLabel(h.code) != null) activeLabel(h.code)!,
     ];
+    final concentrations = concentrationsInName(product.name);
     Widget row(String k, String v) => Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: Text.rich(
@@ -123,6 +136,15 @@ class ProductKindCard extends StatelessWidget {
             row(tr('Назначение'), c.purposes.map(purposeLabel).join(', ')),
           if (actives.isNotEmpty)
             row(tr('В начале состава'), actives.join(', ')),
+          if (concentrations.isNotEmpty)
+            Padding(
+              key: const Key('product-kind-concentration'),
+              padding: EdgeInsets.zero,
+              child: row(
+                tr('Концентрация (указана производителем в названии)'),
+                concentrations.join(', '),
+              ),
+            ),
           if (c.needsReview)
             Text(
               tr('Тип или назначение не подтверждены: ждёт проверки специалистом.'),

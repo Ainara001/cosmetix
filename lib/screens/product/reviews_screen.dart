@@ -140,12 +140,17 @@ class _ReviewsBodyState extends State<_ReviewsBody> {
       if (_editing != null) {
         await reviews.edit(_editing!, _rating, _text.text, photoPath: saved);
       } else {
+        // the author's skin type and undertone (from the beauty profile),
+        // so others can find reviews of someone like them; on this phone only
+        final profile = auth.user!.beautyProfile;
         await reviews.add(
           userId: auth.userId,
           author: auth.user!.firstName,
           rating: _rating,
           body: _text.text,
           photoPath: saved,
+          skinType: profile.skinType,
+          undertone: profile.undertone,
         );
       }
       if (!mounted) return;
@@ -201,9 +206,9 @@ class _ReviewsBodyState extends State<_ReviewsBody> {
     final provider = context.watch<ReviewsProvider>();
     final myId = context.read<AuthProvider>().user?.id;
     final pal = context.pal;
-    final list = _showAll
-        ? provider.reviews
-        : provider.reviews.take(3).toList();
+    final visible = provider.visible;
+    final list = _showAll ? visible : visible.take(3).toList();
+    final me = context.read<AuthProvider>().user?.beautyProfile;
     final withPhoto = [
       for (final r in provider.reviews)
         if (r.photoPath != null && File(r.photoPath!).existsSync()) r,
@@ -421,19 +426,75 @@ class _ReviewsBodyState extends State<_ReviewsBody> {
                   ),
                 ),
                 SectionTitle(
-                  tr('Последние отзывы'),
-                  trailing: provider.reviews.length > 3
+                  tr('Отзывы'),
+                  trailing: visible.length > 3
                       ? LinkText(
                           _showAll ? tr('Свернуть') : tr('Все'),
                           onTap: () => setState(() => _showAll = !_showAll),
                         )
                       : null,
                 ),
+                if (provider.reviews.isNotEmpty) ...[
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final (v, label) in [
+                        (ReviewSort.newest, 'Сначала новые'),
+                        (ReviewSort.worstFirst, 'Сначала плохие'),
+                        (ReviewSort.bestFirst, 'Сначала хорошие'),
+                      ])
+                        AppChip(
+                          key: Key('review-sort-${v.name}'),
+                          label: tr(label),
+                          selected: provider.sort == v,
+                          onTap: () => provider.setSort(v),
+                        ),
+                      if (me?.skinType != null)
+                        AppChip(
+                          key: const Key('review-filter-skin'),
+                          label: trf('Мой тип кожи: {v}', {
+                            'v': tr(me!.skinType!.label),
+                          }),
+                          selected: provider.skinType != null,
+                          onTap: () => provider.setFilter(
+                            skin: provider.skinType == null
+                                ? me.skinType
+                                : null,
+                            tone: provider.undertone,
+                          ),
+                        ),
+                      if (me?.undertone != null)
+                        AppChip(
+                          key: const Key('review-filter-tone'),
+                          label: trf('Мой подтон: {v}', {
+                            'v': tr(me!.undertone!.label),
+                          }),
+                          selected: provider.undertone != null,
+                          onTap: () => provider.setFilter(
+                            skin: provider.skinType,
+                            tone: provider.undertone == null
+                                ? me.undertone
+                                : null,
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                ],
                 if (provider.reviews.isEmpty)
                   EmptyState(
                     icon: Icons.rate_review_outlined,
                     title: tr('Отзывов пока нет'),
                     subtitle: tr('Оставьте первый отзыв об этом товаре'),
+                  )
+                else if (visible.isEmpty)
+                  EmptyState(
+                    icon: Icons.filter_alt_off_outlined,
+                    title: tr('Нет отзывов людей с таким профилем'),
+                    subtitle: tr(
+                      'Тип кожи и подтон сохраняются у отзывов, написанных после заполнения бьюти-профиля.',
+                    ),
                   ),
                 for (final r in list)
                   Padding(
@@ -484,6 +545,38 @@ class _ReviewsBodyState extends State<_ReviewsBody> {
                             ],
                           ),
                           StarRow(value: r.rating, size: 14),
+                          if (r.isDemo)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: Text(
+                                tr(
+                                  'Пример отзыва из демо-данных, не отзыв покупателя',
+                                ),
+                                key: Key('review-demo-${r.id}'),
+                                style: AppTextStyles.caption.copyWith(
+                                  color: AppColors.warning,
+                                ),
+                              ),
+                            ),
+                          if (r.skinType != null || r.undertone != null)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: Text(
+                                [
+                                  if (r.skinType != null)
+                                    trf('Кожа: {v}', {
+                                      'v': tr(r.skinType!.label),
+                                    }),
+                                  if (r.undertone != null)
+                                    trf('Подтон: {v}', {
+                                      'v': tr(r.undertone!.label),
+                                    }),
+                                ].join(' · '),
+                                style: AppTextStyles.caption.copyWith(
+                                  color: pal.subtext,
+                                ),
+                              ),
+                            ),
                           const SizedBox(height: 4),
                           Text(tr(r.body), style: AppTextStyles.small),
                           if (r.photoPath != null &&

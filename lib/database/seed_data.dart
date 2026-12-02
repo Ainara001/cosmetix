@@ -767,6 +767,8 @@ class SeedData {
     for (final r in rows) {
       batch.insert('reviews', {
         'product_id': r.$1,
+        // examples of the app, not reviews of buyers (shown as such)
+        'origin': 'demo',
         'author': r.$2,
         'rating': r.$3,
         'body': r.$4,

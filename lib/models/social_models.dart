@@ -1,3 +1,4 @@
+import 'package:cosmetix/core/beauty/beauty_codes.dart';
 import 'package:cosmetix/core/utils/app_paths.dart';
 
 class Review {
@@ -10,6 +11,9 @@ class Review {
     required this.body,
     required this.createdAt,
     this.photoPath,
+    this.isDemo = false,
+    this.skinType,
+    this.undertone,
   });
 
   final int id;
@@ -23,6 +27,15 @@ class Review {
   /// Photo of the product attached by the author (local file), if any.
   final String? photoPath;
 
+  /// A bundled example of the app, not a review of a real buyer: labelled as
+  /// such and left out of the average rating.
+  final bool isDemo;
+
+  /// The author's skin type and undertone when the review was written (from
+  /// the beauty profile); null when not known.
+  final SkinType? skinType;
+  final Undertone? undertone;
+
   factory Review.fromMap(Map<String, Object?> m) => Review(
     id: m['id'] as int,
     productId: m['product_id'] as int,
@@ -32,6 +45,9 @@ class Review {
     body: m['body'] as String,
     createdAt: DateTime.fromMillisecondsSinceEpoch(m['created_at'] as int),
     photoPath: AppPaths.resolve(m['photo_path'] as String?),
+    isDemo: m['origin'] == 'demo',
+    skinType: SkinType.fromCode(m['skin_type'] as String?),
+    undertone: Undertone.fromCode(m['undertone'] as String?),
   );
 }
 
