@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "comment": "Complexion products (foundation, cushion, BB, CC, concealer) and their shades (DB v20). Only facts with a source; a field no source supports is null, never guessed. The colour of a package or of a product photo is NOT a shade colour. colour_status: missing (no colour), manufacturer_swatch (an image the brand published, not colour-managed), measured_swatch (our own measurement of a physical sample under controlled light, with measurement_ref). Shade matching may treat only measured_swatch as a measurement.",
+  "products": [
+    {
+      "product": "Missha|Magic Cushion Moist Up",
+      "type": "cushion",
+      "coverage": null,
+      "finish": null,
+      "spf": null,
+      "source_url": "https://incidecoder.com/products/missha-magic-cushion-moist-up",
+      "checked_at": "2026-12-02",
+      "confidence": "unconfirmed",
+      "note": "The shade range could not be checked on 2026-12-02: missha.us is a parked domain, misshaus.com answered HTTP 429 to every request, missha.com showed no product, and the INCIDecoder page redirects to another domain. No shade is listed until a source confirms it; no colour exists until a physical sample is measured.",
+      "shades": []
+    }
+  ]
+}

@@ -85,7 +85,7 @@ void main() {
     tearDown(() => helper.close());
 
     test('the schema is at version 19 with the marks table', () async {
-      expect(DatabaseHelper.dbVersion, 19);
+      expect(DatabaseHelper.dbVersion, 20);
       final db = await helper.database;
       final cols = await db.rawQuery('PRAGMA table_info(skin_zone_marks)');
       expect(
@@ -178,7 +178,7 @@ void main() {
     final v19 = DatabaseHelper(path: path);
     final db = await v19.database;
     addTearDown(v19.close);
-    expect(await db.getVersion(), 19);
+    expect(await db.getVersion(), DatabaseHelper.dbVersion);
     expect((await db.query('users')).length, users);
     await SkinMarksRepository(
       v19,
