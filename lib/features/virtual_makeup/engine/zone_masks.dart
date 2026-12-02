@@ -8,12 +8,17 @@ import 'polygon_raster.dart';
 /// Every mask is 0..1; 0 means "do not touch this pixel".
 class ZoneMasks {
   const ZoneMasks({
+    this.foundation,
     required this.lips,
     required this.eyeshadow,
     required this.blush,
     required this.skin,
   });
 
+  /// The skin of the face (oval minus eyes, brows and lips) with a soft edge:
+  /// where a foundation goes. Hair, the background and the neck are outside.
+  /// Null for masks built by hand (tests): no foundation zone.
+  final MaskPatch? foundation;
   final MaskPatch lips;
   final MaskPatch eyeshadow;
   final MaskPatch blush;
@@ -33,6 +38,7 @@ class ZoneMaskBuilder {
     final fw = face.faceWidth;
     final skin = _skin(face, width, height, fw);
     return ZoneMasks(
+      foundation: _foundation(skin, fw),
       lips: _lips(face, width, height, fw),
       eyeshadow: _eyeshadow(face, width, height, fw),
       blush: _blush(face, width, height, fw, skin),
@@ -140,6 +146,25 @@ class ZoneMaskBuilder {
 
   /// The middle of the cheek: halfway between the outer eye corner and the
   /// mouth corner, pulled a little toward the ear.
+  /// Share of the face width over which a foundation fades at its edges (the
+  /// hairline, the jaw, around the eyes and lips): no hard line.
+  static const foundationFeather = 0.02;
+
+  static MaskPatch _foundation(MaskPatch skin, double fw) {
+    if (skin.isEmpty) return _empty();
+    final m = MaskPatch(skin.x0, skin.y0, skin.width, skin.height);
+    for (var k = 0; k < m.data.length; k++) {
+      m.data[k] = skin.data[k];
+    }
+    PolygonRaster.blur(m, math.max(1, foundationFeather * fw));
+    // the blur also spreads paint OUT of the skin (onto the eyes, lips, the
+    // background): keep it inside the skin, fading at the edge
+    for (var k = 0; k < m.data.length; k++) {
+      m.data[k] = math.min(m.data[k], skin.data[k]);
+    }
+    return m;
+  }
+
   static Offset cheekCenter(FacePoints f, {required bool right}) {
     final eye = f[right ? FaceIndices.eyeOuterRight : FaceIndices.eyeOuterLeft];
     final mouth =

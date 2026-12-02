@@ -1899,4 +1899,7 @@ You are responsible for the accuracy of the data you provide and for keeping you
   'Близко, разница заметна вблизи': 'Close, the difference shows up close',
   'Заметно отличается': 'Noticeably different',
   'Сильно отличается': 'Very different',
+  'Тон': 'Tone',
+  'Светло-бежевый': 'Light beige',
+  'Бежевый': 'Beige',
 };

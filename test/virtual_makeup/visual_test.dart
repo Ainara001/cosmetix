@@ -76,6 +76,10 @@ void main() {
     () {
       for (final z in MakeupZone.values) {
         final only = MakeupLook(
+          foundation: ZoneLook(
+            color: const Color0(0xFFC89A78).c,
+            enabled: z == MakeupZone.foundation,
+          ),
           lips: ZoneLook(
             color: const Color0(0xFFB03A48).c,
             enabled: z == MakeupZone.lips,

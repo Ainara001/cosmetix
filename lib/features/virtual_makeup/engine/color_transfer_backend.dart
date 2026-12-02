@@ -26,11 +26,13 @@ class ColorTransferBackend implements SyncMakeupBackend {
 
   /// How much of the colour gap a zone closes at intensity 1.
   static const _lightness = {
+    MakeupZone.foundation: 0.4,
     MakeupZone.lips: 0.6,
     MakeupZone.eyeshadow: 0.8,
     MakeupZone.blush: 0.4,
   };
   static const _chroma = {
+    MakeupZone.foundation: 0.6,
     MakeupZone.lips: 0.95,
     MakeupZone.eyeshadow: 0.9,
     MakeupZone.blush: 0.75,

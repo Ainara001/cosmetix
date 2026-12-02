@@ -39,7 +39,19 @@ class MakeupPalettes {
     MakeupSwatch('Нежный', Color(0xFFE8B0A8)),
   ];
 
+  /// Colours to try a tone with in "own colour" mode: a neutral range from
+  /// light to deep, NOT the colours of any product.
+  static const foundation = [
+    MakeupSwatch('Светлый', Color(0xFFEFD3BD)),
+    MakeupSwatch('Светло-бежевый', Color(0xFFE2C1A4)),
+    MakeupSwatch('Бежевый', Color(0xFFD1A988)),
+    MakeupSwatch('Средний', Color(0xFFB98B67)),
+    MakeupSwatch('Смуглый', Color(0xFF946746)),
+    MakeupSwatch('Тёмный', Color(0xFF6B4630)),
+  ];
+
   static List<MakeupSwatch> of(MakeupZone zone) => switch (zone) {
+    MakeupZone.foundation => foundation,
     MakeupZone.lips => lips,
     MakeupZone.eyeshadow => eyeshadow,
     MakeupZone.blush => blush,
@@ -47,6 +59,7 @@ class MakeupPalettes {
 
   /// Russian source name of a zone (translated where shown).
   static String zoneName(MakeupZone zone) => switch (zone) {
+    MakeupZone.foundation => 'Тон',
     MakeupZone.lips => 'Помада',
     MakeupZone.eyeshadow => 'Тени',
     MakeupZone.blush => 'Румяна',

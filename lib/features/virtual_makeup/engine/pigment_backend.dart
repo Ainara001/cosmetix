@@ -99,7 +99,9 @@ class PigmentBackend implements SyncMakeupBackend {
       final top0 = math.max(z.ref[0], math.max(z.ref[1], z.ref[2]));
       final satRef =
           (top0 - math.min(z.ref[0], math.min(z.ref[1], z.ref[2]))) / top0;
-      final colourTexture = params.colourTextureOf(zone);
+      final colourTexture = zone == MakeupZone.foundation
+          ? params.foundationColourTexture(alpha)
+          : params.colourTextureOf(zone);
       final k = look.intensity;
       for (var py = 0; py < patch.height; py++) {
         final y = patch.y0 + py;

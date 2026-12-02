@@ -130,7 +130,10 @@ class CatalogPanel extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
+            // no complexion shade of the catalog has a measured colour yet:
+            // the tone is tried in "own colour" mode
             for (final z in MakeupZone.values)
+              if (z != MakeupZone.foundation)
               AppChip(
                 key: Key('vm-kind-${z.name}'),
                 label: tr(MakeupPalettes.zoneName(z)),
