@@ -25,6 +25,20 @@ class StoreSeed {
   final String source;
 }
 
+/// A shop without a place on the map (an online marketplace). Its offers
+/// come only from the server (checked by a person); it gets no demo prices.
+class OnlineStoreSeed {
+  const OnlineStoreSeed(this.name, this.chain, this.address, this.source);
+
+  final String name;
+  final String chain;
+
+  /// Shown instead of a street address; with [name] it is the key the server
+  /// offers are matched by.
+  final String address;
+  final String source;
+}
+
 /// Real cosmetics shops of Astana. Positions and hours come from OpenStreetMap
 /// (© OpenStreetMap contributors, ODbL); the "Подружка" addresses come from the
 /// chain's public job ads and were put on the map with the OSM geocoder, so
@@ -152,6 +166,17 @@ class StoreData {
       'пр. Кабанбай батыра, 58Б',
       '',
       ads,
+    ),
+  ];
+
+  /// Online shops (no position). The same rows as the server's
+  /// migrations/003_online_stores.sql.
+  static const online = [
+    OnlineStoreSeed(
+      'Kaspi Магазин',
+      'Kaspi',
+      'Онлайн, доставка по Астане',
+      'kaspi.kz',
     ),
   ];
 

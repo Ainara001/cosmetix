@@ -52,6 +52,7 @@ SELECT p.*, EXISTS(
       '''
 SELECT o.store_id, o.price, o.availability, o.checked_at AS updated_at,
   o.source AS offer_source, o.method, o.url, o.url_kind, o.old_price,
+  o.volume_text, o.variant_text,
   s.name, s.distance_m, s.address, s.rating, s.lat, s.lng,
   s.chain, s.hours, s.source AS loc_source
 FROM store_offers o JOIN stores s ON s.id = o.store_id

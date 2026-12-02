@@ -143,7 +143,7 @@ class _PriceCompareScreenState extends State<PriceCompareScreen> {
       ..sort(
         (a, b) => _cheapFirst
             ? a.price.compareTo(b.price)
-            : a.distanceM.compareTo(b.distanceM),
+            : a.sortDistance.compareTo(b.sortDistance),
       );
     final best = prices.where((e) => e.inStock).isEmpty
         ? product.price
@@ -248,7 +248,9 @@ class _PriceCompareScreenState extends State<PriceCompareScreen> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    tr(p.storeName),
+                                    p.packText.isEmpty
+                                        ? tr(p.storeName)
+                                        : '${tr(p.storeName)} · ${p.packText}',
                                     style: AppTextStyles.subtitle,
                                   ),
                                 ),

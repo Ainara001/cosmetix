@@ -311,7 +311,7 @@ class _ProductBodyState extends State<_ProductBody> {
             p.hasPosition ? p.withDistance(loc.distanceTo(p.lat!, p.lng!)) : p,
         ]..sort((a, b) {
           if (a.inStock != b.inStock) return a.inStock ? -1 : 1;
-          return a.distanceM.compareTo(b.distanceM);
+          return a.sortDistance.compareTo(b.sortDistance);
         });
 
     if (product == null) {
@@ -998,6 +998,11 @@ class _StoreRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(tr(price.storeName), style: AppTextStyles.bodyBold),
+                  if (price.packText.isNotEmpty)
+                    Text(
+                      price.packText,
+                      style: AppTextStyles.caption.copyWith(color: pal.subtext),
+                    ),
                   Text(
                     tr(price.address),
                     maxLines: 1,
@@ -1005,13 +1010,7 @@ class _StoreRow extends StatelessWidget {
                     style: AppTextStyles.caption.copyWith(color: pal.subtext),
                   ),
                   Text(
-                    trf('{v0} от вас', {
-                      'v0': price.distanceM >= 1000
-                          ? trf('{v0} км', {
-                              'v0': (price.distanceM / 1000).toStringAsFixed(1),
-                            })
-                          : trf('{v0} м', {'v0': price.distanceM}),
-                    }),
+                    price.distanceLabel,
                     style: AppTextStyles.caption.copyWith(color: pal.subtext),
                   ),
                   OfferCheckedText(checkedAt: price.updatedAt),

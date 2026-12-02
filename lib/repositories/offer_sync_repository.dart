@@ -47,11 +47,17 @@ class OfferSyncRepository {
     final at = (now ?? DateTime.now()).millisecondsSinceEpoch;
     return db.transaction((txn) async {
       final products = {
-        for (final r in await txn.query('products', columns: ['id', 'brand', 'name']))
+        for (final r in await txn.query(
+          'products',
+          columns: ['id', 'brand', 'name'],
+        ))
           '${r['brand']}|${r['name']}': r['id']! as int,
       };
       final stores = {
-        for (final r in await txn.query('stores', columns: ['id', 'name', 'address']))
+        for (final r in await txn.query(
+          'stores',
+          columns: ['id', 'name', 'address'],
+        ))
           '${r['name']}|${r['address']}': r['id']! as int,
       };
       await txn.delete('store_offers', where: "origin = 'server'");
@@ -88,6 +94,8 @@ class OfferSyncRepository {
             'url': o.url,
             'url_kind': o.url == null ? 'none' : o.urlKind.code,
             'source': o.source,
+            'volume_text': o.volumeText,
+            'variant_text': o.variantText,
             'method': o.method,
             'verification': 'verified',
             'checked_at': o.checkedAt,
@@ -118,14 +126,21 @@ class OfferSyncRepository {
 
   Future<DateTime?> lastSyncedAt() async {
     final db = await _helper.database;
-    final r = await db.query('settings', where: 'key = ?', whereArgs: [keySyncedAt]);
+    final r = await db.query(
+      'settings',
+      where: 'key = ?',
+      whereArgs: [keySyncedAt],
+    );
     final v = r.isEmpty ? null : int.tryParse('${r.first['value']}');
     return v == null ? null : DateTime.fromMillisecondsSinceEpoch(v);
   }
 
   Future<void> remember(String key, String value) async {
     final db = await _helper.database;
-    await db.insert('settings', {'key': key, 'value': value}, conflictAlgorithm: ConflictAlgorithm.replace);
+    await db.insert('settings', {
+      'key': key,
+      'value': value,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   Future<void> forget(String key) async {
