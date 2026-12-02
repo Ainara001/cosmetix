@@ -9,6 +9,9 @@ import 'package:cosmetix/database/database_helper.dart';
 import 'package:cosmetix/providers/auth_provider.dart';
 import 'package:cosmetix/providers/cart_provider.dart';
 import 'package:cosmetix/providers/catalog_provider.dart';
+import 'package:cosmetix/services/shade_matching/shade_matcher.dart';
+import 'package:cosmetix/repositories/foundation_shade_repository.dart';
+import 'package:cosmetix/core/colour/colour_science.dart';
 import 'package:cosmetix/providers/offer_sync_provider.dart';
 import 'package:cosmetix/repositories/offer_sync_repository.dart';
 import 'package:cosmetix/services/offer_sync_service.dart';
@@ -134,6 +137,44 @@ class _CosmetixAppState extends State<CosmetixApp> {
     });
   }
 
+  /// The skin colour estimated on the phone and the shade matches computed by
+  /// the app (CIEDE2000), for the assistant to explain. Same data and the
+  /// same algorithm as the shade match screen.
+  Future<ShadeContext?> _shadeContext(int userId) async {
+    final h = widget.helper;
+    final s = await UserRepository(h).skinColour(userId);
+    final complexion = await FoundationShadeRepository(h).all();
+    final candidates = shadeCandidates(
+      complexion,
+      nameOf: (id) {
+        final p = _catalogProvider.byId(id);
+        return p == null ? '#$id' : '${p.brand} ${p.name}';
+      },
+      priceOf: (id) => _catalogProvider.byId(id)?.price ?? 0,
+      blacklisted: _catalogProvider.isBlacklisted,
+    );
+    if (s == null) {
+      return ShadeContext(
+        skin: null,
+        skinAt: null,
+        matches: const [],
+        notCompared: candidates.length,
+        complexionIds: {for (final c in complexion) c.productId},
+      );
+    }
+    final skin = Lab(s.l, s.a, s.b);
+    final r = ShadeMatcher.match(ShadeNeed(skin: skin), candidates, limit: 3);
+    return ShadeContext(
+      skin: skin,
+      skinAt: s.at,
+      matches: r.matches,
+      notCompared: r.exclusions
+          .where((e) => e.reason.contains('не измерен'))
+          .length,
+      complexionIds: {for (final c in complexion) c.productId},
+    );
+  }
+
   /// Shops, distances and offers for the AI (distances only when the position
   /// is real; the position itself is never sent).
   Future<StoreContext> _storeContext(List<int> productIds) async {
@@ -238,7 +279,12 @@ class _CosmetixAppState extends State<CosmetixApp> {
             ChangeNotifierProvider(
               create: (_) => ChatProvider(
                 ChatRepository(widget.helper),
-                AssistantService(_reco, _ai.client, stores: _storeContext),
+                AssistantService(
+                  _reco,
+                  _ai.client,
+                  stores: _storeContext,
+                  shades: _shadeContext,
+                ),
                 shareProfile: () => _ai.shareProfile,
                 chatAllowed: () => _ai.shareChat,
               ),
