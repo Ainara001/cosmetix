@@ -184,6 +184,16 @@ class _BeautyPhotoScreenState extends State<BeautyPhotoScreen> {
     }
     if (!mounted) return;
     _measuredTone = checked.skinColour?.skinTone;
+    final colour = checked.skinColour;
+    final lab = colour != null && colour.reliable ? colour.overall : null;
+    if (lab != null) {
+      // only three numbers stay on the phone (for the shade matching); the
+      // photo itself is never stored
+      try {
+        await context.read<AuthProvider>().saveSkinColour(lab.l, lab.a, lab.b);
+      } catch (_) {}
+      if (!mounted) return;
+    }
     if (!checked.verdict.accepted) {
       _discardPhoto();
       setState(() {

@@ -15,7 +15,7 @@ class DatabaseHelper {
   static const dbName = 'cosmetix.db';
 
   /// Increase this number and extend [_onUpgrade] when the schema changes.
-  static const dbVersion = 20;
+  static const dbVersion = 21;
 
   final String? path;
   Database? _db;
@@ -208,6 +208,15 @@ class DatabaseHelper {
         await db.execute(sql);
       }
       await SeedData.applyFoundationShades(db);
+    },
+    // the skin colour measured on the phone from the person's last reliable
+    // photo (CIELAB median of the face zones) and when: only numbers, the
+    // photo itself is never stored. Columns added, nothing else touched.
+    21: (db) async {
+      await _addColumn(db, 'users', 'skin_lab_l', 'REAL');
+      await _addColumn(db, 'users', 'skin_lab_a', 'REAL');
+      await _addColumn(db, 'users', 'skin_lab_b', 'REAL');
+      await _addColumn(db, 'users', 'skin_lab_at', 'INTEGER');
     },
   };
 

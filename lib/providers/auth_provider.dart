@@ -182,6 +182,18 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// The skin colour estimated on the phone from the last reliable photo.
+  Future<void> saveSkinColour(double l, double a, double b) async {
+    final u = _user;
+    if (u == null) return;
+    await _users.saveSkinColour(u.id, l, a, b);
+  }
+
+  Future<({double l, double a, double b, DateTime at})?> skinColour() async {
+    final u = _user;
+    return u == null ? null : _users.skinColour(u.id);
+  }
+
   Future<void> updateBeauty({
     String? skinType,
     String? skinTone,
