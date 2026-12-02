@@ -289,6 +289,10 @@ class _VirtualMakeupScreenState extends State<VirtualMakeupScreen> {
       QualityIssue.smallFace =>
         'Лицо на фото маленькое: зоны состоят из малого числа точек, результат грубее.',
       QualityIssue.severalFaces => 'На фото несколько лиц.',
+      QualityIssue.darkPhoto =>
+        'Лицо освещено слабо: цвета макияжа на фото выйдут темнее и тусклее, чем в жизни. Лучше снимать при дневном свете.',
+      QualityIssue.overexposed =>
+        'Часть кожи пересвечена: там нет цвета, и макияж на этих местах будет неточным. Уберите прямой свет или вспышку.',
     };
     return Padding(
       padding: const EdgeInsets.only(top: 6),

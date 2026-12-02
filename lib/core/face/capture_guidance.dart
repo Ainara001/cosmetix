@@ -65,6 +65,10 @@ class CaptureThresholds {
   /// The same "too dark" warning as the photo check.
   static double get minFaceLuma => PhotoThresholds.faceP95LumaMin.$1;
 
+  /// The same "overexposed" warning as the photo check: the share (%) of the
+  /// skin that is blown out (luma 250 and up).
+  static double get maxClippedPct => PhotoThresholds.clippedPctMax.$1;
+
   /// Mean landmark movement between frames, as a share of the face width,
   /// above which the face is "moving".
   static const maxMotion = 0.012;

@@ -5,9 +5,12 @@ import 'package:provider/provider.dart';
 import 'package:cosmetix/core/theme/app_colors.dart';
 import 'package:cosmetix/providers/cart_provider.dart';
 import 'package:cosmetix/providers/nav_provider.dart';
+import 'package:cosmetix/routes/app_routes.dart';
 
 /// Bottom navigation shown on the main tabs and on pushed screens.
-/// Tapping a tab selects it and returns to the main shell.
+/// Tapping a tab selects it and returns to the main shell. The raised circle in
+/// the middle opens the virtual try-on (the app's main feature); it is not a
+/// tab, so the tab numbers stay the same.
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({super.key});
 
@@ -41,7 +44,8 @@ class AppBottomNav extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 62),
           child: Row(
             children: [
-              for (var i = 0; i < _items.length; i++)
+              for (var i = 0; i < _items.length; i++) ...[
+                if (i == 2) const _TryOnButton(),
                 Expanded(
                   child: InkWell(
                     onTap: () {
@@ -56,6 +60,7 @@ class AppBottomNav extends StatelessWidget {
                     ),
                   ),
                 ),
+              ],
             ],
           ),
         ),
@@ -91,15 +96,100 @@ class _NavItem extends StatelessWidget {
           child: Icon(icon, color: color, size: 26),
         ),
         const SizedBox(height: 2),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 11,
-            color: color,
-            fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+        // five items share the width: at a large system font a label shrinks
+        // to fit one line instead of making the bar taller
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            label,
+            maxLines: 1,
+            style: TextStyle(
+              fontSize: 11,
+              color: color,
+              fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+            ),
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The try-on circle in the middle of the bar.
+class _TryOnButton extends StatelessWidget {
+  const _TryOnButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.pal;
+    return Expanded(
+      child: Semantics(
+        button: true,
+        label: tr('Примерка макияжа'),
+        child: InkWell(
+          key: const Key('nav-try-on'),
+          customBorder: const CircleBorder(),
+          onTap: () {
+            // already on the try-on: nothing to open again
+            if (ModalRoute.of(context)?.settings.name ==
+                AppRoutes.virtualMakeup) {
+              return;
+            }
+            Navigator.of(context).pushNamed(AppRoutes.virtualMakeup);
+          },
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // the circle sticks out above the bar but takes only the room of
+              // an ordinary icon, so the bar is not taller than with four tabs
+              SizedBox(
+                height: 26,
+                width: 54,
+                child: OverflowBox(
+                  maxHeight: 54,
+                  maxWidth: 54,
+                  alignment: Alignment.bottomCenter,
+                  child: Container(
+                    width: 54,
+                    height: 54,
+                    decoration: BoxDecoration(
+                      color: pal.accent,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: pal.surface, width: 3),
+                      boxShadow: [
+                        BoxShadow(
+                          color: pal.accent.withValues(alpha: 0.35),
+                          blurRadius: 10,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: Icon(
+                      Icons.face_retouching_natural,
+                      color: pal.surface,
+                      size: 28,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 2),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  tr('Примерка'),
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: pal.accent,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
