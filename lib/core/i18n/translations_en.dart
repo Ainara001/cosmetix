@@ -1913,4 +1913,8 @@ You are responsible for the accuracy of the data you provide and for keeping you
   'Светлота почти та же': 'Lightness almost the same',
   'Сравнение': 'Compare',
   'Цвет на экране приблизительный: он зависит от фото, света и дисплея. Сравнение лица с шеей недоступно: сетка лица не покрывает шею.': 'Colour on screen is approximate: it depends on the photo, light and display. Comparing the face with the neck is not available: the face mesh does not cover the neck.',
+  'Товаров с проверенной ценой пока нет.': 'No products with a verified price yet.',
+  'Подходят по составу, цена не подтверждена: {n}': 'Fit by ingredients, price not confirmed: {n}',
+  'Проверенной цены нет, поэтому уложиться в бюджет или нет, сказать нельзя. Цену уточните в магазине.': 'There is no verified price, so whether it fits the budget cannot be said. Check the price in the shop.',
+  'Не средство ухода за кожей': 'Not a skin care product',
 };

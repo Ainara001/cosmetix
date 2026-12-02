@@ -57,7 +57,12 @@ void main() {
         expect(ids, containsAll({1, 2, 3}));
 
         final excludedIds = r.exclusions.map((e) => e.product.id).toSet();
-        expect(excludedIds, containsAll({4, 5, 6}));
+        expect(excludedIds, containsAll({4, 5}));
+        // fits by INCI but has no verified price: listed apart, not hidden,
+        // and never among the priced matches
+        expect(r.unpriced.map((m) => m.product.id), [6]);
+        expect(r.unpriced.single.price, 0);
+        expect(ids, isNot(contains(6)));
         expect(
           r.exclusions.firstWhere((e) => e.product.id == 5).reason,
           'Дороже бюджета',
@@ -196,4 +201,42 @@ void main() {
     }
     currentLang = AppLang.ru;
   });
+
+  test(
+    'makeup, perfume, gift sets and shampoo are never picked as skin care',
+    () {
+      var id = 0;
+      Product of(String category, String name) => Product(
+        id: ++id,
+        brand: 'TEST',
+        name: name,
+        category: category,
+        zone: 'Лицо',
+        price: 5000,
+        art: 'bottle',
+        color: 0,
+        description: '',
+        naturalPercent: 80,
+        createdAt: 1,
+        inci: 'Water, Niacinamide, Salicylic Acid',
+      );
+      final r = CareSelectionService.select(
+        const CareNeed(concerns: {SkinConcern.acne}),
+        [
+          of('Макияж', 'Magic Cushion'),
+          of('Парфюмерия', 'Eau de Parfum'),
+          of('Подарки', 'Gift Set'),
+          of('Волосы', 'Clarifying Shampoo'),
+          of('Уход за лицом', 'Clarifying Serum'),
+        ],
+      );
+      expect(r.matches.map((m) => m.product.name), ['Clarifying Serum']);
+      expect(
+        r.exclusions
+            .where((e) => e.reason == 'Не средство ухода за кожей')
+            .length,
+        4,
+      );
+    },
+  );
 }
