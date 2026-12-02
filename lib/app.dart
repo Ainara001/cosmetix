@@ -10,6 +10,7 @@ import 'package:cosmetix/providers/auth_provider.dart';
 import 'package:cosmetix/providers/cart_provider.dart';
 import 'package:cosmetix/providers/catalog_provider.dart';
 import 'package:cosmetix/services/shade_matching/shade_matcher.dart';
+import 'package:cosmetix/repositories/feedback_repository.dart';
 import 'package:cosmetix/repositories/foundation_shade_repository.dart';
 import 'package:cosmetix/core/colour/colour_science.dart';
 import 'package:cosmetix/providers/offer_sync_provider.dart';
@@ -95,7 +96,13 @@ class _CosmetixAppState extends State<CosmetixApp> {
     _settings = SettingsProvider(SettingsRepository(h));
     final users = UserRepository(h);
     _safetyProvider = SafetyProvider(_safety);
-    _reco = RecommendationService(_products, _safety, users, CareRepository(h));
+    _reco = RecommendationService(
+      _products,
+      _safety,
+      users,
+      CareRepository(h),
+      FeedbackRepository(h),
+    );
     _ai = AiProvider(SettingsRepository(h));
     // the Gemini API terms: no remote AI for under-18s or for an unknown age
     _ai.ageSource = () => _auth.user?.age;

@@ -15,7 +15,7 @@ class DatabaseHelper {
   static const dbName = 'cosmetix.db';
 
   /// Increase this number and extend [_onUpgrade] when the schema changes.
-  static const dbVersion = 21;
+  static const dbVersion = 22;
 
   final String? path;
   Database? _db;
@@ -218,7 +218,23 @@ class DatabaseHelper {
       await _addColumn(db, 'users', 'skin_lab_b', 'REAL');
       await _addColumn(db, 'users', 'skin_lab_at', 'INTEGER');
     },
+    // the person's own feedback on products (suited, liked the shade, wants
+    // similar ones): it adapts the next picks. A new table only.
+    22: (db) async {
+      await db.execute(_schemaV22);
+    },
   };
+
+  static const _schemaV22 = '''
+CREATE TABLE IF NOT EXISTS product_feedback (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  suited INTEGER CHECK (suited IS NULL OR suited IN (0, 1)),
+  shade_liked INTEGER CHECK (shade_liked IS NULL OR shade_liked IN (0, 1)),
+  want_similar INTEGER CHECK (want_similar IS NULL OR want_similar IN (0, 1)),
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, product_id)
+)''';
 
   static const _schemaV20 = [
     '''

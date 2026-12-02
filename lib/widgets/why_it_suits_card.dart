@@ -34,6 +34,8 @@ class WhyItSuitsCard extends StatelessWidget {
               MatchReasonType.previousReaction ||
               MatchReasonType.sharedIngredient ||
               MatchReasonType.shadeOff ||
+              MatchReasonType.feedbackNotSuited ||
+              MatchReasonType.shadeDisliked ||
               MatchReasonType.skinShadeOff => Icons.info_outline,
               MatchReasonType.owned => Icons.shopping_bag_outlined,
               _ => Icons.check_circle_outline,
@@ -42,6 +44,8 @@ class WhyItSuitsCard extends StatelessWidget {
               MatchReasonType.previousReaction ||
               MatchReasonType.sharedIngredient ||
               MatchReasonType.shadeOff ||
+              MatchReasonType.feedbackNotSuited ||
+              MatchReasonType.shadeDisliked ||
               MatchReasonType.skinShadeOff => AppColors.sale,
               MatchReasonType.owned => context.pal.accent,
               _ => AppColors.success,
@@ -153,6 +157,18 @@ class WhyItSuitsCard extends StatelessWidget {
         return trf('Оттенок может не совпасть с вашим тоном кожи: {v}', {
           'v': detail,
         });
+      case MatchReasonType.feedbackSuited:
+        return tr('Вы отметили, что это средство вам подошло');
+      case MatchReasonType.feedbackNotSuited:
+        return tr('Вы отметили, что это средство не подошло, поэтому оно ниже');
+      case MatchReasonType.shadeDisliked:
+        return tr('Вам не понравился этот оттенок, поэтому он ниже');
+      case MatchReasonType.similarToLiked:
+        return trf('Похоже на средство, которое вам подошло: {v}', {
+          'v': r.detail,
+        });
+      case MatchReasonType.closeToLikedShade:
+        return trf('Оттенок близок к понравившемуся: {v}', {'v': r.detail});
     }
   }
 }
