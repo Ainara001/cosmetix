@@ -1923,4 +1923,8 @@ You are responsible for the accuracy of the data you provide and for keeping you
   'Цвета оттенков — оценка по изображениям, а не измерение: сравнение приблизительное.': 'Shade colours are estimates from images, not measurements: the comparison is approximate.',
   'Почти тот же цвет': 'Almost the same colour',
   'Близкий цвет': 'A close colour',
+  'Товаров с проверенной ценой пока нет.': 'No products with a verified price yet.',
+  'Подходят по составу, цена не подтверждена: {n}': 'Fit by ingredients, price not confirmed: {n}',
+  'Проверенной цены нет, поэтому уложиться в бюджет или нет, сказать нельзя. Цену уточните в магазине.': 'There is no verified price, so whether it fits the budget cannot be said. Check the price in the shop.',
+  'Не средство ухода за кожей': 'Not a skin care product',
 };
