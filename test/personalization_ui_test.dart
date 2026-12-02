@@ -231,6 +231,9 @@ void main() {
       await t.pumpWidget(CosmetixApp(helper: helper));
       await pumpUntil(t, find.text('Кабинет'));
       nav(t).pushNamed(AppRoutes.catalog);
+      // wait for the personalised order instead of a fixed time: on a loaded
+      // machine the catalog takes longer to load
+      await pumpUntil(t, find.text('Для вас'));
       await _settle(t);
 
       expect(find.text('Для вас'), findsOneWidget);
@@ -242,6 +245,7 @@ void main() {
       await t.tap(find.byTooltip('Сортировка'));
       await _settle(t);
       await t.tap(find.text('По новизне').last);
+      await pumpUntil(t, find.text('Moisturizing Cream'));
       await _settle(t);
       expect(find.text('Для вас'), findsNothing);
       expect(find.text('По новизне'), findsOneWidget);
