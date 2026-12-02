@@ -196,37 +196,95 @@ void main() {
     );
   });
 
-  testWidgets('a small screen: the keyboard closes and the results scroll into view', (
-    t,
-  ) async {
-    await pump(t, [
-      _p(1, 'Water, Niacinamide, Salicylic Acid', price: 4500, name: 'Сыворотка'),
-    ], height: 1700);
+  testWidgets(
+    'a small screen: the keyboard closes and the results scroll into view',
+    (t) async {
+      await pump(t, [
+        _p(
+          1,
+          'Water, Niacinamide, Salicylic Acid',
+          price: 4500,
+          name: 'Сыворотка',
+        ),
+      ], height: 1700);
 
-    final list = find.byType(Scrollable).first;
-    await t.scrollUntilVisible(find.byType(TextField), 200, scrollable: list);
-    await t.tap(find.byType(TextField));
-    await t.enterText(find.byType(TextField), '10000');
-    await t.scrollUntilVisible(find.text('Подобрать'), 200, scrollable: list);
-    await t.tap(find.text('Подобрать'));
-    await t.pumpAndSettle();
+      final list = find.byType(Scrollable).first;
+      await t.scrollUntilVisible(find.byType(TextField), 200, scrollable: list);
+      await t.tap(find.byType(TextField));
+      await t.enterText(find.byType(TextField), '10000');
+      await t.scrollUntilVisible(find.text('Подобрать'), 200, scrollable: list);
+      await t.tap(find.text('Подобрать'));
+      await t.pumpAndSettle();
 
-    // the keyboard (text focus) is gone
-    expect(FocusManager.instance.primaryFocus?.debugLabel, isNot('EditableText'));
-    // the first result line is on the screen, not below it
-    final top = t.getTopLeft(find.textContaining('Найдено товаров')).dy;
-    expect(top, lessThan(1700 / 3));
-    expect(top, greaterThanOrEqualTo(0));
-  });
+      // the keyboard (text focus) is gone
+      expect(
+        FocusManager.instance.primaryFocus?.debugLabel,
+        isNot('EditableText'),
+      );
+      // the first result line is on the screen, not below it
+      final top = t.getTopLeft(find.textContaining('Найдено товаров')).dy;
+      expect(top, lessThan(1700 / 3));
+      expect(top, greaterThanOrEqualTo(0));
+    },
+  );
 
   testWidgets('the search key of the keyboard runs the selection', (t) async {
     await pump(t, [
-      _p(1, 'Water, Niacinamide, Salicylic Acid', price: 4500, name: 'Сыворотка'),
+      _p(
+        1,
+        'Water, Niacinamide, Salicylic Acid',
+        price: 4500,
+        name: 'Сыворотка',
+      ),
     ]);
     await t.ensureVisible(find.byType(TextField));
     await t.enterText(find.byType(TextField), '10000');
     await t.testTextInput.receiveAction(TextInputAction.search);
     await t.pumpAndSettle();
     expect(find.textContaining('Найдено товаров'), findsOneWidget);
+  });
+
+  testWidgets(
+    'acne: the result says when to see a dermatologist, with the source',
+    (t) async {
+      await pump(t, [
+        _p(
+          1,
+          'Water, Niacinamide, Salicylic Acid',
+          price: 4500,
+          name: 'Сыворотка',
+        ),
+      ]);
+      await t.ensureVisible(find.text('Подобрать'));
+      await t.tap(find.text('Подобрать'));
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('care-doctor-advice')), findsOneWidget);
+      expect(find.textContaining('6–8 недель'), findsOneWidget);
+      expect(
+        find.textContaining('American Academy of Dermatology'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets('no acne: no dermatologist card', (t) async {
+    t.view.physicalSize = const Size(1080, 3000);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        home: CareSelectionScreen(
+          products: [_p(1, 'Water, Hyaluronic Acid', price: 3000)],
+          initialSkinType: SkinType.dry,
+          initialConcerns: const {SkinConcern.dryness},
+        ),
+      ),
+    );
+    await t.pump();
+    await t.ensureVisible(find.text('Подобрать'));
+    await t.tap(find.text('Подобрать'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('care-doctor-advice')), findsNothing);
   });
 }

@@ -89,6 +89,22 @@ void main() {
     expect(r.issues, contains(SkinColourIssue.colourCast));
   });
 
+  test('a redder cheek is pointed out; an even face gives no hint', () {
+    final even = est.estimate(paint((x, y, c) => skin[c]), mesh);
+    expect(redderZones(even), isEmpty);
+    // the person's right cheek is on the left of the picture
+    final zones = FaceZones.of(_geometry(mesh, w, h));
+    final photo = paint((x, y, c) {
+      final p = Offset(x.toDouble(), y.toDouble());
+      if (zones.zoneAt(p) == FaceZone.cheekRight) {
+        return const [214, 150, 135][c]; // redder: higher a*
+      }
+      return skin[c];
+    });
+    final r = est.estimate(photo, mesh);
+    expect(redderZones(r), [FaceZone.cheekRight]);
+  });
+
   test('no face area in the picture: too few zones', () {
     final small = meanFace(const Offset(30, 30), 8); // a face of a few pixels
     final r = est.estimate(paint((x, y, c) => skin[c]), small);
