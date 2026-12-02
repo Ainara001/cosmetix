@@ -1852,4 +1852,5 @@ You are responsible for the accuracy of the data you provide and for keeping you
   'Чистый витамин C может пощипывать чувствительную кожу.':
       'Pure vitamin C may sting sensitive skin.',
   'Не вошли в подбор': 'Left out of the selection',
+  'Указать год рождения': 'Enter year of birth',
 };
