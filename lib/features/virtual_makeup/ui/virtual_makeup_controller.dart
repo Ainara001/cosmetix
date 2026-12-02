@@ -10,6 +10,7 @@ import '../domain/makeup_look.dart';
 import '../engine/blemish_suggester.dart';
 import '../engine/pigment_backend.dart';
 import '../engine/makeup_backend.dart';
+import '../engine/tone_compare.dart';
 import '../engine/protection_mask.dart';
 import '../landmarks/face_landmark_provider.dart';
 import '../engine/rgba_image.dart';
@@ -138,6 +139,8 @@ class VirtualMakeupController extends ChangeNotifier {
       look = firstLook;
       compare = CompareMode.result;
       _setStatus(MakeupStatus.ready);
+      // a new photo: the compared tones are rendered on it again
+      if (toneOptions.isNotEmpty) unawaited(_renderTones());
     } catch (e) {
       debugPrint('virtual makeup: $e');
       if (!_superseded(seq)) _refuse(hadPhoto, MakeupStatus.failed);
@@ -171,6 +174,10 @@ class VirtualMakeupController extends ChangeNotifier {
     _disposeLater(resultImage);
     _disposeLater(protectionOverlay);
     _disposeLater(suggestionOverlay);
+    for (final i in toneImages) {
+      _disposeLater(i);
+    }
+    toneImages = [];
     originalImage = resultImage = protectionOverlay = suggestionOverlay = null;
     face = null;
     protection = null;
@@ -199,6 +206,71 @@ class VirtualMakeupController extends ChangeNotifier {
   void setZone(MakeupZone zone, ZoneLook value) {
     look = look.withZone(zone, value);
     _scheduleRender();
+    // the compared tones use the same intensity and coverage as the tone
+    // control: a change there re-renders them all
+    if (zone == MakeupZone.foundation && toneOptions.isNotEmpty) {
+      unawaited(_renderTones());
+    }
+    _notify();
+  }
+
+  // ------------------------------------------------- comparing tones (stage 6)
+
+  /// Up to [ToneCompare.maxOptions] tones on this photo, with the SAME
+  /// intensity and coverage (those of the tone control).
+  final List<ToneOption> toneOptions = [];
+  List<ui.Image?> toneImages = [];
+  List<ToneDifference?> toneDiffs = [];
+  int _toneSeq = 0;
+
+  /// False when the list is full or the tone is already in it.
+  bool addTone(ToneOption option) {
+    if (toneOptions.length >= ToneCompare.maxOptions ||
+        toneOptions.contains(option)) {
+      return false;
+    }
+    toneOptions.add(option);
+    unawaited(_renderTones());
+    _notify();
+    return true;
+  }
+
+  void removeTone(int index) {
+    if (index < 0 || index >= toneOptions.length) return;
+    toneOptions.removeAt(index);
+    unawaited(_renderTones());
+    _notify();
+  }
+
+  Future<void> _renderTones() async {
+    final f = face;
+    final seq = ++_toneSeq;
+    if (f == null) return;
+    final images = <ui.Image?>[];
+    final diffs = <ToneDifference?>[];
+    for (final o in List<ToneOption>.of(toneOptions)) {
+      final px = await backend.render(
+        MakeupRequest(
+          face: f,
+          look: ToneCompare.lookFor(look, o),
+          protection: protection,
+        ),
+      );
+      if (_disposed || seq != _toneSeq) return;
+      diffs.add(ToneCompare.difference(f, px));
+      images.add(await PhotoDecoder.toUiImage(px));
+    }
+    if (_disposed || seq != _toneSeq) {
+      for (final i in images) {
+        i?.dispose();
+      }
+      return;
+    }
+    for (final old in toneImages) {
+      _disposeLater(old);
+    }
+    toneImages = images;
+    toneDiffs = diffs;
     _notify();
   }
 

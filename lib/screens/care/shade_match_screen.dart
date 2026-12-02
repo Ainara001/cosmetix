@@ -11,7 +11,7 @@ import 'package:cosmetix/providers/catalog_provider.dart';
 import 'package:cosmetix/repositories/foundation_shade_repository.dart';
 import 'package:cosmetix/routes/app_routes.dart';
 import 'package:cosmetix/services/shade_matching/shade_matcher.dart';
-import 'package:cosmetix/services/skin_colour/colour_science.dart';
+import 'package:cosmetix/core/colour/colour_science.dart';
 import 'package:cosmetix/widgets/app_card.dart';
 import 'package:cosmetix/widgets/common_widgets.dart';
 import 'package:cosmetix/widgets/custom_button.dart';

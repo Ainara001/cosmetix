@@ -4,7 +4,7 @@ import 'package:cosmetix/core/beauty/beauty_codes.dart';
 import 'package:cosmetix/models/ai_models.dart';
 import 'package:cosmetix/models/beauty_profile.dart';
 import 'package:cosmetix/services/ai/beauty_profile_merger.dart';
-import 'package:cosmetix/services/skin_colour/colour_science.dart';
+import 'package:cosmetix/core/colour/colour_science.dart';
 import 'package:cosmetix/services/skin_colour/skin_colour_estimator.dart';
 import 'package:cosmetix/core/face/face_zones.dart';
 

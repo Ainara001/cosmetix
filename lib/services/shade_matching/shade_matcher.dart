@@ -1,5 +1,9 @@
 import 'package:cosmetix/repositories/foundation_shade_repository.dart';
-import 'package:cosmetix/services/skin_colour/colour_science.dart';
+import 'package:cosmetix/core/colour/colour_difference.dart';
+import 'package:cosmetix/core/colour/colour_science.dart';
+
+export 'package:cosmetix/core/colour/colour_difference.dart'
+    show Lightness, HueShift;
 
 /// What the person wants from a complexion product (all optional).
 class ShadeNeed {
@@ -40,10 +44,6 @@ class ShadeCandidate {
   final ComplexionInfo info;
   final FoundationShade shade;
 }
-
-enum Lightness { lighter, darker, close }
-
-enum HueShift { pinker, yellower, close }
 
 /// One proposal, with the numbers behind it and the reasons in words.
 class ShadeMatch {
@@ -102,12 +102,6 @@ class ShadeMatchResult {
 /// preference, never a filter). The thresholds of the words (lighter, pinker)
 /// are engineering choices, written in docs/shade-matching.md.
 abstract final class ShadeMatcher {
-  /// |ΔL*| up to this is "close in lightness".
-  static const lightnessClose = 2.0;
-
-  /// |Δh| (degrees) up to this is "close in hue".
-  static const hueClose = 3.0;
-
   static const preferencePenalty = 1.5;
 
   static ShadeMatchResult match(
@@ -144,9 +138,6 @@ abstract final class ShadeMatcher {
       }
       final lab = Lab(s.labL!, s.labA!, s.labB!);
       final dL = lab.l - need.skin.l;
-      var dh = lab.hue - need.skin.hue;
-      if (dh > 180) dh -= 360;
-      if (dh < -180) dh += 360;
       bool? same(String? want, String? stated) =>
           want == null || stated == null ? null : want == stated;
       out.add(
@@ -154,17 +145,8 @@ abstract final class ShadeMatcher {
           candidate: c,
           deltaE: ColourScience.deltaE2000(need.skin, lab),
           deltaL: dL,
-          lightness: dL > lightnessClose
-              ? Lightness.lighter
-              : dL < -lightnessClose
-              ? Lightness.darker
-              : Lightness.close,
-          // a smaller hue angle is closer to red (0°), a larger one to yellow
-          hueShift: dh < -hueClose
-              ? HueShift.pinker
-              : dh > hueClose
-              ? HueShift.yellower
-              : HueShift.close,
+          lightness: ColourDifference.lightness(need.skin, lab),
+          hueShift: ColourDifference.hueShift(need.skin, lab),
           measured: s.isMeasured,
           coverageMatches: same(need.coverage, c.info.coverage),
           finishMatches: same(need.finish, c.info.finish),
