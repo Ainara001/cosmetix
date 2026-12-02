@@ -6,18 +6,24 @@ import 'package:cosmetix/services/photo_check/face_finder.dart';
 import 'package:cosmetix/services/photo_check/photo_metrics.dart';
 import 'package:cosmetix/services/photo_check/photo_pixels.dart';
 import 'package:cosmetix/services/photo_check/photo_rules.dart';
+import 'package:cosmetix/services/skin_colour/skin_colour_estimator.dart';
 
 export 'package:cosmetix/services/photo_check/face_finder.dart';
 export 'package:cosmetix/services/photo_check/photo_metrics.dart';
 export 'package:cosmetix/services/photo_check/photo_pixels.dart';
 export 'package:cosmetix/services/photo_check/photo_rules.dart';
+export 'package:cosmetix/services/skin_colour/skin_colour_estimator.dart';
 
 /// What the check found: the verdict and, when a face was measured, the numbers.
 class PhotoCheckResult {
-  const PhotoCheckResult(this.verdict, [this.metrics]);
+  const PhotoCheckResult(this.verdict, [this.metrics, this.skinColour]);
 
   final PhotoVerdict verdict;
   final PhotoMetrics? metrics;
+
+  /// The local estimate of the skin colour, for a photo that passed the check
+  /// (computed on the phone; an estimate, not a calibrated measurement).
+  final SkinColourEstimate? skinColour;
 }
 
 /// The local check that decides whether a photo may go to the AI at all.
@@ -77,7 +83,16 @@ class PhotoCheck {
     final others = [for (final f in sorted.skip(1)) (f[454] - f[234]).distance];
     try {
       final m = PhotoMeasure.measure(photo, main, otherWidths: others);
-      return PhotoCheckResult(PhotoThresholds.judge(m), m);
+      final verdict = PhotoThresholds.judge(m);
+      SkinColourEstimate? colour;
+      if (verdict.accepted) {
+        try {
+          colour = const SkinColourEstimator().estimate(photo, main);
+        } catch (_) {
+          colour = null; // the estimate is optional: the check stands
+        }
+      }
+      return PhotoCheckResult(verdict, m, colour);
     } catch (_) {
       return PhotoCheckResult(
         const PhotoVerdict.reject(PhotoIssue.checkFailed),
