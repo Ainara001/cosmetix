@@ -15,7 +15,7 @@ class DatabaseHelper {
   static const dbName = 'cosmetix.db';
 
   /// Increase this number and extend [_onUpgrade] when the schema changes.
-  static const dbVersion = 23;
+  static const dbVersion = 24;
 
   final String? path;
   Database? _db;
@@ -220,6 +220,18 @@ class DatabaseHelper {
     },
     // the person's own feedback on products (suited, liked the shade, wants
     // similar ones): it adapts the next picks. A new table only.
+    24: (db) async {
+      // reviews: where a review comes from (a person on this phone or the
+      // bundled DEMO examples) and the author's skin type and undertone when
+      // it was written, so reviews of a similar person can be found
+      await _addColumn(db, 'reviews', 'origin', "TEXT NOT NULL DEFAULT 'user'");
+      await _addColumn(db, 'reviews', 'skin_type', 'TEXT');
+      await _addColumn(db, 'reviews', 'undertone', 'TEXT');
+      // the bundled examples were written by nobody (no user)
+      await db.execute(
+        "UPDATE reviews SET origin = 'demo' WHERE user_id IS NULL",
+      );
+    },
     23: (db) async {
       // online shops (Kaspi), without a position: their checked offers come
       // from the server

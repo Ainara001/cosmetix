@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
+import 'package:cosmetix/core/beauty/beauty_codes.dart';
 import 'package:cosmetix/core/utils/app_paths.dart';
 import 'package:cosmetix/database/database_helper.dart';
 import 'package:cosmetix/models/social_models.dart';
@@ -30,9 +31,14 @@ class ReviewRepository {
     required int rating,
     required String body,
     String? photoPath,
+    SkinType? skinType,
+    Undertone? undertone,
   }) async {
     final db = await _helper.database;
     await db.insert('reviews', {
+      'origin': 'user',
+      'skin_type': skinType?.code,
+      'undertone': undertone?.code,
       'product_id': productId,
       'user_id': userId,
       'author': author,

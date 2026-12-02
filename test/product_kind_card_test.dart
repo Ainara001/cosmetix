@@ -21,7 +21,9 @@ void main() {
     await h.database;
     final db = await h.database;
     final user = await db.query('users', limit: 1);
-    all = await ProductRepository(h).getAll(user.isEmpty ? 1 : user.first['id']! as int);
+    all = await ProductRepository(
+      h,
+    ).getAll(user.isEmpty ? 1 : user.first['id']! as int);
   });
   tearDown(() => h.close());
 
@@ -50,15 +52,49 @@ void main() {
     expect(find.textContaining('смывается'), findsNothing);
   });
 
-  testWidgets('an acid product shows exfoliation and the acid near the top', (t) async {
+  testWidgets('an acid product shows exfoliation and the acid near the top', (
+    t,
+  ) async {
     await pump(t, named('BHA Blackhead Power Liquid'));
     expect(find.textContaining('Отшелушивание'), findsOneWidget);
     expect(find.textContaining('В начале состава'), findsOneWidget);
   });
 
-  testWidgets('a product the rules cannot place says it waits for review', (t) async {
+  testWidgets('a product the rules cannot place says it waits for review', (
+    t,
+  ) async {
     await pump(t, named('Retinol 0.5% in Squalane'));
     expect(find.byKey(const Key('product-kind-review')), findsOneWidget);
+  });
+
+  test('concentrations: only what the manufacturer put in the name', () {
+    expect(ProductKindCard.concentrationsInName('Niacinamide 10% + Zinc 1%'), [
+      'Niacinamide 10%',
+      'Zinc 1%',
+    ]);
+    expect(
+      ProductKindCard.concentrationsInName('Glycolic Acid 7% Toning Solution'),
+      ['Glycolic Acid 7%'],
+    );
+    expect(ProductKindCard.concentrationsInName('Retinol 0.5% in Squalane'), [
+      'Retinol 0.5%',
+    ]);
+    // no percent in the name: nothing is guessed
+    expect(ProductKindCard.concentrationsInName('Dive-In Serum'), isEmpty);
+    expect(
+      ProductKindCard.concentrationsInName(
+        'Advanced Snail 96 Mucin Power Essence',
+      ),
+      isEmpty,
+    );
+  });
+
+  testWidgets('the card shows the concentration from the name', (t) async {
+    await pump(t, named('Glycolic Acid 7% Toning Solution'));
+    expect(find.byKey(const Key('product-kind-concentration')), findsOneWidget);
+    expect(find.textContaining('Glycolic Acid 7%'), findsOneWidget);
+    await pump(t, named('Moisturizing Cream'));
+    expect(find.byKey(const Key('product-kind-concentration')), findsNothing);
   });
 
   testWidgets('makeup, perfume and the gift set get no card', (t) async {

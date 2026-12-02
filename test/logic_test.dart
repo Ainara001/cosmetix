@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:cosmetix/models/product.dart';
 import 'package:cosmetix/models/product_filter.dart';
 import 'package:cosmetix/models/safety_models.dart';
+import 'package:cosmetix/services/catalog/product_classifier.dart';
 import 'package:cosmetix/services/color_test_service.dart';
 import 'package:cosmetix/services/ingredient_analyzer.dart';
 
@@ -65,6 +66,44 @@ void main() {
         [2],
       );
       expect(run(const ProductFilter(name: 'nothing')), isEmpty);
+    });
+
+    test('a price range leaves out products without a verified price', () {
+      final withUnpriced = [...products, _p(4, 'Без цены', 0)];
+      List<Product> run(ProductFilter f) =>
+          ProductFilter.apply(withUnpriced, f, ProductSort.priceAsc);
+      // no range: every product, the unpriced one included
+      expect(run(const ProductFilter()).map((p) => p.id), contains(4));
+      // a range: the unpriced one cannot be confirmed to fit it
+      expect(run(const ProductFilter(maxPrice: 5000)).map((p) => p.id), [1, 2]);
+    });
+
+    test('texture / format: by the classified form', () {
+      final items = [
+        _p(10, 'Glow Serum', 9000, category: 'Уход за лицом', zone: 'Лицо'),
+        _p(
+          11,
+          'Moisturizing Cream',
+          9000,
+          category: 'Уход за лицом',
+          zone: 'Лицо',
+        ),
+        _p(12, 'Soothing Toner', 9000, category: 'Уход за лицом', zone: 'Лицо'),
+      ];
+      expect(ProductFilter.formOf(items[0]), ProductForm.serum);
+      final serums = ProductFilter.apply(
+        items,
+        const ProductFilter(forms: {ProductForm.serum}),
+        ProductSort.newest,
+      );
+      expect(serums.map((p) => p.id), [10]);
+      final two = ProductFilter.apply(
+        items,
+        const ProductFilter(forms: {ProductForm.serum, ProductForm.toner}),
+        ProductSort.priceAsc,
+      );
+      expect(two.map((p) => p.id).toSet(), {10, 12});
+      expect(const ProductFilter(forms: {ProductForm.gel}).isDefault, isFalse);
     });
 
     test('sorting', () {

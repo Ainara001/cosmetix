@@ -627,9 +627,11 @@ class _ProductBodyState extends State<_ProductBody> {
                       ],
                       SectionTitle(
                         trf('Отзывы{v0}', {
-                          'v0': reviews.reviews.isEmpty
+                          // reviews of people; the bundled examples are not
+                          // counted
+                          'v0': reviews.real.isEmpty
                               ? ''
-                              : ' (${reviews.reviews.length})',
+                              : ' (${reviews.real.length})',
                         }),
                         trailing: LinkText(
                           tr('Все отзывы'),
@@ -674,6 +676,15 @@ class _ProductBodyState extends State<_ProductBody> {
                                     ],
                                   ),
                                   StarRow(value: r.rating, size: 14),
+                                  if (r.isDemo)
+                                    Text(
+                                      tr(
+                                        'Пример отзыва из демо-данных, не отзыв покупателя',
+                                      ),
+                                      style: AppTextStyles.caption.copyWith(
+                                        color: AppColors.warning,
+                                      ),
+                                    ),
                                   const SizedBox(height: 4),
                                   Text(r.body, style: AppTextStyles.small),
                                 ],

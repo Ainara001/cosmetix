@@ -8,7 +8,9 @@ import 'package:cosmetix/core/utils/ui_helpers.dart';
 import 'package:cosmetix/core/utils/validators.dart';
 import 'package:cosmetix/models/product_filter.dart';
 import 'package:cosmetix/routes/route_args.dart';
+import 'package:cosmetix/services/catalog/product_classifier.dart';
 import 'package:cosmetix/services/ingredient_catalog.dart';
+import 'package:cosmetix/widgets/product_kind_card.dart';
 import 'package:cosmetix/widgets/common_widgets.dart';
 import 'package:cosmetix/widgets/custom_button.dart';
 import 'package:cosmetix/widgets/custom_text_field.dart';
@@ -167,6 +169,7 @@ class _FiltersScreenState extends State<FiltersScreen> {
               ),
             ),
             const SizedBox(height: 14),
+            ..._forms(),
             ..._composition(),
             _label(tr('Диапазон цены')),
             SliderTheme(
@@ -229,6 +232,17 @@ class _FiltersScreenState extends State<FiltersScreen> {
                 ),
               ],
             ),
+            if (_filter.hasBudget)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  tr(
+                    'С диапазоном цены показываются только товары с проверенной ценой магазина.',
+                  ),
+                  key: const Key('filter-budget-note'),
+                  style: AppTextStyles.caption.copyWith(color: pal.subtext),
+                ),
+              ),
             const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.all(14),
@@ -277,6 +291,39 @@ class _FiltersScreenState extends State<FiltersScreen> {
 
   /// "Composition" block: acids, actives and "free of" choices, matched
   /// against the published INCI list of every product.
+  /// Texture / format chips: only the forms some catalog product has, each
+  /// with how many products it would leave.
+  List<Widget> _forms() {
+    final counts = <ProductForm, int>{};
+    for (final p in widget.args.products) {
+      final f = ProductFilter.formOf(p);
+      if (f != null) counts[f] = (counts[f] ?? 0) + 1;
+    }
+    if (counts.isEmpty) return const [];
+    final forms = ProductForm.values.where(counts.containsKey);
+    return [
+      _label(tr('Текстура и формат')),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final f in forms)
+            FilterChip(
+              key: Key('filter-form-${f.name}'),
+              label: Text('${ProductKindCard.formLabel(f)} (${counts[f]})'),
+              selected: _filter.forms.contains(f),
+              onSelected: (on) => setState(() {
+                final set = {..._filter.forms};
+                on ? set.add(f) : set.remove(f);
+                _filter = _filter.copyWith(forms: set);
+              }),
+            ),
+        ],
+      ),
+      const SizedBox(height: 14),
+    ];
+  }
+
   List<Widget> _composition() {
     final pal = context.pal;
     Widget group(IngredientKind kind) => Padding(
