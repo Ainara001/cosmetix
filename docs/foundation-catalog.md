@@ -30,7 +30,7 @@
 ## Состояние на 2026-12-02
 
 * В каталоге один тональный товар: Missha Magic Cushion Moist Up (тип `cushion`).
-* **Оттенков 0.** Официальные страницы проверить не удалось: missha.us — припаркованный домен, misshaus.com отвечал HTTP 429 на каждый запрос, missha.com не показывает товар, страница INCIDecoder перенаправляет на другой домен. Ограничения сайтов не обходились.
+* **Оттенки: No.21 Light Beige и No.23 Natural Beige** (доверие `third_party`). Совпадают у двух ритейлеров: [Ladymakeup](https://www.ladymakeup.com/shop/missha_magic_cushion_moist_up_spf50_pa_15_g.html) и [YesStyle](https://www.yesstyle.com/en/missha-magic-cushion-moist-up-2-colors-15g/info.html/pid.1048998333). Там же SPF50+ PA+++; финиш «radiant» — по описанию Ladymakeup. Уровень покрытия не указан нигде. Подтон ритейлеры называют по-разному, поэтому он пустой. Официальные страницы Missha прочитать не удалось (missha.us — припаркованный домен, misshaus.com отвечал 429); ограничения сайтов не обходились.
 * Измеренных цветов 0.
 
 ## Что нужно, чтобы заполнить

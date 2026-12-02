@@ -127,6 +127,10 @@ void main() {
       final all = await FoundationShadeRepository(h).all();
       expect(all, isNotEmpty);
       expect(all.first.type, 'cushion');
+      // the range two retailers agree on; no colour is published, none is made up
+      expect(all.first.shades.map((s) => s.code), ['No.21', 'No.23']);
+      expect(all.first.shades.every((s) => s.colour == null), isTrue);
+      expect(all.first.confidence, 'third_party');
       expect(all.expand((p) => p.measured), isEmpty);
     },
   );

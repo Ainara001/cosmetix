@@ -6,13 +6,30 @@
       "product": "Missha|Magic Cushion Moist Up",
       "type": "cushion",
       "coverage": null,
-      "finish": null,
-      "spf": null,
-      "source_url": "https://incidecoder.com/products/missha-magic-cushion-moist-up",
+      "finish": "radiant",
+      "spf": "SPF50+ PA+++",
+      "source_url": "https://www.ladymakeup.com/shop/missha_magic_cushion_moist_up_spf50_pa_15_g.html",
       "checked_at": "2026-12-02",
-      "confidence": "unconfirmed",
-      "note": "The shade range could not be checked on 2026-12-02: missha.us is a parked domain, misshaus.com answered HTTP 429 to every request, missha.com showed no product, and the INCIDecoder page redirects to another domain. No shade is listed until a source confirms it; no colour exists until a physical sample is measured.",
-      "shades": []
+      "confidence": "third_party",
+      "note": "Two retailers agree on the range #21 and #23 and on SPF50+ PA+++: Ladymakeup (options 'No21 Light Beige', 'No23 Natural Beige'; 'radiant finish') and YesStyle https://www.yesstyle.com/en/missha-magic-cushion-moist-up-2-colors-15g/info.html/pid.1048998333 ('#21', '#23'). No coverage level is stated by either. The manufacturer's own pages could not be read on 2026-12-02 (missha.us parked, misshaus.com HTTP 429). No shade colour is published by either retailer; colours stay empty until a physical sample is measured.",
+      "shades": [
+        {
+          "code": "No.21",
+          "name": "Light Beige",
+          "source_url": "https://www.ladymakeup.com/shop/missha_magic_cushion_moist_up_spf50_pa_15_g.html",
+          "checked_at": "2026-12-02",
+          "confidence": "third_party",
+          "note": "Undertone not stated consistently by retailers ('neutral' in one description only): left empty."
+        },
+        {
+          "code": "No.23",
+          "name": "Natural Beige",
+          "source_url": "https://www.ladymakeup.com/shop/missha_magic_cushion_moist_up_spf50_pa_15_g.html",
+          "checked_at": "2026-12-02",
+          "confidence": "third_party",
+          "note": "Ladymakeup's description also calls it 'Natural Medium Beige - tanned beige'; the option name is used."
+        }
+      ]
     }
   ]
 }
