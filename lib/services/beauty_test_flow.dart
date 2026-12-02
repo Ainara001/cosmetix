@@ -32,6 +32,7 @@ class BeautyTestFlow {
     required SkinType skinType,
     required Set<SkinConcern> concerns,
     VisionAnalysis? vision,
+    SkinTone? measuredTone,
   }) {
     // too many skipped questions: nothing is guessed, the photo fills it in
     final weak = color.isWeak;
@@ -42,6 +43,10 @@ class BeautyTestFlow {
       colorType: weak ? null : color.colorType,
       concerns: [for (final c in concerns) c.label],
     );
-    return BeautyProfileMerger.merge(questionnaire, vision);
+    return BeautyProfileMerger.merge(
+      questionnaire,
+      vision,
+      measuredTone: measuredTone,
+    );
   }
 }

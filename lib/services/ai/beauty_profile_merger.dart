@@ -24,14 +24,31 @@ class MergedBeauty {
 class BeautyProfileMerger {
   BeautyProfileMerger._();
 
+  /// [measuredTone] is the skin tone computed on the phone from the photo's
+  /// pixels (`SkinColourEstimator`, ITA°). The person's own answer wins; a
+  /// measurement wins over the language model's guess.
   static MergedBeauty merge(
     BeautyProfile questionnaire,
-    VisionAnalysis? vision,
-  ) {
+    VisionAnalysis? vision, {
+    SkinTone? measuredTone,
+  }) {
     // no decision by the model's own number: whether a photo is good enough
     // was decided on the phone (PhotoCheck) before it was sent at all
     if (vision == null) {
-      return MergedBeauty(profile: questionnaire, vision: vision);
+      if (measuredTone == null || questionnaire.skinTone != null) {
+        return MergedBeauty(profile: questionnaire, vision: vision);
+      }
+      return MergedBeauty(
+        profile: BeautyProfile(
+          skinType: questionnaire.skinType,
+          skinTone: measuredTone,
+          undertone: questionnaire.undertone,
+          colorType: questionnaire.colorType,
+          concerns: questionnaire.concerns,
+          source: BeautySource.questionnairePhoto,
+        ),
+        photoUsed: true,
+      );
     }
     var undertone = questionnaire.undertone;
     if (undertone == null) {
@@ -45,7 +62,7 @@ class BeautyProfileMerger {
     return MergedBeauty(
       profile: BeautyProfile(
         skinType: questionnaire.skinType,
-        skinTone: questionnaire.skinTone ?? vision.skinTone,
+        skinTone: questionnaire.skinTone ?? measuredTone ?? vision.skinTone,
         undertone: undertone,
         colorType: questionnaire.colorType ?? vision.colorType,
         concerns: questionnaire.concerns,
