@@ -873,6 +873,7 @@ You are responsible for the accuracy of the data you provide and for keeping you
   'Недоступно': 'Unavailable',
   'Адрес не задан': 'Address not set',
   'Не проверено': 'Not checked',
+  'нет на карте': 'not on the map',
   'Сервер': 'Server',
   'Текстовая модель не установлена на сервере.':
       'The text model is not installed on the server.',

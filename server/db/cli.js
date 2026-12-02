@@ -1,11 +1,12 @@
 'use strict';
 
-// node db/cli.js migrate | seed | create-admin <username>
+// node db/cli.js migrate | seed | import-offers <file.json> | create-admin <username>
 require('../env').loadEnv();
 
 const { createPool } = require('./pool');
 const { migrate } = require('./migrate');
 const { seedCatalog } = require('./seed');
+const { importOffers } = require('./import_offers');
 const { hashPassword } = require('../auth');
 
 async function readPassword() {
@@ -43,6 +44,10 @@ async function main() {
           ? 'catalog loaded from seed/catalog.json'
           : 'the catalog already has products: nothing changed',
       );
+    } else if (cmd === 'import-offers') {
+      if (!arg) throw new Error('Usage: node db/cli.js import-offers <file.json>');
+      const n = await importOffers(pool, arg);
+      console.log(`${n} offers written from ${arg}`);
     } else if (cmd === 'create-admin') {
       if (!arg) throw new Error('Usage: node db/cli.js create-admin <username>');
       const password = await readPassword();
@@ -59,7 +64,7 @@ async function main() {
       );
       console.log(`admin "${arg}" saved`);
     } else {
-      console.error('Usage: node db/cli.js migrate | seed | create-admin <username>');
+      console.error('Usage: node db/cli.js migrate | seed | import-offers <file.json> | create-admin <username>');
       process.exit(1);
     }
   } finally {

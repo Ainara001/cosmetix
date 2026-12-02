@@ -173,10 +173,23 @@ class StorePrice {
     this.url,
     this.urlKind = UrlKind.none,
     this.sourceText = '',
+    this.volumeText,
+    this.variantText,
   });
 
   final int storeId;
   final String storeName;
+
+  /// The size and the shade the offer is for ("100 мл", "21"), as the person
+  /// who checked it wrote them; null when not given.
+  final String? volumeText;
+  final String? variantText;
+
+  /// "100 мл · 21", empty when neither is known.
+  String get packText => [
+    volumeText,
+    variantText,
+  ].whereType<String>().where((s) => s.trim().isNotEmpty).join(' · ');
 
   /// Metres from the user (or from the city centre until the location is
   /// known).
@@ -242,13 +255,23 @@ class StorePrice {
     url: url,
     urlKind: urlKind,
     sourceText: sourceText,
+    volumeText: volumeText,
+    variantText: variantText,
   );
 
-  String get distanceLabel => distanceM >= 1000
+  /// "1,2 км от вас"; a shop without a position (an online marketplace) has
+  /// no distance at all.
+  String get distanceLabel => !hasPosition
+      ? tr('нет на карте')
+      : distanceM >= 1000
       ? trf('{v0} км от вас', {
           'v0': (distanceM / 1000).toStringAsFixed(1).replaceAll('.', ','),
         })
       : trf('{distanceM} м от вас', {'distanceM': distanceM});
+
+  /// For "nearest first": a shop without a position goes after every shop
+  /// that has one.
+  int get sortDistance => hasPosition ? distanceM : 1 << 30;
 
   /// "открыто до 22:00" / "закрыто, откроется в 10:00"; empty when unknown.
   String openStatus(DateTime now) => openStatusOf(hours, now);
@@ -275,6 +298,8 @@ class StorePrice {
     url: m['url'] as String?,
     urlKind: UrlKind.of(m['url_kind'] as String?),
     sourceText: m['offer_source'] as String? ?? '',
+    volumeText: m['volume_text'] as String?,
+    variantText: m['variant_text'] as String?,
   );
 }
 

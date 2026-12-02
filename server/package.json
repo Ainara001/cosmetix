@@ -9,6 +9,7 @@
     "test": "node --test \"test/*.test.js\"",
     "migrate": "node db/cli.js migrate",
     "seed": "node db/cli.js seed",
+    "import-offers": "node db/cli.js import-offers",
     "create-admin": "node db/cli.js create-admin"
   },
   "engines": {

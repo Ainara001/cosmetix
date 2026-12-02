@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:sqflite/sqflite.dart';
 
 import 'package:cosmetix/database/catalog_data.dart';
@@ -27,6 +29,10 @@ class SeedData {
 
     for (final s in StoreData.stores) {
       batch.insert('stores', _storeRow(s));
+    }
+    // online shops after the shops on the map, so their ids stay 1..N
+    for (final s in StoreData.online) {
+      batch.insert('stores', _onlineRow(s));
     }
 
     for (final i in catalog.ingredients) {
@@ -178,7 +184,9 @@ class SeedData {
         _productRow(id, p, now - (products.length - i) * 3600000),
         conflictAlgorithm: ConflictAlgorithm.ignore,
       );
-      for (var s = 0; s < (storeCount ?? 0); s++) {
+      // demo prices only for the shops on the map (an online shop has none)
+      final mapShops = math.min(storeCount ?? 0, StoreData.stores.length);
+      for (var s = 0; s < mapShops; s++) {
         batch.insert(
           'product_prices',
           _offerRow(id, p, s),
@@ -196,6 +204,37 @@ class SeedData {
       _insertTraits(batch, id, p);
     }
     await batch.commit(noResult: true);
+  }
+
+  static Map<String, Object?> _onlineRow(OnlineStoreSeed s) => {
+    'name': s.name,
+    'distance_m': 0,
+    'address': s.address,
+    'rating': 0.0,
+    'lat': null,
+    'lng': null,
+    'chain': s.chain,
+    'hours': '',
+    'source': s.source,
+  };
+
+  /// Adds the online shops a database does not have yet (schema v23). Only to
+  /// a database that already has its shops: a fresh install adds them in
+  /// [insertAll], after the shops on the map.
+  static Future<void> applyOnlineStores(DatabaseExecutor db) async {
+    final count = Sqflite.firstIntValue(
+      await db.rawQuery('SELECT COUNT(*) FROM stores'),
+    );
+    if ((count ?? 0) == 0) return;
+    for (final s in StoreData.online) {
+      final have = await db.query(
+        'stores',
+        columns: ['id'],
+        where: 'name = ? AND address = ?',
+        whereArgs: [s.name, s.address],
+      );
+      if (have.isEmpty) await db.insert('stores', _onlineRow(s));
+    }
   }
 
   static Map<String, Object?> _storeRow(StoreSeed s) => {

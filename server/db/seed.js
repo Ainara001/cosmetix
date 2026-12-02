@@ -114,6 +114,7 @@ async function seedCatalog(pool, { file = CATALOG } = {}) {
         `SELECT setval(pg_get_serial_sequence('${t}', 'id'), (SELECT max(id) FROM ${t}))`,
       );
     }
+    await ensureOnlineStores(client);
     await client.query('COMMIT');
     return true;
   } catch (e) {
@@ -124,4 +125,23 @@ async function seedCatalog(pool, { file = CATALOG } = {}) {
   }
 }
 
-module.exports = { seedCatalog };
+/**
+ * Shops without a place on the map (online marketplaces), added once. The
+ * same rows as migrations/003_online_stores.sql adds to an existing catalog.
+ */
+const ONLINE_STORES = [
+  { name: 'Kaspi Магазин', chain: 'Kaspi', address: 'Онлайн, доставка по Астане', source: 'kaspi.kz' },
+];
+
+async function ensureOnlineStores(client) {
+  for (const s of ONLINE_STORES) {
+    await client.query(
+      `INSERT INTO stores (name, chain, address, lat, lng, hours, source)
+       SELECT $1::text, $2::text, $3::text, NULL, NULL, '', $4::text
+        WHERE NOT EXISTS (SELECT 1 FROM stores WHERE name = $1::text AND address = $3::text)`,
+      [s.name, s.chain, s.address, s.source],
+    );
+  }
+}
+
+module.exports = { seedCatalog, ensureOnlineStores, ONLINE_STORES };

@@ -18,7 +18,13 @@ class ServerOffer {
     required this.source,
     required this.method,
     required this.checkedAt,
+    this.volumeText,
+    this.variantText,
   });
+
+  /// The size and the shade the offer is for, as the person wrote them.
+  final String? volumeText;
+  final String? variantText;
 
   final String brand;
   final String productName;
@@ -50,8 +56,19 @@ class ServerOffer {
     int? whole(String k) {
       final v = j[k];
       if (v == null) return null;
-      if (v is! int || v <= 0) throw FormatException('offer: "$k" is not a price');
+      if (v is! int || v <= 0) {
+        throw FormatException('offer: "$k" is not a price');
+      }
       return v;
+    }
+
+    String? short(String k, int max) {
+      final v = j[k];
+      if (v == null) return null;
+      if (v is! String || v.length > max) {
+        throw FormatException('offer: "$k" is not a short text');
+      }
+      return v.trim().isEmpty ? null : v.trim();
     }
 
     final checked = DateTime.tryParse(text('checkedAt'));
@@ -71,6 +88,8 @@ class ServerOffer {
       source: text('source'),
       method: text('method'),
       checkedAt: checked.millisecondsSinceEpoch,
+      volumeText: short('volumeText', 60),
+      variantText: short('variantText', 120),
     );
   }
 }

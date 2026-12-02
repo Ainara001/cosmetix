@@ -120,7 +120,7 @@ test('PostgreSQL catalog API', { skip: SKIP }, async (t) => {
     for (const [path, min] of [
       ['categories', 6],
       ['brands', 20],
-      ['stores', 13],
+      ['stores', 14], // 13 shops on the map + 1 online (migrations/003)
       ['ingredients', 19],
     ]) {
       const r = await app.call(`/v1/catalog/${path}`);
@@ -129,6 +129,8 @@ test('PostgreSQL catalog API', { skip: SKIP }, async (t) => {
     }
     const stores = (await app.call('/v1/catalog/stores')).data.items;
     assert.ok(stores.every((s) => s.source), 'every shop names where its position comes from');
+    const online = stores.filter((s) => s.lat === null || s.lat === undefined);
+    assert.deepEqual(online.map((s) => s.name), ['Kaspi Магазин']);
   });
 
   await t.test('wrong method on a known path is 405', async () => {

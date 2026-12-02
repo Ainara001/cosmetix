@@ -270,7 +270,7 @@ void main() {
       test('the catalog really stores the shades (DB v8+)', () {
         final withShade = candidates.where((c) => c.product.shade != null);
         expect(withShade.length, 16);
-        expect(DatabaseHelper.dbVersion, 22); // v19: skin_zone_marks
+        expect(DatabaseHelper.dbVersion, 23); // v19: skin_zone_marks
       });
 
       test('a Spring person: coral tint fits, wine tint is flagged', () {

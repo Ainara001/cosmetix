@@ -15,7 +15,7 @@ class DatabaseHelper {
   static const dbName = 'cosmetix.db';
 
   /// Increase this number and extend [_onUpgrade] when the schema changes.
-  static const dbVersion = 22;
+  static const dbVersion = 23;
 
   final String? path;
   Database? _db;
@@ -220,6 +220,11 @@ class DatabaseHelper {
     },
     // the person's own feedback on products (suited, liked the shade, wants
     // similar ones): it adapts the next picks. A new table only.
+    23: (db) async {
+      // online shops (Kaspi), without a position: their checked offers come
+      // from the server
+      await SeedData.applyOnlineStores(db);
+    },
     22: (db) async {
       await db.execute(_schemaV22);
     },
