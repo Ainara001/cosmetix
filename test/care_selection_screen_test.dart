@@ -105,25 +105,34 @@ void main() {
     expect(find.textContaining('Ретинол'), findsNothing);
   });
 
-  testWidgets('nothing with a verified price: the reason is said, not hidden', (
-    t,
-  ) async {
-    await pump(t, [
-      _p(1, 'Water, Niacinamide', price: 0, name: 'А'),
-      _p(2, 'Water, Salicylic Acid', price: 0, name: 'Б'),
-    ]);
-    await t.ensureVisible(find.text('Подобрать'));
-    await t.tap(find.text('Подобрать'));
-    await t.pump();
-    expect(find.text('Подходящих товаров не найдено'), findsOneWidget);
-    await t.scrollUntilVisible(
-      find.text('Нет проверенной цены — 2'),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.text('Не вошли в подбор'), findsOneWidget);
-    expect(find.text('Нет проверенной цены — 2'), findsOneWidget);
-  });
+  testWidgets(
+    'nothing with a verified price: the fitting products are listed apart, '
+    'with the price not confirmed',
+    (t) async {
+      await pump(t, [
+        _p(1, 'Water, Niacinamide', price: 0, name: 'А'),
+        _p(2, 'Water, Salicylic Acid', price: 0, name: 'Б'),
+        _p(3, 'Water, Butylene Glycol', price: 0, name: 'В'), // no actives
+      ], height: 6000);
+      await t.ensureVisible(find.byType(TextField));
+      await t.enterText(find.byType(TextField), '10000');
+      await t.ensureVisible(find.text('Подобрать'));
+      await t.tap(find.text('Подобрать'));
+      await t.pumpAndSettle();
+      expect(find.text('Подходящих товаров не найдено'), findsNothing);
+      expect(
+        find.text('Товаров с проверенной ценой пока нет.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Подходят по составу, цена не подтверждена: 2'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('сказать нельзя'), findsOneWidget);
+      // the one without actives is still an exclusion with its reason
+      expect(find.text('Нет подходящих активов — 1'), findsOneWidget);
+    },
+  );
 
   testWidgets('pregnancy: the person sees why retinol is left out', (t) async {
     await pump(t, [
