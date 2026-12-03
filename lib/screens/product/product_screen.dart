@@ -39,6 +39,7 @@ import 'package:cosmetix/widgets/product_feedback_card.dart';
 import 'package:cosmetix/widgets/product_kind_card.dart';
 import 'package:cosmetix/widgets/product_mini_card.dart';
 import 'package:cosmetix/widgets/routine_issues_card.dart';
+import 'package:cosmetix/widgets/smaller_size_card.dart';
 import 'package:cosmetix/widgets/product_art.dart';
 import 'package:cosmetix/widgets/why_it_suits_card.dart';
 
@@ -488,6 +489,9 @@ class _ProductBodyState extends State<_ProductBody> {
                             ),
                           ),
                         ),
+                      SmallerSizeCard(
+                        productKey: '${product.brand}|${product.name}',
+                      ),
                       CustomButton(
                         label: tr('Где купить рядом: карта'),
                         icon: Icons.map_outlined,

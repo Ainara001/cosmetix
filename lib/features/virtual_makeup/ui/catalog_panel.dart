@@ -45,7 +45,7 @@ class ColourModeBar extends StatelessWidget {
 String trustText(TryOnItem i) => switch (i.status) {
   'manufacturer' => tr('Цвет по данным производителя'),
   'swatch_sampled' => tr(
-    'Цвет измерен по образцу производителя, приблизительно',
+    'Цвет с образца на сайте производителя, приблизительно',
   ),
   _ => tr('Цвет оценён по фото товара, не по данным производителя'),
 };

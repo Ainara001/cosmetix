@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "comment": "Smaller sizes of catalog products sold as a separate card in a shop, so a person can try a product before buying the full size. Same rules as the offer files of server/seed/offers: every seller of the card in Astana, the median price; fewer than 3 sellers or Q3/Q1 > 1.6 is disputed and is not listed here. Checked by hand; a price older than 2 days is shown as the price at the last check. Not checked (left out): Anua Heartleaf 77% Soothing Toner 150 ml (kaspi.kz card 115938604, 15 sellers 585-3334, Q3/Q1 2.62: disputed, 2026-12-03); Laneige Lip Sleeping Mask 3 g (two formulas on Kaspi, not known which one the catalog product is).",
+  "items": [
+    {
+      "product": "CeraVe|Moisturizing Cream",
+      "volume_text": "50 мл",
+      "store": "Kaspi Магазин",
+      "city": "Астана",
+      "price": 1466,
+      "url": "https://kaspi.kz/shop/p/cerave-krem-dlja-litsa-i-tela-uvlazhnjajuschii-dlja-ochen-suhoi-kozhi-50-ml-100757355/",
+      "checked_at": "2026-12-03T10:15:00+05:00",
+      "source": "Kaspi Магазин, медиана цен 14 продавцов в Астане",
+      "note": "Все продавцы карточки 100757355, город Астана: мин 1166, Q1 1174, медиана 1466, Q3 1569, макс 1884 ₸ (Q3/Q1 = 1,34). Проверено вручную в браузере."
+    }
+  ]
+}

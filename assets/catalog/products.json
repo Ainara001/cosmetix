@@ -1278,7 +1278,7 @@
    "source_url": "https://incidecoder.com/products/rom-nd-juicy-lasting-tint-new-01-pomelo-skin",
    "featured": false,
    "trending": false,
-   "shade": 4292583820,
+   "shade": 4290207567,
    "ingredients": [
     1,
     7,
@@ -1309,9 +1309,9 @@
     "line": "Rom&nd|the juicy lasting tint",
     "shade_code": "01",
     "shade_name": "Pomelo Skin",
-    "colour": 4292583820,
-    "colour_source": "catalog field products.shade (DB v8/v12): sampled from the product photo or picked by hand by the app developers; not manufacturer data, the packaging does not always match the real colour",
-    "colour_status": "legacy_estimate"
+    "colour": 4290207567,
+    "colour_source": "romandbeauty.com/products/the-juicy-lasting-tint, checked 2026-12-03: the colour of the shade chip of POMELO SKIN (SKU UTJT01) as the brand's page sets it, rgb(183 95 79). A colour for screens chosen by the brand, not a measurement of the product on skin",
+    "colour_status": "swatch_sampled"
    }
   },
   {

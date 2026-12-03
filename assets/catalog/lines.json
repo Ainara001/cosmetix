@@ -41,10 +41,10 @@
       "brand": "Rom&nd",
       "name": "THE Juicy Lasting Tint",
       "kind": "lips",
-      "source_url": "https://incidecoder.com/products/rom-nd-juicy-lasting-tint-new-01-pomelo-skin",
-      "checked_at": null,
-      "confidence": "third_party",
-      "note": "The source page is the \"new\" line (rom-nd-juicy-lasting-tint-new-01-pomelo-skin) and the official shop lists \"THE Juicy Lasting Tint\": renamed on 2026-12-03 (it was \"Juicy Lasting Tint\"). No check date was recorded for this entry."
+      "source_url": "https://romandbeauty.com/products/the-juicy-lasting-tint",
+      "checked_at": "2026-12-03",
+      "confidence": "official_page",
+      "note": "Read by hand on the official US shop on 2026-12-03: the line is \"THE JUICY LASTING TINT\", shade POMELO SKIN has SKU UTJT01 (it was listed as \"Juicy Lasting Tint\" in the catalog until 2026-12-03). The composition still comes from INCIDecoder (rom-nd-juicy-lasting-tint-new-01-pomelo-skin)."
     }
   ],
   "variants": [
