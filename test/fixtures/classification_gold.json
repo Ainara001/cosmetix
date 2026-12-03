@@ -300,6 +300,18 @@
    "rinse_off": null,
    "purposes": [],
    "key_actives": []
+  },
+  "Dercos Anti-Dandruff Shampoo Normal to Oily Hair": {
+   "form": "shampoo",
+   "rinse_off": true,
+   "purposes": [],
+   "key_actives": []
+  },
+  "Chroma Absolu Bain Riche Chroma Respect Shampoo": {
+   "form": "shampoo",
+   "rinse_off": true,
+   "purposes": [],
+   "key_actives": []
   }
  }
 }

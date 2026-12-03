@@ -85,7 +85,6 @@ out = {
         {'file': 'assets/photos/tube.jpg', 'licence': 'Pexels License', 'author': 'pexels.com/photo/3373746', 'status': 'needs_check', 'why': 'licence is known; logos/trademarks visible in the picture were not checked'},
         {'file': 'assets/photos/perfume.jpg', 'licence': 'Pexels License', 'author': 'pexels.com/photo/264819', 'status': 'needs_check', 'why': 'licence is known; logos/trademarks visible in the picture were not checked'},
         {'file': 'assets/photos/bottle.jpg', 'licence': 'Pexels License', 'author': 'pexels.com/photo/34939732', 'status': 'needs_check', 'why': 'licence is known; logos/trademarks visible in the picture were not checked'},
-        {'file': 'assets/photos/banner.jpg', 'licence': 'Pexels License', 'author': 'pexels.com/photo/24602068', 'status': 'needs_check', 'why': 'licence is known; people and logos in the picture were not checked'},
     ],
     'products': rows,
 }

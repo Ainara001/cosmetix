@@ -56,7 +56,7 @@
 | tube.jpg | Pexels License | pexels.com/photo/3373746 | needs_check | licence is known; logos/trademarks visible in the picture were not checked |
 | perfume.jpg | Pexels License | pexels.com/photo/264819 | needs_check | licence is known; logos/trademarks visible in the picture were not checked |
 | bottle.jpg | Pexels License | pexels.com/photo/34939732 | needs_check | licence is known; logos/trademarks visible in the picture were not checked |
-| banner.jpg | Pexels License | pexels.com/photo/24602068 | needs_check | licence is known; people and logos in the picture were not checked |
+| banner.jpg | Pexels License | pexels.com/photo/24602068 | removed 2026-12-03 | showed BESOMA products that are not in the catalog; the home banner is now a flat try-on card |
 
 ## Что значит статус
 

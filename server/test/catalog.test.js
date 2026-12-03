@@ -37,16 +37,16 @@ test('PostgreSQL catalog API', { skip: SKIP }, async (t) => {
 
   await t.test('seed loads the app catalog and is not repeated', async () => {
     const n = (await db.pool.query('SELECT count(*)::int AS n FROM products')).rows[0].n;
-    assert.equal(n, 39);
+    assert.equal(n, 41);
     assert.equal(await seedCatalog(db.pool), false, 'a filled catalog is left alone');
-    assert.equal((await db.pool.query('SELECT count(*)::int AS n FROM products')).rows[0].n, 39);
+    assert.equal((await db.pool.query('SELECT count(*)::int AS n FROM products')).rows[0].n, 41);
     assert.deepEqual(await migrate(db.pool), [], 'migrations are applied once');
   });
 
   await t.test('list: total, paging, fields', async () => {
     const r = await app.call('/v1/catalog/products?limit=5&offset=2');
     assert.equal(r.status, 200);
-    assert.equal(r.data.total, 39);
+    assert.equal(r.data.total, 41);
     assert.equal(r.data.items.length, 5);
     assert.deepEqual(r.data.items.map((p) => p.id), [3, 4, 5, 6, 7]);
     const p = r.data.items[0];
@@ -96,7 +96,7 @@ test('PostgreSQL catalog API', { skip: SKIP }, async (t) => {
     const future = new Date(Date.now() + 3600_000).toISOString();
     assert.equal((await app.call(`/v1/catalog/products?updatedSince=${encodeURIComponent(future)}`)).data.total, 0);
     const past = new Date(Date.now() - 3600_000).toISOString();
-    assert.equal((await app.call(`/v1/catalog/products?updatedSince=${encodeURIComponent(past)}`)).data.total, 39);
+    assert.equal((await app.call(`/v1/catalog/products?updatedSince=${encodeURIComponent(past)}`)).data.total, 41);
   });
 
   await t.test('details: ingredients, traits, prices per shop', async () => {
@@ -119,7 +119,7 @@ test('PostgreSQL catalog API', { skip: SKIP }, async (t) => {
   await t.test('reference lists', async () => {
     for (const [path, min] of [
       ['categories', 6],
-      ['brands', 21],
+      ['brands', 23],
       ['stores', 14], // 13 shops on the map + 1 online (migrations/003)
       ['ingredients', 19],
     ]) {

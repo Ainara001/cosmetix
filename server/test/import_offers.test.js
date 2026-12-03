@@ -12,10 +12,15 @@ const { importOffers } = require('../db/import_offers');
 const FILE = path.join(__dirname, '..', 'seed', 'offers', 'kaspi-astana-2026-12-02.json');
 const NOW = Date.UTC(2026, 11, 2, 12, 0, 0);
 
-test('the Kaspi file: every row is valid, sourced and follows the spread rule', () => {
-  const doc = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-  assert.ok(doc.checkedBy);
-  for (const o of doc.offers) {
+test('the Kaspi files: every row is valid, sourced and follows the spread rule', () => {
+  const dir = path.dirname(FILE);
+  const rows = [];
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    const doc = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    assert.ok(doc.checkedBy, f);
+    rows.push(...doc.offers);
+  }
+  for (const o of rows) {
     assert.equal(o.storeName, 'Kaspi Магазин');
     assert.equal(o.method, 'manual_site');
     assert.match(o.url, /^https:\/\/kaspi\.kz\/shop\/p\//);

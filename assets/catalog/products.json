@@ -1737,6 +1737,83 @@
   "added_in_db_version": 26,
   "country": null,
   "country_source": null
+ },
+ {
+  "brand": "Vichy",
+  "name": "Dercos Anti-Dandruff Shampoo Normal to Oily Hair",
+  "category": "Волосы",
+  "zone": "",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "bottle",
+  "color": 4293127926,
+  "description": "Шампунь против перхоти для нормальных и жирных волос с 1% дисульфида селена и 1% салициловой кислоты: по словам производителя, устраняет перхоть и уменьшает зуд кожи головы.",
+  "natural_percent": 0,
+  "inci": "Selenium Sulfide 1%, Aqua, Sodium Laureth Sulfate, Glycol Distearate, Coco-Betaine, Glycerin, Dimethicone, Salicylic Acid, Parfum, Sodium Chloride, PPG-5-Ceteth-20, Citric Acid, Sodium Hydroxide, Carbomer, Sodium Benzoate, Tocopheryl Acetate, Menthol, 2-Oleamido-1,3-Octadecanediol, CI 47005",
+  "source_url": "https://www.vichy.ca/en_CA/DERCOS-ANTI-DANDRUFF-NORMAL-OILY.html",
+  "inci_note": "Состав со страницы Vichy для Канады (код C264793/1): там дисульфид селена указан как активный компонент. Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   2,
+   4,
+   7,
+   14
+  ],
+  "traits": {
+   "skin_types": [],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [],
+   "tags": [
+    "fragrance",
+    "hair_type:oily",
+    "hair_type:normal",
+    "hair_concern:dandruff"
+   ]
+  },
+  "added_in_db_version": 27,
+  "country": null,
+  "country_source": null
+ },
+ {
+  "brand": "Kérastase",
+  "name": "Chroma Absolu Bain Riche Chroma Respect Shampoo",
+  "category": "Волосы",
+  "zone": "",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "bottle",
+  "color": 4294171092,
+  "description": "Шампунь для окрашенных волос средней и большой толщины с молочной кислотой и центеллой: по словам производителя, защищает цвет от вымывания и уменьшает пушистость.",
+  "natural_percent": 0,
+  "inci": "Aqua / Water / Eau, Sodium C14-16 Olefin Sulfonate, Cocamidopropyl Betaine, Laureth-5 Carboxylic Acid, Sodium Chloride, Caprylyl/Capryl Glucoside, Sodium Hydroxide, Citric Acid, Hexylene Glycol, Sodium Benzoate, PEG-55 Propylene Glycol Oleate, Propylene Glycol, Salicylic Acid, Polyquaternium-67, Benzoic Acid, Linalool, Limonene, Centella Asiatica Extract, Lactic Acid, CI 17200 / Red 33, CI 19140 / Yellow 5, Parfum / Fragrance",
+  "source_url": "https://www.kerastase-usa.com/collections/chroma-absolu/bain-riche-chroma-respect-shampoo.html",
+  "inci_note": "Состав со страницы Kérastase для США (код C278987/1). Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   4,
+   14
+  ],
+  "traits": {
+   "skin_types": [],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [],
+   "tags": [
+    "fragrance",
+    "hair_concern:colored",
+    "hair_concern:frizz"
+   ]
+  },
+  "added_in_db_version": 27,
+  "country": null,
+  "country_source": null
  }
  ]
 }

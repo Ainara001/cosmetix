@@ -100,6 +100,31 @@ void main() {
       expect(b, contains('бензоилпероксид'));
     });
 
+    test('a hair product: no face advice and no pair with a face active', () {
+      const shampoo = RoutineItem(
+        title: 'Dandruff shampoo',
+        actives: {'salicylic'},
+        isSkincare: false,
+        isHairCare: true,
+      );
+      expect(ActiveNotice.forItem(shampoo), isEmpty);
+      expect(
+        ActiveRules.check([
+          shampoo,
+          _item('Night serum', {'retinoid'}),
+        ]),
+        isEmpty,
+      );
+      // the same acids on the face still meet the rule
+      expect(
+        ActiveRules.check([
+          _item('Toner', {'salicylic'}),
+          _item('Night serum', {'retinoid'}),
+        ]),
+        isNotEmpty,
+      );
+    });
+
     test('a mild or plain product has no notice', () {
       expect(ActiveNotice.forItem(_item('P', const {})), isEmpty);
       expect(ActiveNotice.forItem(_item('C', {'vitamin_c'})), isEmpty);
