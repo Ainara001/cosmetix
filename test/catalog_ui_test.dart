@@ -377,7 +377,11 @@ void main() {
       expect(find.textContaining('Оттенок: 30 Happy Berry'), findsOneWidget);
       expect(find.byKey(const Key('try-on-button')), findsOneWidget);
       expect(find.byKey(const Key('try-on-approx')), findsOneWidget);
-      expect(find.text('Приблизительная передача оттенка'), findsWidgets);
+      // the note under the try-on says where the colour comes from
+      expect(
+        find.text('Цвет оценён по фото товара, не по данным производителя'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('a mascara shows nothing about palettes or colours', (t) async {

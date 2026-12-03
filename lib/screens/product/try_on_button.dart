@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:cosmetix/database/database_helper.dart';
+import 'package:cosmetix/features/virtual_makeup/ui/catalog_panel.dart'
+    show trustText;
 import 'package:cosmetix/features/virtual_makeup/virtual_makeup.dart';
 import 'package:cosmetix/repositories/try_on_repository.dart';
 import 'package:cosmetix/routes/app_routes.dart';
@@ -99,7 +101,12 @@ class _TryOnButtonState extends State<TryOnButton> {
               ),
               if (item.isApproximate) ...[
                 const SizedBox(height: 8),
-                const ApproxNote(key: Key('try-on-approx'), compact: true),
+                ApproxNote(
+                  key: const Key('try-on-approx'),
+                  compact: true,
+                  // where the colour comes from, not only "approximate"
+                  text: trustText(item),
+                ),
               ],
             ],
           ),

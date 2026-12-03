@@ -1571,8 +1571,10 @@ You are responsible for the accuracy of the data you provide and for keeping you
       'The photo is processed on the phone: it is not sent to a server and not saved.',
   'Выбрать фото': 'Choose a photo',
   'Цвет по данным производителя': 'Colour from the manufacturer\'s data',
-  'Цвет измерен по образцу производителя, приблизительно':
-      'Colour measured on the manufacturer\'s swatch, approximate',
+  'Меньший объём, чтобы попробовать': 'A smaller size to try',
+  'Медиана цен продавцов, {city}': 'Median of the sellers\' prices, {city}',
+  'Цвет с образца на сайте производителя, приблизительно':
+      'Colour from the swatch on the manufacturer\'s site, approximate',
   'Цвет оценён по фото товара, не по данным производителя':
       'Colour estimated from the product photo, not the manufacturer\'s data',
   'Цвет оттенка приблизительный: он зависит от освещения на фото, экрана и свойств косметики. Реальный продукт может выглядеть иначе.':

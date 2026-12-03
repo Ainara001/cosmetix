@@ -15,7 +15,7 @@ class DatabaseHelper {
   static const dbName = 'cosmetix.db';
 
   /// Increase this number and extend [_onUpgrade] when the schema changes.
-  static const dbVersion = 27;
+  static const dbVersion = 28;
 
   final String? path;
   Database? _db;
@@ -225,6 +225,14 @@ class DatabaseHelper {
     },
     // the person's own feedback on products (suited, liked the shade, wants
     // similar ones): it adapts the next picks. A new table only.
+    // shade colours taken from the brand's own shade chip (THE Juicy
+    // Lasting Tint 01 Pomelo Skin): the catalog colour and the try-on colour
+    28: (db) async {
+      await SeedData.applyShades(db);
+      await SeedData.applyTryOn(db);
+      // the line's source is now the official page
+      await SeedData.applyCatalogStructure(db);
+    },
     // two more hair products with compositions from their makers' pages
     // (dandruff, colour-treated hair) and their composition notes
     27: (db) async {

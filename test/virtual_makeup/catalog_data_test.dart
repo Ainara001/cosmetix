@@ -168,8 +168,17 @@ void main() {
           }
           expect(t.colourSource, isNotNull, reason: p.key);
           expect(t.colourStatus, isNot(TryOnStatus.missing), reason: p.key);
-          // the only colour data the catalog has today
-          expect(t.colourStatus, TryOnStatus.legacyEstimate, reason: p.key);
+          // the old estimate, or the colour of the brand's own shade chip
+          // (2026-12-03: THE Juicy Lasting Tint 01 Pomelo Skin), which then
+          // names the brand's page
+          expect(
+            t.colourStatus,
+            anyOf(TryOnStatus.legacyEstimate, TryOnStatus.swatchSampled),
+            reason: p.key,
+          );
+          if (t.colourStatus == TryOnStatus.swatchSampled) {
+            expect(t.colourSource, contains('romandbeauty.com'));
+          }
           expect(t.colour, p.shade, reason: '${p.key}: not the catalog shade');
         }
       },
@@ -257,7 +266,7 @@ void main() {
         final h = DatabaseHelper(path: '${tmp.path}/a.db');
         addTearDown(h.close);
         final db = await h.database;
-        expect(DatabaseHelper.dbVersion, 27); // v19: skin_zone_marks
+        expect(DatabaseHelper.dbVersion, 28); // v19: skin_zone_marks
         expect((await db.query('product_shades')).length, 15);
         final r = (await db.rawQuery(
           'SELECT p.name, s.* FROM product_shades s JOIN products p ON p.id = s.product_id '
