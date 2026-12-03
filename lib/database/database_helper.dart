@@ -15,7 +15,7 @@ class DatabaseHelper {
   static const dbName = 'cosmetix.db';
 
   /// Increase this number and extend [_onUpgrade] when the schema changes.
-  static const dbVersion = 26;
+  static const dbVersion = 27;
 
   final String? path;
   Database? _db;
@@ -192,7 +192,12 @@ class DatabaseHelper {
     // here, `server` = the last snapshot of the public catalog) and when it was
     // copied. A new snapshot replaces only the `server` rows.
     18: (db) async {
-      await _addColumn(db, 'store_offers', 'origin', "TEXT NOT NULL DEFAULT 'local'");
+      await _addColumn(
+        db,
+        'store_offers',
+        'origin',
+        "TEXT NOT NULL DEFAULT 'local'",
+      );
       await _addColumn(db, 'store_offers', 'synced_at', 'INTEGER');
     },
     // the person's own marks on the face zones (what they see, not a
@@ -220,10 +225,21 @@ class DatabaseHelper {
     },
     // the person's own feedback on products (suited, liked the shade, wants
     // similar ones): it adapts the next picks. A new table only.
+    // two more hair products with compositions from their makers' pages
+    // (dandruff, colour-treated hair) and their composition notes
+    27: (db) async {
+      await SeedData.applyNewProducts(db);
+      await SeedData.applyCatalogFixes(db);
+    },
     26: (db) async {
       // hair: the type and the concerns the person gives in the profile
       await _addColumn(db, 'users', 'hair_type', "TEXT NOT NULL DEFAULT ''");
-      await _addColumn(db, 'users', 'hair_concerns', "TEXT NOT NULL DEFAULT ''");
+      await _addColumn(
+        db,
+        'users',
+        'hair_concerns',
+        "TEXT NOT NULL DEFAULT ''",
+      );
       // the first hair product with a composition from its maker
       await SeedData.applyNewProducts(db);
     },

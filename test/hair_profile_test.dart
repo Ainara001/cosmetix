@@ -71,8 +71,17 @@ void main() {
       expect(types, contains(MatchReasonType.hairType));
       expect(types, contains(MatchReasonType.hairConcern));
       // a product without such a statement from its maker gets no hair reason
+      // Kérastase states frizz (not a hair type): the concern only
+      final chroma = all.singleWhere(
+        (r) =>
+            r.product.name == 'Chroma Absolu Bain Riche Chroma Respect Shampoo',
+      );
+      final chromaTypes = chroma.reasons.map((r) => r.type);
+      expect(chromaTypes, contains(MatchReasonType.hairConcern));
+      expect(chromaTypes, isNot(contains(MatchReasonType.hairType)));
       for (final r in all) {
         if (r.product.name == 'Moroccanoil Treatment Original') continue;
+        if (r.product.name == chroma.product.name) continue;
         expect(
           r.reasons.map((m) => m.type),
           isNot(

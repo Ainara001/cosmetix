@@ -30,6 +30,9 @@ void main() {
           'Better Than Palette 02 Mahogany Garden',
           'Better Than Palette 03 Rosebud Garden',
           'Better Than Palette 07 Berry Fuchsia Garden',
+          // compositions from a maker's page for another country
+          'Dercos Anti-Dandruff Shampoo Normal to Oily Hair',
+          'Chroma Absolu Bain Riche Chroma Respect Shampoo',
         ]),
       );
     },
@@ -69,7 +72,7 @@ void main() {
     expect(row['name'], newName); // the same row: favourites and cart stay
     expect((await db2.query('products')).length, count); // nothing added
     final notes = await db2.query('products', where: 'inci_note IS NOT NULL');
-    expect(notes, hasLength(3));
+    expect(notes, hasLength(5));
     await b.close();
   });
 }

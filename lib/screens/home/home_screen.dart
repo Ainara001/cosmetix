@@ -219,79 +219,58 @@ class HomeScreen extends StatelessWidget {
   );
 }
 
+/// The home banner points to a real feature (the try-on), not to a promotion:
+/// the app has no verified discounts, and the old stock photo showed another
+/// brand's products that are not in the catalog. Flat: no photo, no gradient.
 class _Banner extends StatelessWidget {
   const _Banner();
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return InkWell(
-      onTap: () => Navigator.pushNamed(
-        context,
-        AppRoutes.catalog,
-        arguments: const CatalogArgs(onlySale: true),
-      ),
+      key: const Key('home-try-on-banner'),
+      onTap: () => Navigator.pushNamed(context, AppRoutes.virtualMakeup),
       borderRadius: BorderRadius.circular(20),
       child: Container(
-        height: 140,
-        clipBehavior: Clip.antiAlias,
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFFBFE0E6),
+          color: pal.pinkSoft,
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Stack(
-          fit: StackFit.expand,
+        child: Row(
           children: [
-            Image.asset(
-              'assets/photos/banner.jpg',
-              fit: BoxFit.cover,
-              cacheWidth: 900,
-              errorBuilder: (_, _, _) => const SizedBox(),
-            ),
-            Positioned(
-              right: 12,
-              top: 12,
-              left: 60,
-              child: Align(
-                alignment: Alignment.topRight,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.92),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.local_florist_outlined,
-                        size: 16,
-                        color: context.pal.accent,
-                      ),
-                      SizedBox(width: 6),
-                      Flexible(
-                        child: Text(
-                          tr('Специальное предложение'),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          // the pill is white in both themes: dark text
-                          style: AppTextStyles.small.copyWith(
-                            color: const Color(0xFF1E1A1C),
-                          ),
-                        ),
-                      ),
-                      Icon(
-                        Icons.chevron_right,
-                        size: 18,
-                        color: context.pal.accent,
-                      ),
-                    ],
-                  ),
-                ),
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                color: pal.accent,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.face_retouching_natural,
+                color: Colors.white,
+                size: 28,
               ),
             ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    tr('Примерка макияжа'),
+                    style: AppTextStyles.bodyBold.copyWith(color: pal.text),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    tr('Примерьте макияж на своё фото'),
+                    style: AppTextStyles.small.copyWith(color: pal.subtext),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right, color: pal.accent),
           ],
         ),
       ),

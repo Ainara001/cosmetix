@@ -52,6 +52,7 @@ class RoutineItem {
     this.base = FormulaBase.unknown,
     this.isFoundation = false,
     this.isSkincare = true,
+    this.isHairCare = false,
     this.productId,
   });
 
@@ -67,6 +68,10 @@ class RoutineItem {
   /// A care product that goes on the face before makeup (not makeup, perfume
   /// or hair care).
   final bool isSkincare;
+
+  /// Hair care (shampoo, hair oil): it is not layered with the face care, so
+  /// the face rules (acids with SPF, pairs of actives) do not apply to it.
+  final bool isHairCare;
   final int? productId;
 
   /// From a catalog product: its published INCI list tells everything.
@@ -79,6 +84,7 @@ class RoutineItem {
       isFoundation: p.isBaseMakeup,
       isSkincare:
           !makeup && p.category != 'Парфюмерия' && p.category != 'Волосы',
+      isHairCare: p.category == 'Волосы',
       productId: p.id,
     );
   }
@@ -94,6 +100,7 @@ class RoutineItem {
         base: p.base,
         isFoundation: p.isFoundation,
         isSkincare: p.isSkincare,
+        isHairCare: p.isHairCare,
         productId: m.productId,
       );
     }
@@ -109,6 +116,7 @@ class RoutineItem {
           !makeup &&
           m.category != 'Парфюмерия' &&
           m.category != 'Волосы',
+      isHairCare: m.category == 'Волосы',
     );
   }
 }
@@ -230,6 +238,8 @@ class ActiveRules {
     for (var i = 0; i < items.length; i++) {
       for (var j = i + 1; j < items.length; j++) {
         final x = items[i], y = items[j];
+        // a shampoo with salicylic acid is not layered with a face retinoid
+        if (x.isHairCare || y.isHairCare) continue;
         // the same product twice is not a conflict
         if (x.productId != null && x.productId == y.productId) continue;
         _Rule? best;
@@ -332,6 +342,9 @@ class ActiveNotice {
     RoutineItem item, {
     bool sensitive = false,
   }) {
+    // the face advice (SPF after acids, retinoids in the evening) is not
+    // about a product washed off the scalp or put on the hair
+    if (item.isHairCare) return const [];
     final out = <RoutineIssue>[];
     final a = item.actives;
     const patch = ' Сначала на 3 дня нанесите на небольшой участок кожи.';

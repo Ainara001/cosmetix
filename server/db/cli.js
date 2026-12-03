@@ -1,12 +1,13 @@
 'use strict';
 
-// node db/cli.js migrate | seed | import-offers <file.json> | create-admin <username>
+// node db/cli.js migrate | seed | import-offers <file.json> | due-offers [days] | create-admin <username>
 require('../env').loadEnv();
 
 const { createPool } = require('./pool');
 const { migrate } = require('./migrate');
 const { seedCatalog } = require('./seed');
 const { importOffers } = require('./import_offers');
+const { dueOffers, formatDue, DEFAULT_DAYS } = require('./due_offers');
 const { hashPassword } = require('../auth');
 
 async function readPassword() {
@@ -48,6 +49,12 @@ async function main() {
       if (!arg) throw new Error('Usage: node db/cli.js import-offers <file.json>');
       const n = await importOffers(pool, arg);
       console.log(`${n} offers written from ${arg}`);
+    } else if (cmd === 'due-offers') {
+      // which checked prices are older than N days (default 2): only a list
+      const days = arg === undefined ? DEFAULT_DAYS : Number(arg);
+      const rows = await dueOffers(pool, { days });
+      console.log(formatDue(rows));
+      if (rows.length) console.log(`${rows.length} offers to check again (older than ${days} days)`);
     } else if (cmd === 'create-admin') {
       if (!arg) throw new Error('Usage: node db/cli.js create-admin <username>');
       const password = await readPassword();
@@ -64,7 +71,7 @@ async function main() {
       );
       console.log(`admin "${arg}" saved`);
     } else {
-      console.error('Usage: node db/cli.js migrate | seed | import-offers <file.json> | create-admin <username>');
+      console.error('Usage: node db/cli.js migrate | seed | import-offers <file.json> | due-offers [days] | create-admin <username>');
       process.exit(1);
     }
   } finally {

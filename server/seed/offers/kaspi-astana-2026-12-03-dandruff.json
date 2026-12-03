@@ -1,0 +1,24 @@
+{
+  "comment": "Price seen on the Kaspi Магазин product page in Astana on 2026-12-03, same method and rules as kaspi-astana-2026-12-02.json (median of all sellers; disputed if fewer than 3 sellers or Q3/Q1 > 1.6). Kérastase Chroma Absolu Bain Riche had no offers in Astana on that day (card 106898307, 1000 мл): no row is written for it.",
+  "checkedBy": "Claude (по поручению владельца, вручную в браузере)",
+  "offers": [
+    {
+      "brand": "Vichy",
+      "productName": "Dercos Anti-Dandruff Shampoo Normal to Oily Hair",
+      "storeName": "Kaspi Магазин",
+      "storeAddress": "Онлайн, доставка по Астане",
+      "city": "Астана",
+      "url": "https://kaspi.kz/shop/p/vichy-shampun-dercos-protiv-perhoti-dlja-zhirnyh-volos-390-ml-100435175/",
+      "urlKind": "product",
+      "volumeText": "390 мл",
+      "variantText": null,
+      "method": "manual_site",
+      "checkedAt": "2026-12-03T09:00:00+05:00",
+      "price": 15345,
+      "availability": "in_stock",
+      "verification": "verified",
+      "source": "Kaspi Магазин, медиана цен 19 продавцов в Астане",
+      "note": "Все продавцы карточки, город Астана: мин 12911, Q1 13265, медиана 15345, Q3 15950, макс 50000 ₸ (Q3/Q1 = 1,20). Страна производства на карточке не указана. Проверено вручную в браузере."
+    }
+  ]
+}
