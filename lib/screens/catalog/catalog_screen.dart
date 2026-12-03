@@ -269,7 +269,15 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   onTap: () =>
                       setState(() => _filter = _filter.copyWith(zone: null)),
                 ),
-                for (final z in AppConstants.zones) ...[
+                // only the zones this category has products in (no "Тело"
+                // chip that shows nothing, no "Лицо" for hair)
+                for (final z in AppConstants.zones.where(
+                  (z) => ProductFilter.apply(
+                    catalog.products,
+                    _filter.copyWith(zone: z),
+                    ProductSort.newest,
+                  ).isNotEmpty,
+                )) ...[
                   const SizedBox(width: 8),
                   AppChip(
                     label: tr(z),

@@ -19,12 +19,12 @@ class HomeScreen extends StatelessWidget {
 
   /// (catalog category, icon, label of the pill: always the whole word)
   static const _categories = [
-    ('Макияж', 'cat_makeup', 'Макияж'),
-    ('Уход за лицом', 'cat_care', 'Уход за лицом'),
-    ('Парфюмерия', 'cat_perfume', 'Парфюмерия'),
-    ('Тело и ванна', 'cat_body', 'Тело и ванна'),
-    ('Волосы', 'cat_hair', 'Волосы'),
-    ('Подарки', 'cat_gift', 'Подарки'),
+    ('Макияж', Icons.brush_outlined, 'Макияж'),
+    ('Уход за лицом', Icons.water_drop_outlined, 'Уход за лицом'),
+    ('Парфюмерия', Icons.local_florist_outlined, 'Парфюмерия'),
+    ('Тело и ванна', Icons.bathtub_outlined, 'Тело и ванна'),
+    ('Волосы', Icons.content_cut, 'Волосы'),
+    ('Подарки', Icons.card_giftcard, 'Подарки'),
   ];
 
   @override
@@ -93,20 +93,11 @@ class HomeScreen extends StatelessWidget {
                         arguments: CatalogArgs(category: c.$1),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.fromLTRB(10, 0, 16, 0),
+                        padding: const EdgeInsets.fromLTRB(14, 0, 16, 0),
                         child: Row(
                           children: [
-                            Image.asset(
-                              'assets/icons/${c.$2}.png',
-                              width: 28,
-                              height: 28,
-                              cacheWidth: 112,
-                              errorBuilder: (_, _, _) => Icon(
-                                Icons.spa_outlined,
-                                size: 28,
-                                color: context.pal.accent,
-                              ),
-                            ),
+                            // thin outline icons: minimal, one colour
+                            Icon(c.$2, size: 20, color: pal.text),
                             const SizedBox(width: 8),
                             Text(
                               tr(c.$3),
@@ -234,9 +225,11 @@ class _Banner extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       child: Container(
         padding: const EdgeInsets.all(16),
+        // minimal: white with a thin border
         decoration: BoxDecoration(
-          color: pal.pinkSoft,
+          color: pal.surface,
           borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: pal.border),
         ),
         child: Row(
           children: [
@@ -244,13 +237,14 @@ class _Banner extends StatelessWidget {
               width: 52,
               height: 52,
               decoration: BoxDecoration(
-                color: pal.accent,
+                color: pal.surface,
                 shape: BoxShape.circle,
+                border: Border.all(color: pal.accent, width: 1.5),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.face_retouching_natural,
-                color: Colors.white,
-                size: 28,
+                color: pal.accent,
+                size: 26,
               ),
             ),
             const SizedBox(width: 14),
@@ -287,7 +281,7 @@ class _QuickAccess extends StatelessWidget {
     final hasProfile = context.watch<CatalogProvider>().hasProfile;
     final items = <(IconData, String, VoidCallback)>[
       (
-        Icons.face_retouching_natural_outlined,
+        Icons.person_outline,
         'Бьюти-профиль',
         () => Navigator.pushNamed(context, AppRoutes.beautyProfile),
       ),
@@ -304,22 +298,22 @@ class _QuickAccess extends StatelessWidget {
             : Navigator.pushNamed(context, AppRoutes.colorTest),
       ),
       (
-        Icons.document_scanner_outlined,
+        Icons.qr_code_scanner,
         'Проверка состава',
         () => Navigator.pushNamed(context, AppRoutes.scan),
       ),
       (
-        Icons.healing_outlined,
+        Icons.edit_note,
         'Дневник реакций',
         () => Navigator.pushNamed(context, AppRoutes.reactions),
       ),
       (
-        Icons.wb_twilight_outlined,
+        Icons.spa_outlined,
         'Мой уход',
         () => Navigator.pushNamed(context, AppRoutes.care),
       ),
       (
-        Icons.shopping_bag_outlined,
+        Icons.inventory_2_outlined,
         'Косметичка',
         () => Navigator.pushNamed(context, AppRoutes.bag),
       ),
@@ -346,10 +340,11 @@ class _QuickAccess extends StatelessWidget {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: context.pal.pinkSoft,
+                    color: context.pal.surface,
                     shape: BoxShape.circle,
+                    border: Border.all(color: context.pal.border),
                   ),
-                  child: Icon(i.$1, size: 20, color: context.pal.accent),
+                  child: Icon(i.$1, size: 19, color: context.pal.text),
                 ),
                 const SizedBox(width: 10),
                 // whole words wrap onto the second line, nothing is cut inside
