@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import 'package:cosmetix/core/layout/adaptive.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
@@ -324,6 +326,9 @@ class _CosmetixAppState extends State<CosmetixApp> {
                 AppRoutes.onGenerate(RouteSettings(name: name)),
               ],
               onGenerateRoute: AppRoutes.onGenerate,
+              // tablets and laptops: pages in a centred column, not stretched
+              builder: (context, child) =>
+                  AdaptiveFrame(child: child ?? const SizedBox.shrink()),
             ),
           ),
         );

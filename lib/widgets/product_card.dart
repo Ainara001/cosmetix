@@ -1,3 +1,4 @@
+import 'package:cosmetix/core/layout/adaptive.dart';
 import 'package:cosmetix/core/i18n/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -272,7 +273,8 @@ SliverGridDelegate productGridDelegate(
   BuildContext context, {
   double extent = 250,
 }) => SliverGridDelegateWithFixedCrossAxisCount(
-  crossAxisCount: 2,
+  // 2 on a phone, more on a wide screen (see Adaptive)
+  crossAxisCount: Adaptive.productColumns(MediaQuery.sizeOf(context).width),
   mainAxisSpacing: 12,
   crossAxisSpacing: 12,
   mainAxisExtent: extent + MediaQuery.textScalerOf(context).scale(100) - 100,

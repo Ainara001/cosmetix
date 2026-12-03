@@ -15,6 +15,8 @@ class AppUser {
     this.undertone = 'Нейтральный',
     this.colorType = '',
     this.skinConcerns = const [],
+    this.hairType = '',
+    this.hairConcerns = const [],
     this.bonusPoints = 0,
     this.visits = 0,
     this.avatarColor = 0xFFD4A0AC,
@@ -39,6 +41,10 @@ class AppUser {
   final String undertone;
   final String colorType;
   final List<String> skinConcerns;
+
+  /// Hair type and hair concerns (Russian labels); '' / empty when not given.
+  final String hairType;
+  final List<String> hairConcerns;
   final int bonusPoints;
   final int visits;
   final int avatarColor;
@@ -85,6 +91,8 @@ class AppUser {
     undertone: undertone,
     colorType: colorType,
     concerns: skinConcerns,
+    hairType: hairType,
+    hairConcerns: hairConcerns,
     source: beautySource,
     confidence: beautyConfidence,
     preferences: preferences,
@@ -110,6 +118,11 @@ class AppUser {
       undertone: m['undertone'] as String? ?? 'Нейтральный',
       colorType: m['color_type'] as String? ?? '',
       skinConcerns: concerns,
+      hairType: m['hair_type'] as String? ?? '',
+      hairConcerns: (m['hair_concerns'] as String? ?? '')
+          .split('|')
+          .where((e) => e.isNotEmpty)
+          .toList(),
       bonusPoints: m['bonus_points'] as int? ?? 0,
       visits: m['visits'] as int? ?? 0,
       avatarColor: m['avatar_color'] as int? ?? 0xFFD4A0AC,

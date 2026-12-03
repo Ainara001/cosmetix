@@ -212,19 +212,10 @@ class _CustomDot extends StatelessWidget {
               color: selected ? pal.accent : pal.border,
               width: selected ? 3 : 1,
             ),
-            gradient: const SweepGradient(
-              colors: [
-                Colors.red,
-                Colors.yellow,
-                Colors.green,
-                Colors.cyan,
-                Colors.blue,
-                Colors.purple,
-                Colors.red,
-              ],
-            ),
+            // flat (no gradient): the brand's soft fill with a palette icon
+            color: pal.pinkSoft,
           ),
-          child: const Icon(Icons.colorize, size: 18, color: Colors.white),
+          child: Icon(Icons.palette_outlined, size: 20, color: pal.accent),
         ),
       ),
     );

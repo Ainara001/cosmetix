@@ -1306,7 +1306,7 @@
    "country_source": null,
    "try_on": {
     "kind": "lips",
-    "line": "Rom&nd|juicy lasting tint",
+    "line": "Rom&nd|the juicy lasting tint",
     "shade_code": "01",
     "shade_name": "Pomelo Skin",
     "colour": 4292583820,
@@ -1702,6 +1702,41 @@
    "added_in_db_version": 10,
    "country": null,
    "country_source": null
-  }
+  },
+ {
+  "brand": "Moroccanoil",
+  "name": "Moroccanoil Treatment Original",
+  "category": "Волосы",
+  "zone": "",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "bottle",
+  "color": 4294243541,
+  "description": "Масло для волос с аргановым маслом: по словам производителя, для всех типов волос, уменьшает пушистость, облегчает расчёсывание и добавляет блеск.",
+  "natural_percent": 0,
+  "inci": "Cyclomethicone, Dimethicone, Argania Spinosa (Argan) Kernel Oil, Parfum/Fragrance, Linum Usitatissimum (Linseed) Seed Extract, CI 26100 (Red 17), CI 47000 (Yellow 11)",
+  "source_url": "https://ca.moroccanoil.com/products/moroccanoil-treatment-original",
+  "featured": false,
+  "trending": false,
+  "ingredients": [],
+  "traits": {
+   "skin_types": [],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [],
+   "tags": [
+    "fragrance",
+    "hair_type:oily",
+    "hair_type:normal",
+    "hair_type:dry",
+    "hair_type:mixed",
+    "hair_concern:frizz"
+   ]
+  },
+  "added_in_db_version": 26,
+  "country": null,
+  "country_source": null
+ }
  ]
 }

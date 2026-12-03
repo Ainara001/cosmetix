@@ -579,8 +579,8 @@ void main() {
         (await db.query('products', where: 'id = 19')).single['name'],
         'Мой товар',
       );
-      // ids 20..38 are added; 19 belongs to the user's product
-      expect((await db.query('products')).length, 18 + 1 + 19);
+      // ids 20..39 are added; 19 belongs to the user's product
+      expect((await db.query('products')).length, 18 + 1 + 20);
       // the others are complete: an offer in every shop, ingredients, traits
       final retinol =
           (await db.query(
@@ -606,8 +606,8 @@ void main() {
       );
       // running it again changes nothing
       await SeedData.applyNewProducts(db);
-      // ids 20..38 are added; 19 belongs to the user's product
-      expect((await db.query('products')).length, 18 + 1 + 19);
+      // ids 20..39 are added; 19 belongs to the user's product
+      expect((await db.query('products')).length, 18 + 1 + 20);
     });
   });
 

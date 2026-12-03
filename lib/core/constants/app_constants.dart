@@ -33,6 +33,21 @@ class AppConstants {
   ];
   static const undertones = ['Холодный', 'Тёплый', 'Нейтральный'];
   static const colorTypes = ['Весна', 'Лето', 'Осень', 'Зима'];
+  static const hairTypes = [
+    'Жирные',
+    'Нормальные',
+    'Сухие',
+    'Жирные у корней, сухие по длине',
+  ];
+
+  static const hairConcerns = [
+    'Окрашенные',
+    'Повреждённые, ломкие',
+    'Перхоть',
+    'Тонкие, без объёма',
+    'Пушатся',
+  ];
+
   static const skinConcerns = [
     'Сухость и шелушение',
     'Пигментация',

@@ -1152,6 +1152,28 @@
    "country": null,
    "country_source": null,
    "age_ms": 3196800000
+  },
+  {
+   "id": 39,
+   "brand": "Moroccanoil",
+   "name": "Moroccanoil Treatment Original",
+   "category": "Волосы",
+   "zone": "",
+   "price": 0,
+   "old_price": null,
+   "in_stock": 1,
+   "art": "bottle",
+   "color": 4294243541,
+   "description": "Масло для волос с аргановым маслом: по словам производителя, для всех типов волос, уменьшает пушистость, облегчает расчёсывание и добавляет блеск.",
+   "natural_percent": 0,
+   "featured": 0,
+   "trending": 0,
+   "inci": "Cyclomethicone, Dimethicone, Argania Spinosa (Argan) Kernel Oil, Parfum/Fragrance, Linum Usitatissimum (Linseed) Seed Extract, CI 26100 (Red 17), CI 47000 (Yellow 11)",
+   "source_url": "https://ca.moroccanoil.com/products/moroccanoil-treatment-original",
+   "shade": null,
+   "country": null,
+   "country_source": null,
+   "age_ms": 0
   }
  ],
  "product_ingredients": [
@@ -7603,6 +7625,36 @@
   {
    "product_id": 38,
    "tag": "soothing",
+   "source": "seed"
+  },
+  {
+   "product_id": 39,
+   "tag": "fragrance",
+   "source": "seed"
+  },
+  {
+   "product_id": 39,
+   "tag": "hair_type:oily",
+   "source": "seed"
+  },
+  {
+   "product_id": 39,
+   "tag": "hair_type:normal",
+   "source": "seed"
+  },
+  {
+   "product_id": 39,
+   "tag": "hair_type:dry",
+   "source": "seed"
+  },
+  {
+   "product_id": 39,
+   "tag": "hair_type:mixed",
+   "source": "seed"
+  },
+  {
+   "product_id": 39,
+   "tag": "hair_concern:frizz",
    "source": "seed"
   }
  ]

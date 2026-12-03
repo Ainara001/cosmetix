@@ -182,6 +182,8 @@ class UserRepository {
     String? undertone,
     String? colorType,
     List<String>? skinConcerns,
+    String? hairType,
+    List<String>? hairConcerns,
     String? source,
     double? confidence,
     bool clearConfidence = false,
@@ -200,6 +202,8 @@ class UserRepository {
       'undertone': ?undertone,
       'color_type': ?colorType,
       if (skinConcerns != null) 'skin_concerns': skinConcerns.join('|'),
+      'hair_type': ?hairType,
+      if (hairConcerns != null) 'hair_concerns': hairConcerns.join('|'),
       'updated_at': DateTime.now().millisecondsSinceEpoch,
     };
     await db.update('users', values, where: 'id = ?', whereArgs: [id]);

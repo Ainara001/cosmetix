@@ -250,6 +250,7 @@ class RecommendationService {
     total += _adjustForPreferences(c, profile, reasons);
     total += _adjustForHistory(c, history, reasons);
     total += _adjustForFeedback(c, history, reasons);
+    total += _adjustForHair(c, profile, reasons);
     if (!reasons.any((r) => r.type == MatchReasonType.gentle)) {
       reasons.add(const MatchReason(MatchReasonType.noBlacklist));
     }
@@ -339,19 +340,9 @@ class RecommendationService {
         adj -= 0.10;
       }
     }
-    if (profile.preferences.contains(Preferences.natural)) {
-      if (c.product.naturalPercent >= 80) {
-        adj += 0.06;
-        reasons.add(
-          MatchReason(
-            MatchReasonType.preference,
-            Preferences.label(Preferences.natural),
-          ),
-        );
-      } else if (c.product.naturalPercent < 50) {
-        adj -= 0.05;
-      }
-    }
+    // "natural composition": the catalog has no checked measure of it (the old
+    // natural_percent values came from the first mock-up, without a source),
+    // so this preference does not move any product
     return adj;
   }
 
@@ -477,6 +468,32 @@ class RecommendationService {
           break;
         }
       }
+    }
+    return adj;
+  }
+
+  /// Hair products: a tag `hair_type:<code>` / `hair_concern:<code>` is set
+  /// in the catalog only where the MAKER states the product for that hair
+  /// (engineering weights: type +0.10, each concern +0.06, at most two).
+  static double _adjustForHair(
+    ProductCandidate c,
+    BeautyProfile profile,
+    List<MatchReason> reasons,
+  ) {
+    if (c.product.category != 'Волосы') return 0;
+    var adj = 0.0;
+    final t = profile.hairType;
+    if (t != null && c.tags.contains('hair_type:${t.code}')) {
+      adj += 0.10;
+      reasons.add(MatchReason(MatchReasonType.hairType, t.label));
+    }
+    var n = 0;
+    for (final h in HairConcern.values) {
+      if (!profile.hairConcerns.contains(h)) continue;
+      if (!c.tags.contains('hair_concern:${h.code}')) continue;
+      if (n++ >= 2) break;
+      adj += 0.06;
+      reasons.add(MatchReason(MatchReasonType.hairConcern, h.label));
     }
     return adj;
   }

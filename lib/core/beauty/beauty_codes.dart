@@ -81,3 +81,34 @@ T? _find<T>(List<T> all, String? v, String Function(T) key) {
   }
   return null;
 }
+
+/// Hair type (the scalp and the length), as the person describes it.
+enum HairType {
+  oily('oily', 'Жирные'),
+  normal('normal', 'Нормальные'),
+  dry('dry', 'Сухие'),
+  mixed('mixed', 'Жирные у корней, сухие по длине');
+
+  const HairType(this.code, this.label);
+  final String code;
+  final String label;
+
+  static HairType? fromCode(String? v) => _find(values, v, (e) => e.code);
+  static HairType? fromLabel(String? v) => _find(values, v, (e) => e.label);
+}
+
+/// What the person wants the hair care to deal with.
+enum HairConcern {
+  colored('colored', 'Окрашенные'),
+  damaged('damaged', 'Повреждённые, ломкие'),
+  dandruff('dandruff', 'Перхоть'),
+  volume('volume', 'Тонкие, без объёма'),
+  frizz('frizz', 'Пушатся');
+
+  const HairConcern(this.code, this.label);
+  final String code;
+  final String label;
+
+  static HairConcern? fromCode(String? v) => _find(values, v, (e) => e.code);
+  static HairConcern? fromLabel(String? v) => _find(values, v, (e) => e.label);
+}

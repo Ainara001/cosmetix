@@ -52,9 +52,12 @@ class SeedData {
         'products',
         _productRow(id, p, now - i * 86400000, withCountry: true),
       );
-      // The same product in every shop (DEMO prices and stock, see StoreData).
-      for (var s = 0; s < StoreData.stores.length; s++) {
-        batch.insert('product_prices', _offerRow(id, p, s));
+      // The same product in every shop (DEMO prices and stock, see StoreData);
+      // a product added without a demo price (0) gets no demo rows at all
+      if (p.price > 0) {
+        for (var s = 0; s < StoreData.stores.length; s++) {
+          batch.insert('product_prices', _offerRow(id, p, s));
+        }
       }
       for (final ing in p.ingredients) {
         batch.insert('product_ingredients', {
@@ -90,6 +93,9 @@ class SeedData {
     await applyFoundationShades(db, catalog);
     await insertUserDefaults(db, 1, demo: true);
     await _insertReviews(db, now);
+    // composition notes (the column exists once the migrations ran; the
+    // shared product row is also used by old migration steps without it)
+    await applyCatalogFixes(db, catalog);
   }
 
   static void _insertTraits(Batch batch, int productId, ProductSeed p) {
@@ -133,7 +139,6 @@ class SeedData {
     'description': p.description,
     'inci': p.inci,
     'source_url': p.sourceUrl,
-    'inci_note': p.inciNote,
     if (withCountry) ...{
       'country': p.country,
       'country_source': p.countrySource,
@@ -186,7 +191,9 @@ class SeedData {
         conflictAlgorithm: ConflictAlgorithm.ignore,
       );
       // demo prices only for the shops on the map (an online shop has none)
-      final mapShops = math.min(storeCount ?? 0, StoreData.stores.length);
+      final mapShops = p.price > 0
+          ? math.min(storeCount ?? 0, StoreData.stores.length)
+          : 0;
       for (var s = 0; s < mapShops; s++) {
         batch.insert(
           'product_prices',
@@ -306,6 +313,7 @@ class SeedData {
     for (final r in products) {
       final id = r['id']! as int;
       final base = r['price']! as int;
+      if (base <= 0) continue; // no demo price: no demo rows
       final stocked = (r['in_stock'] as int? ?? 1) == 1;
       final perfume = (r['art'] as String? ?? '').startsWith('perfume');
       for (var s = 0; s < StoreData.stores.length; s++) {
@@ -558,6 +566,34 @@ class SeedData {
         whereArgs: [p.brand, old],
       );
     }
+    // the line of the renamed tint has the name of the line it belongs to
+    // (rows that already have the new key are left as they are)
+    const oldLine = 'Rom&nd|juicy lasting tint';
+    const newLine = 'Rom&nd|the juicy lasting tint';
+    final hasNew = await db.query(
+      'product_lines',
+      columns: ['line_key'],
+      where: 'line_key = ?',
+      whereArgs: [newLine],
+    );
+    if (hasNew.isEmpty) {
+      await db.update(
+        'product_lines',
+        {
+          'line_key': newLine,
+          'slug': 'romand-the-juicy-lasting-tint',
+          'name': 'THE Juicy Lasting Tint',
+        },
+        where: 'line_key = ?',
+        whereArgs: [oldLine],
+      );
+    }
+    await db.update(
+      'product_shades',
+      {'line_key': newLine},
+      where: 'line_key = ?',
+      whereArgs: [oldLine],
+    );
     final batch = db.batch();
     for (final p in catalog.products) {
       batch.update(

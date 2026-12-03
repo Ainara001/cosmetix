@@ -26,7 +26,12 @@ class BeautyProfile {
     this.confidence,
     this.preferences = const {},
     this.age,
+    this.hairType,
+    this.hairConcerns = const {},
   });
+
+  final HairType? hairType;
+  final Set<HairConcern> hairConcerns;
 
   /// The careful age of the user (see `AgeSafety`), null when not given.
   final int? age;
@@ -51,7 +56,8 @@ class BeautyProfile {
   String get signature =>
       '${skinType?.code}|${skinTone?.code}|${undertone?.code}|'
       '${colorType?.code}|${(concerns.map((c) => c.code).toList()..sort()).join(',')}|'
-      '${(preferences.toList()..sort()).join(',')}|$age';
+      '${(preferences.toList()..sort()).join(',')}|$age|${hairType?.code}|'
+      '${(hairConcerns.map((c) => c.code).toList()..sort()).join(',')}';
 
   factory BeautyProfile.fromLabels({
     String? skinType,
@@ -63,6 +69,8 @@ class BeautyProfile {
     double? confidence,
     Set<String> preferences = const {},
     int? age,
+    String? hairType,
+    List<String> hairConcerns = const [],
   }) => BeautyProfile(
     skinType: SkinType.fromLabel(skinType),
     skinTone: SkinTone.fromLabel(skinTone),
@@ -76,6 +84,11 @@ class BeautyProfile {
     confidence: confidence,
     preferences: preferences,
     age: age,
+    hairType: HairType.fromLabel(hairType),
+    hairConcerns: {
+      for (final c in hairConcerns)
+        if (HairConcern.fromLabel(c) != null) HairConcern.fromLabel(c)!,
+    },
   );
 }
 

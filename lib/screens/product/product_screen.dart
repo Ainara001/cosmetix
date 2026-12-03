@@ -552,15 +552,6 @@ class _ProductBodyState extends State<_ProductBody> {
                                                 : _analysis!.scoreColor,
                                           ),
                                         ),
-                                        Text(
-                                          trf(
-                                            '{v0}% натуральных и немедикаментозных компонентов.',
-                                            {'v0': product.naturalPercent},
-                                          ),
-                                          style: AppTextStyles.caption.copyWith(
-                                            color: pal.subtext,
-                                          ),
-                                        ),
                                         if (_analysis!.blacklistHits.isNotEmpty)
                                           Text(
                                             trf(
