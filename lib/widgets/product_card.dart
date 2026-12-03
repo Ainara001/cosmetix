@@ -8,6 +8,7 @@ import 'package:cosmetix/models/product.dart';
 import 'package:cosmetix/providers/catalog_provider.dart';
 import 'package:cosmetix/providers/settings_provider.dart';
 import 'product_art.dart';
+import 'product_kind_label.dart';
 
 /// The tile of a product in a list: for a product with several shades it is
 /// the tile of the whole line (name of the line, a dot per shade).
@@ -101,8 +102,19 @@ class ProductCard extends StatelessWidget {
               Expanded(
                 child: Stack(
                   children: [
+                    // the photo sits on a soft plate, as in a shop window
                     Positioned.fill(
-                      child: ProductArt(art: product.art, color: product.color),
+                      child: Container(
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(
+                          color: pal.background,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: ProductArt(
+                          art: product.art,
+                          color: product.color,
+                        ),
+                      ),
                     ),
                     if (sale)
                       Positioned(
@@ -184,8 +196,12 @@ class ProductCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // "Палетка · Rom&nd": what it is and whose
                     Text(
-                      product.brand,
+                      [
+                        ?ProductKindLabel.of(product),
+                        product.brand,
+                      ].join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 10, color: pal.subtext),

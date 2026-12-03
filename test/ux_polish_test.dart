@@ -273,12 +273,14 @@ void main() {
     ) async {
       final h = DatabaseHelper(path: inMemoryDatabasePath);
       await boot(t, h);
-      // pills with the whole word, the row scrolls sideways
+      // whole words in the icon row (it scrolls sideways) and on the
+      // photo tiles
       expect(find.text('Макияж'), findsWidgets);
-      expect(find.text('Уход за лицом'), findsOneWidget);
+      expect(find.text('Уход за лицом'), findsWidgets);
+      expect(find.text('Парфюм-\nерия'), findsNothing);
       await t.drag(find.text('Макияж').first, const Offset(-500, 0));
       await _settle(t);
-      expect(find.text('Тело и ванна'), findsOneWidget);
+      expect(find.text('Подарки'), findsOneWidget);
       nav(t).pushNamed(AppRoutes.catalog);
       await _settle(t);
       // the composition filter lives in "Фильтры"
