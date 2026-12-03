@@ -111,19 +111,29 @@ void main() {
       },
     );
 
-    test('"natural" prefers high natural share', () {
-      final natural = _c(_p(1, natural: 95));
-      final chem = _c(_p(2, natural: 20));
-      final r = rank(
-        [natural, chem],
-        profile: const BeautyProfile(
-          skinType: SkinType.dry,
-          colorType: ColorType.spring,
-          preferences: {Preferences.natural},
-        ),
+    test('"natural" moves nothing: the catalog has no checked measure', () {
+      // the old natural_percent came from the first mock-up, without a source
+      final a = _c(_p(1, natural: 95));
+      final b = _c(_p(2, natural: 20));
+      const base = BeautyProfile(
+        skinType: SkinType.dry,
+        colorType: ColorType.spring,
       );
-      expect(r.first.product.id, 1);
-      expect(_score(r, 1), greaterThan(_score(r, 2)));
+      const withPref = BeautyProfile(
+        skinType: SkinType.dry,
+        colorType: ColorType.spring,
+        preferences: {Preferences.natural},
+      );
+      final plain = rank([a, b], profile: base);
+      final r = rank([a, b], profile: withPref);
+      expect(_score(r, 1), _score(plain, 1));
+      expect(_score(r, 2), _score(plain, 2));
+      expect(
+        r
+            .expand((x) => x.reasons)
+            .any((m) => m.type == MatchReasonType.preference),
+        isFalse,
+      );
     });
 
     test('preferences are part of the profile signature', () {

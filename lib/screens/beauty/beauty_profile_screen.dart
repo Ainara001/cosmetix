@@ -195,6 +195,46 @@ class BeautyProfileScreen extends StatelessWidget {
               ],
             ),
           ),
+          SectionTitle(tr('Волосы')),
+          AppCard(
+            key: const Key('beauty-hair'),
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ListTile(
+                  key: const Key('beauty-hair-type'),
+                  dense: true,
+                  title: Text(tr('Тип волос'), style: AppTextStyles.small),
+                  subtitle: Text(
+                    user.hairType.isEmpty ? tr('Не указан') : tr(user.hairType),
+                    style: AppTextStyles.bodyBold,
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => _pick(
+                    context,
+                    title: tr('Тип волос'),
+                    options: AppConstants.hairTypes,
+                    current: user.hairType,
+                    onSave: (v) => auth.updateBeauty(hairType: v),
+                  ),
+                ),
+                for (final c in AppConstants.hairConcerns)
+                  CheckboxListTile(
+                    key: Key('beauty-hair-concern-$c'),
+                    dense: true,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    title: Text(tr(c), style: const TextStyle(fontSize: 14)),
+                    value: user.hairConcerns.contains(c),
+                    onChanged: (v) {
+                      final list = [...user.hairConcerns];
+                      v == true ? list.add(c) : list.remove(c);
+                      auth.updateBeauty(hairConcerns: list);
+                    },
+                  ),
+              ],
+            ),
+          ),
           SectionTitle(tr('Личные предпочтения')),
           AppCard(
             child: Column(
@@ -225,6 +265,16 @@ class BeautyProfileScreen extends StatelessWidget {
                   ),
                   style: AppTextStyles.caption.copyWith(color: pal.subtext),
                 ),
+                if (user.preferences.contains(Preferences.natural))
+                  Text(
+                    tr(
+                      'Проверенных данных о натуральности состава пока нет, поэтому этот выбор порядок подборок не меняет.',
+                    ),
+                    key: const Key('pref-natural-note'),
+                    style: AppTextStyles.caption.copyWith(
+                      color: AppColors.warning,
+                    ),
+                  ),
                 const Divider(height: 22),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,

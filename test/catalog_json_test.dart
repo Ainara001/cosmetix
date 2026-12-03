@@ -50,8 +50,8 @@ void main() {
     late CatalogData catalog;
     setUpAll(() async => catalog = await CatalogData.load());
 
-    test('38 products and their ingredients are in the JSON files', () {
-      expect(catalog.products.length, 38);
+    test('39 products and their ingredients are in the JSON files', () {
+      expect(catalog.products.length, 39);
       expect(catalog.ingredients.length, 19);
       // ids are 1-based positions, as in the old Dart seed
       expect(catalog.ingredients.first.name, 'Вода / Aqua');
@@ -64,6 +64,11 @@ void main() {
       for (final p in catalog.products.where((p) => !p.demo)) {
         expect(p.sourceUrl, startsWith('https://'), reason: p.key);
         expect(p.inci, isNotEmpty, reason: p.key);
+        // the hair oil added on 2026-12-03 has no photo with confirmed rights
+        if (p.name == 'Moroccanoil Treatment Original') {
+          expect(p.photo, isNull);
+          continue;
+        }
         expect(File(p.photo!).existsSync(), isTrue, reason: p.key);
       }
       expect(catalog.products.where((p) => p.shade != null).length, 16);
@@ -116,7 +121,7 @@ void main() {
         catalog.ingredients.length,
       );
       final traits = catalog.products.where((p) => p.traits != null);
-      expect(traits.length, 37);
+      expect(traits.length, 38);
       expect(
         (await db.query('product_color_types')).length,
         traits.fold<int>(0, (n, p) => n + p.traits!.colorTypes.length),
@@ -236,7 +241,7 @@ void main() {
           'PRAGMA table_info(products)',
         )).map((c) => c['name']);
         expect(cols, containsAll(['country', 'country_source']));
-        expect((await db.query('products')).length, 39);
+        expect((await db.query('products')).length, 40);
         expect(
           (await db.query('products', where: 'id = 500')).single['country'],
           isNull,

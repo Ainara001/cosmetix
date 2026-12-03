@@ -1,0 +1,24 @@
+{
+  "comment": "Price seen on the Kaspi Магазин product page in Astana on 2026-12-03, same method and rules as kaspi-astana-2026-12-02.json (median of all sellers; disputed if fewer than 3 sellers or Q3/Q1 > 1.6).",
+  "checkedBy": "Claude (по поручению владельца, вручную в браузере)",
+  "offers": [
+    {
+      "brand": "Moroccanoil",
+      "productName": "Moroccanoil Treatment Original",
+      "storeName": "Kaspi Магазин",
+      "storeAddress": "Онлайн, доставка по Астане",
+      "city": "Астана",
+      "url": "https://kaspi.kz/shop/p/moroccanoil-moroccan-oil-maslo-100-ml-100841208/",
+      "urlKind": "product",
+      "volumeText": "100 мл",
+      "variantText": null,
+      "method": "manual_site",
+      "checkedAt": "2026-12-03T02:30:00+05:00",
+      "price": 25900,
+      "availability": "in_stock",
+      "verification": "verified",
+      "source": "Kaspi Магазин, медиана цен 5 продавцов в Астане",
+      "note": "Все продавцы карточки, город Астана: мин 21350, Q1 21350, медиана 25900, Q3 27870, макс 29992 ₸. Страна производства по карточке: Израиль. Проверено вручную в браузере."
+    }
+  ]
+}

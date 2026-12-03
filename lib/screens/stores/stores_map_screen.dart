@@ -534,8 +534,8 @@ class _MapButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     color: Colors.white,
-    elevation: 3,
-    shape: const CircleBorder(),
+    // flat: a thin ring instead of a shadow
+    shape: const CircleBorder(side: BorderSide(color: Color(0xFFE4D9DD))),
     child: IconButton(
       tooltip: tooltip,
       onPressed: onTap,
@@ -564,8 +564,8 @@ class _Pin extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         shape: BoxShape.circle,
+        // flat: a white ring instead of a shadow keeps the pin visible
         border: Border.all(color: Colors.white, width: selected ? 3 : 2),
-        boxShadow: const [BoxShadow(blurRadius: 4, color: Colors.black26)],
       ),
       alignment: Alignment.center,
       child: Text(

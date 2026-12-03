@@ -118,9 +118,9 @@ CREATE TABLE reviews (
       (await db.query('products', where: 'id = 6')).single['name'],
       'Мой товар',
     );
-    // the two products of the old database + the twenty catalog products that
+    // the two products of the old database + the 21 catalog products that
     // the later migrations add (they never replace a user's product)
-    expect((await db.query('products')).length, 2 + 20);
+    expect((await db.query('products')).length, 2 + 21);
     expect(
       (await db.query('products', where: 'id = 19')).single['brand'],
       'The Ordinary',
@@ -313,12 +313,14 @@ CREATE TABLE reviews (
           final inci = r['inci'] as String;
           if (inci.isEmpty) continue; // the Cosmetix gift set
           real++;
+          // no photo with confirmed rights yet: drawn as a placeholder
+          if (r['name'] == 'Moroccanoil Treatment Original') continue;
           final art = (r['art'] as String).split('|');
           expect(art.length, 2, reason: r['name'] as String);
           expect(File(art[1]).existsSync(), isTrue, reason: art[1]);
           expect(r['source_url'] as String, startsWith('https://'));
         }
-        expect(real, 37);
+        expect(real, 38);
       },
     );
   });

@@ -153,17 +153,11 @@ class _TryOnButton extends StatelessWidget {
                   child: Container(
                     width: 54,
                     height: 54,
+                    // flat: one solid colour, no shadow, no gradient
                     decoration: BoxDecoration(
                       color: pal.accent,
                       shape: BoxShape.circle,
                       border: Border.all(color: pal.surface, width: 3),
-                      boxShadow: [
-                        BoxShadow(
-                          color: pal.accent.withValues(alpha: 0.35),
-                          blurRadius: 10,
-                          offset: const Offset(0, 3),
-                        ),
-                      ],
                     ),
                     child: Icon(
                       Icons.face_retouching_natural,

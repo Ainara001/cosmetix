@@ -552,15 +552,6 @@ class _ProductBodyState extends State<_ProductBody> {
                                                 : _analysis!.scoreColor,
                                           ),
                                         ),
-                                        Text(
-                                          trf(
-                                            '{v0}% натуральных и немедикаментозных компонентов.',
-                                            {'v0': product.naturalPercent},
-                                          ),
-                                          style: AppTextStyles.caption.copyWith(
-                                            color: pal.subtext,
-                                          ),
-                                        ),
                                         if (_analysis!.blacklistHits.isNotEmpty)
                                           Text(
                                             trf(
@@ -613,6 +604,14 @@ class _ProductBodyState extends State<_ProductBody> {
                                   color: pal.subtext,
                                 ),
                               ),
+                              if (product.inciNote != null)
+                                Text(
+                                  tr(product.inciNote!),
+                                  key: const Key('product-inci-note'),
+                                  style: AppTextStyles.caption.copyWith(
+                                    color: AppColors.warning,
+                                  ),
+                                ),
                               Text(
                                 tr(
                                   'Состав может отличаться по оттенкам и сериям: сверяйтесь с упаковкой.',

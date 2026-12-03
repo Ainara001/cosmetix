@@ -58,6 +58,8 @@ class ProductSeed {
     required this.countrySource,
     required this.demo,
     this.tryOn,
+    this.inciNote,
+    this.previousName,
   });
 
   final String brand;
@@ -104,6 +106,14 @@ class ProductSeed {
 
   /// The product itself is made up (the Cosmetix gift set).
   final bool demo;
+
+  /// What is known about how far [inci] is the composition of THIS product
+  /// (for example a list given for a whole line); null when nothing to add.
+  final String? inciNote;
+
+  /// The name the product had in an earlier catalog (renamed when a mistake
+  /// was found): existing databases rename the row instead of adding one.
+  final String? previousName;
 
   /// How the product looks on a face for the virtual try-on (null: the catalog
   /// says nothing, the product is not offered for try-on).
@@ -176,6 +186,8 @@ class ProductSeed {
       country: country,
       countrySource: countrySource,
       demo: demo,
+      inciNote: _blankToNull(j['inci_note']),
+      previousName: _blankToNull(j['previous_name']),
       tryOn: j['try_on'] is Map<String, Object?>
           ? TryOnSeed.fromJson(name, j['try_on'] as Map<String, Object?>)
           : null,

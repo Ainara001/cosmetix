@@ -29,7 +29,13 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
-      colorScheme: scheme,
+      // flat design (the owner's rule): no shadows and no elevation tint on
+      // any Material widget (buttons, cards, sheets, menus, dialogs)
+      colorScheme: scheme.copyWith(
+        shadow: Colors.transparent,
+        surfaceTint: Colors.transparent,
+      ),
+      shadowColor: Colors.transparent,
       scaffoldBackgroundColor: pal.background,
       canvasColor: pal.surface,
       extensions: [pal],

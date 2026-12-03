@@ -198,7 +198,7 @@ test('admin panel', { skip: SKIP }, async (t) => {
   await t.test('product list in the panel: search and category filter', async () => {
     const h = await adminLogin(app);
     const all = (await app.call('/admin/api/products?limit=100', { headers: h })).data;
-    assert.equal(all.total, 38);
+    assert.equal(all.total, 39);
     const q = (await app.call('/admin/api/products?q=retinol', { headers: h })).data;
     assert.ok(q.total >= 1 && q.items.every((p) => /retinol/i.test(p.name + p.brand)));
     assert.equal((await app.call('/admin/api/products?limit=101', { headers: h })).status, 400);

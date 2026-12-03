@@ -169,6 +169,14 @@ class WhyItSuitsCard extends StatelessWidget {
         });
       case MatchReasonType.closeToLikedShade:
         return trf('Оттенок близок к понравившемуся: {v}', {'v': r.detail});
+      case MatchReasonType.hairType:
+        return trf('Производитель указывает для ваших волос: {v}', {
+          'v': tr(r.detail ?? ''),
+        });
+      case MatchReasonType.hairConcern:
+        return trf('Для вашей задачи по волосам: {v}', {
+          'v': tr(r.detail ?? ''),
+        });
     }
   }
 }

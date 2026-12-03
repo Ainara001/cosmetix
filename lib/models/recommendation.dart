@@ -75,6 +75,14 @@ enum MatchReasonType {
 
   /// A shade close to one the person liked (detail: that product).
   closeToLikedShade,
+
+  /// A hair product the maker states for the person's hair type (detail: the
+  /// hair type).
+  hairType,
+
+  /// A hair product the maker states for one of the person's hair concerns
+  /// (detail: the concern).
+  hairConcern,
 }
 
 /// The person's own answers about a product (each may be unanswered).
