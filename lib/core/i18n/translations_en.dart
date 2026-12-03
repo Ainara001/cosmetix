@@ -1571,7 +1571,6 @@ You are responsible for the accuracy of the data you provide and for keeping you
       'The photo is processed on the phone: it is not sent to a server and not saved.',
   'Выбрать фото': 'Choose a photo',
   'Цвет по данным производителя': 'Colour from the manufacturer\'s data',
-  'Мои инструменты': 'My tools',
   'Палетка': 'Palette',
   'Тушь': 'Mascara',
   'Кушон': 'Cushion',

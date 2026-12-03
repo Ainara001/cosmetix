@@ -153,16 +153,17 @@ class _TryOnButton extends StatelessWidget {
                   child: Container(
                     width: 54,
                     height: 54,
-                    // flat: one solid colour, no shadow, no gradient
+                    // minimal and flat: a white circle with a thin outline
+                    // and the icon in the accent colour; no fill, no shadow
                     decoration: BoxDecoration(
-                      color: pal.accent,
+                      color: pal.surface,
                       shape: BoxShape.circle,
-                      border: Border.all(color: pal.surface, width: 3),
+                      border: Border.all(color: pal.accent, width: 1.5),
                     ),
                     child: Icon(
                       Icons.face_retouching_natural,
-                      color: pal.surface,
-                      size: 28,
+                      color: pal.accent,
+                      size: 26,
                     ),
                   ),
                 ),
@@ -175,8 +176,8 @@ class _TryOnButton extends StatelessWidget {
                   maxLines: 1,
                   style: TextStyle(
                     fontSize: 11,
-                    color: pal.accent,
-                    fontWeight: FontWeight.w700,
+                    color: pal.text,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),

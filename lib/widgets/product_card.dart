@@ -102,19 +102,8 @@ class ProductCard extends StatelessWidget {
               Expanded(
                 child: Stack(
                   children: [
-                    // the photo sits on a soft plate, as in a shop window
                     Positioned.fill(
-                      child: Container(
-                        clipBehavior: Clip.antiAlias,
-                        decoration: BoxDecoration(
-                          color: pal.background,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: ProductArt(
-                          art: product.art,
-                          color: product.color,
-                        ),
-                      ),
+                      child: ProductArt(art: product.art, color: product.color),
                     ),
                     if (sale)
                       Positioned(

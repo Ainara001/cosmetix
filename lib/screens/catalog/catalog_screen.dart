@@ -17,7 +17,6 @@ import 'package:cosmetix/core/theme/app_text_styles.dart';
 import 'package:cosmetix/services/ai/recommendation_refiner.dart';
 import 'package:cosmetix/services/ingredient_catalog.dart';
 import 'package:cosmetix/routes/route_args.dart';
-import 'package:cosmetix/widgets/photo_tile.dart';
 import 'package:cosmetix/widgets/common_widgets.dart';
 import 'package:cosmetix/widgets/page_scaffold.dart';
 import 'package:cosmetix/widgets/product_card.dart';
@@ -232,18 +231,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // a category opened from home gets its photo, as a shop's shelf
-          if (categoryPhoto(_filter.category) case final photo?)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-              child: PhotoTile(
-                key: const Key('catalog-category-banner'),
-                photo: photo,
-                label: tr(_filter.category!),
-                // short on a small phone: the products stay in sight
-                height: MediaQuery.sizeOf(context).height < 700 ? 76 : 104,
-              ),
-            ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: TextField(
@@ -282,7 +269,15 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   onTap: () =>
                       setState(() => _filter = _filter.copyWith(zone: null)),
                 ),
-                for (final z in AppConstants.zones) ...[
+                // only the zones this category has products in (no "Тело"
+                // chip that shows nothing, no "Лицо" for hair)
+                for (final z in AppConstants.zones.where(
+                  (z) => ProductFilter.apply(
+                    catalog.products,
+                    _filter.copyWith(zone: z),
+                    ProductSort.newest,
+                  ).isNotEmpty,
+                )) ...[
                   const SizedBox(width: 8),
                   AppChip(
                     label: tr(z),

@@ -10,8 +10,8 @@ import 'package:cosmetix/providers/auth_provider.dart';
 import 'package:cosmetix/providers/catalog_provider.dart';
 import 'package:cosmetix/routes/app_routes.dart';
 import 'package:cosmetix/routes/route_args.dart';
+import 'package:cosmetix/widgets/app_card.dart';
 import 'package:cosmetix/widgets/common_widgets.dart';
-import 'package:cosmetix/widgets/photo_tile.dart';
 import 'package:cosmetix/widgets/product_card.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -19,12 +19,12 @@ class HomeScreen extends StatelessWidget {
 
   /// (catalog category, icon, label of the pill: always the whole word)
   static const _categories = [
-    ('Макияж', 'cat_makeup', 'Макияж'),
-    ('Уход за лицом', 'cat_care', 'Уход за лицом'),
-    ('Парфюмерия', 'cat_perfume', 'Парфюмерия'),
-    ('Тело и ванна', 'cat_body', 'Тело и ванна'),
-    ('Волосы', 'cat_hair', 'Волосы'),
-    ('Подарки', 'cat_gift', 'Подарки'),
+    ('Макияж', Icons.brush_outlined, 'Макияж'),
+    ('Уход за лицом', Icons.water_drop_outlined, 'Уход за лицом'),
+    ('Парфюмерия', Icons.local_florist_outlined, 'Парфюмерия'),
+    ('Тело и ванна', Icons.bathtub_outlined, 'Тело и ванна'),
+    ('Волосы', Icons.content_cut, 'Волосы'),
+    ('Подарки', Icons.card_giftcard, 'Подарки'),
   ];
 
   @override
@@ -69,14 +69,53 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
+            // shopping first: categories, then the offer, then the personal tools
+            SizedBox(
+              height: 46,
+              // runs to the screen edge, so the last pill is visibly cut off:
+              // the row obviously scrolls
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                clipBehavior: Clip.none,
+                itemCount: _categories.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, i) {
+                  final c = _categories[i];
+                  return Material(
+                    color: pal.surface,
+                    shape: StadiumBorder(side: BorderSide(color: pal.border)),
+                    child: InkWell(
+                      customBorder: const StadiumBorder(),
+                      onTap: () => Navigator.pushNamed(
+                        context,
+                        AppRoutes.catalog,
+                        arguments: CatalogArgs(category: c.$1),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 0, 16, 0),
+                        child: Row(
+                          children: [
+                            // thin outline icons: minimal, one colour
+                            Icon(c.$2, size: 20, color: pal.text),
+                            const SizedBox(width: 8),
+                            Text(
+                              tr(c.$3),
+                              maxLines: 1,
+                              style: AppTextStyles.bodyBold,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 12),
             const _Banner(),
-            const SizedBox(height: 16),
-            const _CategoryIcons(categories: _categories),
-            const SizedBox(height: 16),
-            const _CategoryTiles(),
-            SectionTitle(tr('Мои инструменты')),
-            const _Tools(),
+            const SizedBox(height: 12),
+            const _QuickAccess(),
             if (recommended.isNotEmpty) ...[
               SectionTitle(
                 tr('Рекомендуем вам'),
@@ -171,10 +210,9 @@ class HomeScreen extends StatelessWidget {
   );
 }
 
-/// The home banner: the try-on, the main feature, over a photo of lip
-/// glosses (assets/photos/tube.jpg, Pexels licence). It points to a real
-/// feature, never to a promotion. Flat: no shadow, no gradient; the words sit
-/// on a plain white panel so they read on any photo.
+/// The home banner points to a real feature (the try-on), not to a promotion:
+/// the app has no verified discounts, and the old stock photo showed another
+/// brand's products that are not in the catalog. Flat: no photo, no gradient.
 class _Banner extends StatelessWidget {
   const _Banner();
 
@@ -186,66 +224,47 @@ class _Banner extends StatelessWidget {
       onTap: () => Navigator.pushNamed(context, AppRoutes.virtualMakeup),
       borderRadius: BorderRadius.circular(20),
       child: Container(
-        height: 156,
-        clipBehavior: Clip.antiAlias,
+        padding: const EdgeInsets.all(16),
+        // minimal: white with a thin border
         decoration: BoxDecoration(
-          color: pal.pinkSoft,
+          color: pal.surface,
           borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: pal.border),
         ),
-        child: Stack(
-          fit: StackFit.expand,
+        child: Row(
           children: [
-            Image.asset(
-              'assets/photos/tube.jpg',
-              fit: BoxFit.cover,
-              cacheWidth: 900,
-              errorBuilder: (_, _, _) => const SizedBox(),
-            ),
-            Positioned(
-              left: 12,
-              bottom: 12,
-              right: 60,
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          // the panel is white in both themes: dark text
-                          Text(
-                            tr('Примерка макияжа'),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.bodyBold.copyWith(
-                              color: const Color(0xFF1E1A1C),
-                            ),
-                          ),
-                          Text(
-                            tr('Примерьте макияж на своё фото'),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.caption.copyWith(
-                              color: const Color(0xFF6A6265),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Icon(
-                      Icons.chevron_right,
-                      color: AppColors.primaryDark,
-                    ),
-                  ],
-                ),
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                color: pal.surface,
+                shape: BoxShape.circle,
+                border: Border.all(color: pal.accent, width: 1.5),
+              ),
+              child: Icon(
+                Icons.face_retouching_natural,
+                color: pal.accent,
+                size: 26,
               ),
             ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    tr('Примерка макияжа'),
+                    style: AppTextStyles.bodyBold.copyWith(color: pal.text),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    tr('Примерьте макияж на своё фото'),
+                    style: AppTextStyles.small.copyWith(color: pal.subtext),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right, color: pal.accent),
           ],
         ),
       ),
@@ -253,134 +272,16 @@ class _Banner extends StatelessWidget {
   }
 }
 
-/// A row of round category icons with their names under them (the catalog
-/// opens on that category). Scrolls when it does not fit.
-class _CategoryIcons extends StatelessWidget {
-  const _CategoryIcons({required this.categories});
-
-  final List<(String, String, String)> categories;
-
-  @override
-  Widget build(BuildContext context) {
-    final pal = context.pal;
-    final scale = MediaQuery.textScalerOf(context);
-    return SizedBox(
-      height: 64 + 8 + scale.scale(11 * 1.25 * 2) + 2,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        clipBehavior: Clip.none,
-        itemCount: categories.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 4),
-        itemBuilder: (context, i) {
-          final c = categories[i];
-          // wide enough for "Парфюмерия" on one line: a word is never
-          // broken in the middle
-          return SizedBox(
-            width: 82,
-            child: InkWell(
-              key: Key('home-cat-${c.$1}'),
-              borderRadius: BorderRadius.circular(12),
-              onTap: () => Navigator.pushNamed(
-                context,
-                AppRoutes.catalog,
-                arguments: CatalogArgs(category: c.$1),
-              ),
-              child: Column(
-                children: [
-                  Container(
-                    width: 64,
-                    height: 64,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: pal.surface,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: pal.border),
-                    ),
-                    child: Image.asset(
-                      'assets/icons/${c.$2}.png',
-                      width: 36,
-                      height: 36,
-                      cacheWidth: 144,
-                      errorBuilder: (_, _, _) =>
-                          Icon(Icons.spa_outlined, color: pal.accent),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    tr(c.$3),
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11,
-                      height: 1.25,
-                      fontWeight: FontWeight.w600,
-                      color: pal.text,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-/// Four big photo tiles of the main categories, two per row. The photos are
-/// the app's generic ones (assets/photos, licences in CREDITS.txt), not
-/// products of the catalog; the name of the category is always written.
-class _CategoryTiles extends StatelessWidget {
-  const _CategoryTiles();
-
-  static const tiles = [
-    'Макияж',
-    'Уход за лицом',
-    'Парфюмерия',
-    'Тело и ванна',
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return GridView(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        childAspectRatio: 1.25,
-      ),
-      children: [
-        for (final t in tiles)
-          PhotoTile(
-            key: Key('home-tile-$t'),
-            photo: categoryPhoto(t)!,
-            label: tr(t),
-            onTap: () => Navigator.pushNamed(
-              context,
-              AppRoutes.catalog,
-              arguments: CatalogArgs(category: t),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-/// The personal tools in one row of small chips (they used to fill six big
-/// tiles before the products).
-class _Tools extends StatelessWidget {
-  const _Tools();
+/// Six shortcuts to the main personal tools (search is the field above).
+class _QuickAccess extends StatelessWidget {
+  const _QuickAccess();
 
   @override
   Widget build(BuildContext context) {
     final hasProfile = context.watch<CatalogProvider>().hasProfile;
-    final pal = context.pal;
     final items = <(IconData, String, VoidCallback)>[
       (
-        Icons.face_retouching_natural_outlined,
+        Icons.person_outline,
         'Бьюти-профиль',
         () => Navigator.pushNamed(context, AppRoutes.beautyProfile),
       ),
@@ -397,61 +298,70 @@ class _Tools extends StatelessWidget {
             : Navigator.pushNamed(context, AppRoutes.colorTest),
       ),
       (
-        Icons.document_scanner_outlined,
+        Icons.qr_code_scanner,
         'Проверка состава',
         () => Navigator.pushNamed(context, AppRoutes.scan),
       ),
       (
-        Icons.healing_outlined,
+        Icons.edit_note,
         'Дневник реакций',
         () => Navigator.pushNamed(context, AppRoutes.reactions),
       ),
       (
-        Icons.wb_twilight_outlined,
+        Icons.spa_outlined,
         'Мой уход',
         () => Navigator.pushNamed(context, AppRoutes.care),
       ),
       (
-        Icons.shopping_bag_outlined,
+        Icons.inventory_2_outlined,
         'Косметичка',
         () => Navigator.pushNamed(context, AppRoutes.bag),
       ),
     ];
-    return SizedBox(
-      height: 40 + MediaQuery.textScalerOf(context).scale(14) - 14,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        clipBehavior: Clip.none,
-        itemCount: items.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
-        itemBuilder: (context, i) {
-          final it = items[i];
-          return Material(
-            color: pal.surface,
-            shape: StadiumBorder(side: BorderSide(color: pal.border)),
-            child: InkWell(
-              customBorder: const StadiumBorder(),
-              onTap: it.$3,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                child: Row(
-                  children: [
-                    Icon(it.$1, size: 18, color: pal.accent),
-                    const SizedBox(width: 6),
-                    Text(
-                      tr(it.$2),
-                      maxLines: 1,
-                      style: AppTextStyles.small.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          );
-        },
+    return GridView(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 8,
+        crossAxisSpacing: 8,
+        // a label of two lines grows with the system font size
+        mainAxisExtent: 36 + MediaQuery.textScalerOf(context).scale(40),
       ),
+      children: [
+        for (final i in items)
+          AppCard(
+            onTap: i.$3,
+            radius: 16,
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            child: Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: context.pal.surface,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: context.pal.border),
+                  ),
+                  child: Icon(i.$1, size: 19, color: context.pal.text),
+                ),
+                const SizedBox(width: 10),
+                // whole words wrap onto the second line, nothing is cut inside
+                Expanded(
+                  child: Text(
+                    tr(i.$2),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.small.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }
