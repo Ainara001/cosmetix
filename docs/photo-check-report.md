@@ -71,6 +71,7 @@ dark/flat eyes warn instead of refuse. Nothing was tuned on the final set below.
 * **Suitable photos that got a retake suggestion: 14 of 20, 9 of them "head turned"** (yaw 0.15-0.30). The 0.15 warning limit is too sensitive:
   on the development photos suitable photos reach 0.196. It is only a suggestion (the user can continue), but it is shown too often.
   **Recommendation: raise the warning limit to about 0.20 and check it on another fresh set.** It was not changed here, because this set is now used.
+  **Update:** the warning limit is now 0.20 (app and stand). The numbers above were measured with 0.15; 0.20 still has to be checked on a fresh set.
 * The phone and the Python stand agree on 88 of 89 verdicts (`tools/eval/compare_dart_python.py`).
 * Different skin tones: dark-skinned people in the set (`f014`, `f020`, `f088`) were not refused (accepted, accepted with side light, accepted with a
   turn warning); synthetic faces of several tones are accepted at normal light and refused when dark. There are only a few real dark-skinned suitable photos, so this

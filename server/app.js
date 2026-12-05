@@ -5,6 +5,8 @@ const http = require('node:http');
 const { HttpError } = require('./http-error');
 const { createApi } = require('./routes');
 const { isDbUnavailable } = require('./db/errors');
+const { createLimiter } = require('./ratelimit');
+const { createMetrics, routeKey } = require('./metrics');
 
 const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
@@ -85,6 +87,9 @@ function readConfig(env) {
     ratePerMinute: intEnv(env, 'RATE_LIMIT_PER_MIN', 20),
     dailyTokenBudget: intEnv(env, 'DAILY_TOKEN_BUDGET', 200000),
     upstreamTimeoutMs: intEnv(env, 'UPSTREAM_TIMEOUT_MS', 45000),
+    // the whole answer, retries and the fallback model included, must fit before
+    // the app gives up (it waits 60 s)
+    aiDeadlineMs: intEnv(env, 'AI_DEADLINE_MS', 55000),
     retryDelayMs: msEnv(env, 'UPSTREAM_RETRY_MS', 800),
     forceMock: env.MOCK === '1',
     ...readPhotoPolicy(env, provider),
@@ -235,8 +240,8 @@ function createApp({
   const api = createApi({ db, env, now });
   const mock = config.forceMock || config.apiKey === '';
 
-  /** ip -> request timestamps within the last minute */
-  const hits = new Map();
+  const chatLimiter = createLimiter({ limit: config.ratePerMinute, windowMs: 60000, now });
+  const metrics = createMetrics({ now });
   const budget = { day: '', used: 0 };
 
   function today() {
@@ -251,19 +256,6 @@ function createApp({
     }
   }
 
-  function checkRate(ip) {
-    const t = now();
-    const recent = (hits.get(ip) || []).filter((x) => t - x < 60000);
-    if (recent.length >= config.ratePerMinute) {
-      const retryAfter = Math.max(1, Math.ceil((60000 - (t - recent[0])) / 1000));
-      hits.set(ip, recent);
-      throw new HttpError(429, 'rate_limited', 'Too many requests, try again later', {
-        retryAfter,
-      });
-    }
-    recent.push(t);
-    hits.set(ip, recent);
-  }
 
   function checkBudget() {
     rollBudget();
@@ -298,7 +290,14 @@ function createApp({
     }
   }
 
-  async function callClaude(clean) {
+  /** Milliseconds left before the deadline, or a 504 when none are left. */
+  function left(deadline, who) {
+    const ms = deadline - Date.now();
+    if (ms <= 0) throw new HttpError(504, 'upstream_timeout', `${who} did not answer in time`);
+    return ms;
+  }
+
+  async function callClaude(clean, deadline) {
     let res;
     try {
       res = await fetchImpl(ANTHROPIC_URL, {
@@ -309,9 +308,10 @@ function createApp({
           'anthropic-version': ANTHROPIC_VERSION,
         },
         body: JSON.stringify(toAnthropicBody(clean, config)),
-        signal: AbortSignal.timeout(config.upstreamTimeoutMs),
+        signal: AbortSignal.timeout(Math.min(config.upstreamTimeoutMs, left(deadline, 'Claude'))),
       });
     } catch (e) {
+      if (e instanceof HttpError) throw e;
       if (e && (e.name === 'TimeoutError' || e.name === 'AbortError')) {
         throw new HttpError(504, 'upstream_timeout', 'Claude did not answer in time');
       }
@@ -351,7 +351,7 @@ function createApp({
     return { text, usage };
   }
 
-  async function callGemini(clean) {
+  async function callGemini(clean, deadline) {
     let res;
     const models = [config.model, config.fallbackModel].filter(
       (m, i, all) => m && all.indexOf(m) === i,
@@ -369,10 +369,11 @@ function createApp({
             body: JSON.stringify(toGeminiBody(clean, config)),
             // a slow main model must leave time for the fallback (the app waits 60 s)
             signal: AbortSignal.timeout(
-              last ? config.upstreamTimeoutMs : Math.min(config.upstreamTimeoutMs, 15000),
+              Math.min(last ? config.upstreamTimeoutMs : Math.min(config.upstreamTimeoutMs, 15000), left(deadline, 'Gemini')),
             ),
           });
         } catch (e) {
+          if (e instanceof HttpError) throw e;
           if (!last) {
             res = null;
             break;
@@ -383,8 +384,10 @@ function createApp({
           throw new HttpError(503, 'upstream_unavailable', 'Gemini API is not reachable');
         }
         if (res.status === 503 || res.status === 500) {
-          if (attempt < (last ? 2 : 1)) {
-            await new Promise((r) => setTimeout(r, config.retryDelayMs * (attempt + 1)));
+          const delay = config.retryDelayMs * (attempt + 1);
+          // retry only when the delay still leaves time for an answer
+          if (attempt < (last ? 2 : 1) && deadline - Date.now() > delay + 1000) {
+            await new Promise((r) => setTimeout(r, delay));
             continue;
           }
         }
@@ -450,7 +453,7 @@ function createApp({
     return {
       text:
         MOCK_PREFIX +
-        'Я не могу дать настоящий совет без ключа Claude API. ' +
+        'Я не могу дать настоящий совет без ключа ИИ (Gemini или Claude). ' +
         `Ваш вопрос: «${last.slice(0, 120)}».`,
       usage: { inputTokens: 0, outputTokens: 0 },
     };
@@ -483,8 +486,22 @@ function createApp({
       }
       return send(reply.status, reply.body, { ...extra, ...reply.headers });
     };
+    const started = process.hrtime.bigint();
+    res.on('finish', () => {
+      const path = (req.url || '').split('?')[0];
+      const known = path === '/health' || path === '/v1/chat' || api.isApiPath(path);
+      metrics.record(routeKey(req.method, path, known), Number(process.hrtime.bigint() - started) / 1e6);
+    });
     try {
       const url = new URL(req.url, 'http://localhost');
+      if (req.method === 'GET' && url.pathname === '/v1/metrics') {
+        authorize(req);
+        rollBudget();
+        return send(200, {
+          ...metrics.snapshot(),
+          budget: { day: budget.day, usedTokens: budget.used, limitTokens: config.dailyTokenBudget },
+        });
+      }
       if (req.method === 'GET' && url.pathname === '/health') {
         return send(200, {
           ok: true,
@@ -498,7 +515,7 @@ function createApp({
       }
       if (req.method === 'POST' && url.pathname === '/v1/chat') {
         authorize(req);
-        checkRate(req.socket.remoteAddress || 'unknown');
+        chatLimiter.hit(req.socket.remoteAddress || 'unknown');
         checkBudget();
         const clean = validateChatBody(await readBody(req), config);
         if (!mock && !config.photoAnalysis && clean.messages.some((m) => m.images.length > 0)) {
@@ -509,11 +526,16 @@ function createApp({
             'Photo analysis is switched off on this server',
           );
         }
-        const result = mock
-          ? mockAnswer(clean)
-          : config.provider === 'gemini'
-            ? await callGemini(clean)
-            : await callClaude(clean);
+        let result;
+        if (mock) {
+          result = mockAnswer(clean);
+        } else {
+          const t0 = Date.now();
+          const deadline = t0 + config.aiDeadlineMs;
+          result =
+            config.provider === 'gemini' ? await callGemini(clean, deadline) : await callClaude(clean, deadline);
+          metrics.record('AI model call', Date.now() - t0);
+        }
         rollBudget();
         budget.used += result.usage.inputTokens + result.usage.outputTokens;
         return send(200, { text: result.text, mock, usage: result.usage });
@@ -548,7 +570,7 @@ function createApp({
     }
   });
 
-  return { server, config, mock, budget, api };
+  return { server, config, mock, budget, api, metrics };
 }
 
 module.exports = {
