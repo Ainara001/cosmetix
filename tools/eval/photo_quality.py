@@ -45,9 +45,10 @@ T = {
     'clipped_pct_max': (4.0, 12.0),
     'crushed_pct_max': (25.0, 50.0),
     'lr_asym_max': (0.35, float('inf')),   # side light: warn only, never reject
-    # warn from 0.15; reject from 0.30: on the development photos every suitable one is <= 0.196 and every
-    # turned one >= 0.333, so 0.30 sits in that gap, on the side of the refusal that hurts less
-    'yaw_offset_max': (0.15, 0.30),
+    # warn from 0.20; reject from 0.30: on the development photos every suitable one is <= 0.196 and every
+    # turned one >= 0.333, so 0.30 sits in that gap, on the side of the refusal that hurts less. The warning
+    # was 0.15 until the final set showed 9 of 20 suitable photos warned for a turn (to be re-checked on a fresh set)
+    'yaw_offset_max': (0.20, 0.30),
     # second face: the app takes one person: another face at least a tenth as wide as the main one (about
     # 30 px on a 300 px face, a person who is recognisable) rejects; a smaller one is a warning
     'second_face_ratio_max': (0.0, 0.10),

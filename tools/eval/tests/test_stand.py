@@ -60,7 +60,7 @@ class GateTests(unittest.TestCase):
                                  ('face_px', 90.0, 'reject'), ('face_px', 130.0, 'warn'),
                                  ('face_p95_luma', 70.0, 'reject'), ('face_p95_luma', 100.0, 'warn'),
                                  ('clipped_pct', 20.0, 'reject'), ('clipped_pct', 6.0, 'warn'),
-                                 ('yaw_offset', 0.35, 'reject'), ('yaw_offset', 0.2, 'warn'),
+                                 ('yaw_offset', 0.35, 'reject'), ('yaw_offset', 0.25, 'warn'),
                                  ('skin_chroma', 0.0, 'reject'), ('skin_chroma', 2.5, 'warn'),
                                  ('lr_asym', 5.0, 'warn')]:
             m = good()

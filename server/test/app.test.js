@@ -554,3 +554,54 @@ test('the switch is checked on every request: turning it off applies at once', a
   assert.equal((await off.chat({ messages: [{ role: 'user', content: 'a', images: ['/9j/AAAA'] }] })).status, 503);
   await off.close();
 });
+
+test('deadline: a slow model and its fallback end with 504 before the app gives up', async () => {
+  const calls = [];
+  // every call hangs until it is aborted by its timeout signal
+  const hang = async (url, init) => {
+    calls.push(url);
+    return new Promise((_, reject) => {
+      init.signal.addEventListener('abort', () => reject(init.signal.reason));
+    });
+  };
+  const s = await start({ ...geminiEnv, AI_DEADLINE_MS: '300', UPSTREAM_TIMEOUT_MS: '45000' }, hang);
+  const t0 = Date.now();
+  const res = await s.chat(ask());
+  const took = Date.now() - t0;
+  assert.equal(res.status, 504);
+  assert.equal((await res.json()).error, 'upstream_timeout');
+  assert.ok(took < 2000, `took ${took} ms, the deadline is 300 ms`);
+  await s.close();
+});
+
+test('deadline: no retry is started when its delay would pass the deadline', async () => {
+  let n = 0;
+  const busy = async () => {
+    n += 1;
+    return { ok: false, status: 503, headers: new Headers(), json: async () => ({}) };
+  };
+  const s = await start({ ...geminiEnv, UPSTREAM_RETRY_MS: '5000', AI_DEADLINE_MS: '2000' }, busy);
+  const t0 = Date.now();
+  const res = await s.chat(ask());
+  assert.equal(res.status, 503);
+  assert.ok(Date.now() - t0 < 2000);
+  assert.equal(n, 2); // main model once, fallback once, no 5 s waits
+  await s.close();
+});
+
+test('metrics: per-route percentiles behind the app token, AI model time apart', async () => {
+  const s = await start({ ...geminiEnv, APP_TOKEN: 'tok' }, geminiReply('Ок'));
+  const h = { 'x-app-token': 'tok' };
+  for (let i = 0; i < 5; i++) await (await s.call('/health')).json();
+  await (await s.chat(ask(), h)).json();
+  assert.equal((await s.call('/v1/metrics')).status, 401);
+  const m = await (await s.call('/v1/metrics', { headers: h })).json();
+  assert.equal(m.routes['GET /health'].count, 5);
+  assert.equal(m.routes['POST /v1/chat'].count, 1);
+  assert.equal(m.routes['AI model call'].count, 1);
+  for (const k of ['p50', 'p95', 'p99', 'max', 'mean']) assert.equal(typeof m.routes['GET /health'][k], 'number');
+  assert.equal(m.budget.usedTokens, 15);
+  assert.equal(m.budget.limitTokens, 200000);
+  assert.ok(m.since);
+  await s.close();
+});

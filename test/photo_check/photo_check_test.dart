@@ -292,8 +292,8 @@ void main() {
               ),
               (
                 'turn',
-                m(yaw: 0.149),
-                m(yaw: 0.151),
+                m(yaw: 0.199),
+                m(yaw: 0.201),
                 m(yaw: 0.301),
                 PhotoIssue.turned,
               ),
