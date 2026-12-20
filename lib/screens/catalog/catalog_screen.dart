@@ -42,13 +42,15 @@ class _CatalogScreenState extends State<CatalogScreen> {
   void initState() {
     super.initState();
     _search = TextEditingController(text: widget.args.query);
-    _filter = ProductFilter(
-      name: widget.args.query,
-      category: widget.args.category,
-      zone: widget.args.zone,
-      status: widget.args.onlySale ? ProductStatus.sale : ProductStatus.any,
-      withIngredients: widget.args.ingredients,
-    );
+    _filter =
+        widget.args.filter ??
+        ProductFilter(
+          name: widget.args.query,
+          category: widget.args.category,
+          zone: widget.args.zone,
+          status: widget.args.onlySale ? ProductStatus.sale : ProductStatus.any,
+          withIngredients: widget.args.ingredients,
+        );
   }
 
   @override
@@ -226,7 +228,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
         _filter.hasIngredientFilter;
 
     return PageScaffold(
-      title: tr('Каталог'),
+      title: tr(widget.args.title ?? 'Каталог'),
       bigTitle: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
