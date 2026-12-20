@@ -21,7 +21,6 @@ import 'package:cosmetix/routes/app_routes.dart';
 import 'package:cosmetix/services/catalog/category_import_service.dart';
 import 'package:cosmetix/services/catalog/category_normalizer.dart';
 import 'widget_test.dart' show pumpUntil;
-import 'support/no_photo.dart';
 
 String _file(String path) => File(path).readAsStringSync();
 
@@ -66,11 +65,6 @@ void main() {
       for (final p in catalog.products.where((p) => !p.demo)) {
         expect(p.sourceUrl, startsWith('https://'), reason: p.key);
         expect(p.inci, isNotEmpty, reason: p.key);
-        // products added from 2026-12-03 on: no photo with confirmed rights
-        if (noPhotoYet.contains(p.name)) {
-          expect(p.photo, isNull);
-          continue;
-        }
         expect(File(p.photo!).existsSync(), isTrue, reason: p.key);
       }
       expect(catalog.products.where((p) => p.shade != null).length, 16);

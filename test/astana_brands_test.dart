@@ -34,9 +34,10 @@ void main() {
       expect(p.addedInDbVersion, 29, reason: e.key);
       expect(p.category, 'Уход за лицом');
       expect(p.zone, 'Лицо');
-      // no price, photo or country without a source
+      // no price or country without a source; the photo (DB v30) is the
+      // pack shot of the same maker page (assets/products/CREDITS.txt)
       expect(p.price, 0, reason: e.key);
-      expect(p.photo, isNull, reason: e.key);
+      expect(File(p.photo!).existsSync(), isTrue, reason: e.key);
       expect(p.country, isNull, reason: e.key);
     }
   });

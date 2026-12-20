@@ -624,6 +624,28 @@ class SeedData {
     await batch.commit(noResult: true);
   }
 
+  /// Migration step (DB v30): catalog products that now have their own photo
+  /// (the pack shot from the brand's page) get it, together with their kind of
+  /// picture, instead of a generic photo. Matched by brand + name; products the
+  /// catalog has no photo for are not touched.
+  static Future<void> applyPhotos(
+    DatabaseExecutor db, [
+    CatalogData? from,
+  ]) async {
+    final catalog = from ?? await CatalogData.load();
+    final batch = db.batch();
+    for (final p in catalog.products) {
+      if (p.photo == null) continue;
+      batch.update(
+        'products',
+        {'art': p.artValue},
+        where: 'brand = ? AND name = ?',
+        whereArgs: [p.brand, p.name],
+      );
+    }
+    await batch.commit(noResult: true);
+  }
+
   /// Migration step (DB v7): the first demo catalog had invented products. The
   /// products keep their ids (favourites, cart, orders, reviews stay valid) and
   /// become real ones with a photo, the published INCI list and its source.

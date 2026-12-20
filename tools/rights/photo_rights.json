@@ -484,7 +484,7 @@
    "width": 424,
    "height": 519,
    "products": [
-    "29: Rom&nd Juicy Lasting Tint 01 Pomelo Skin"
+    "29: Rom&nd THE Juicy Lasting Tint 01 Pomelo Skin"
    ],
    "source_page": "https://incidecoder.com/products/rom-nd-juicy-lasting-tint-new-01-pomelo-skin",
    "image_origin": "INCIDecoder product page",
@@ -632,6 +632,166 @@
    ],
    "source_page": "https://incidecoder.com/products/dr-jart-ceramidin-cream-3",
    "image_origin": "INCIDecoder product page",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/39.jpg",
+   "sha256": "309cd959c32b835dd9f684dd255faee7ff28e9eb160f38f156408d5b79aeff74",
+   "bytes": 45518,
+   "width": 800,
+   "height": 1019,
+   "products": [
+    "39: Moroccanoil Moroccanoil Treatment Original"
+   ],
+   "source_page": "https://ca.moroccanoil.com/products/moroccanoil-treatment-original",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/40.jpg",
+   "sha256": "4696c0bb3edcb407ed00676d3bb6ab399272f06e9831fa84419418113d9be1e2",
+   "bytes": 36792,
+   "width": 800,
+   "height": 800,
+   "products": [
+    "40: Vichy Dercos Anti-Dandruff Shampoo Normal to Oily Hair"
+   ],
+   "source_page": "https://www.vichy.ca/en_CA/DERCOS-ANTI-DANDRUFF-NORMAL-OILY.html",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/41.jpg",
+   "sha256": "4e74b46c8881e2f4876bac25f23a18b4b268c095a952cbf15910d7580d66b7c3",
+   "bytes": 40562,
+   "width": 800,
+   "height": 800,
+   "products": [
+    "41: Kérastase Chroma Absolu Bain Riche Chroma Respect Shampoo"
+   ],
+   "source_page": "https://www.kerastase-usa.com/collections/chroma-absolu/bain-riche-chroma-respect-shampoo.html",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/42.jpg",
+   "sha256": "aa9840d68bb1b35c7d9fe9afbfd1e94b1b23a5d0950a0e3a1a8f47a8d0941ef3",
+   "bytes": 315346,
+   "width": 768,
+   "height": 768,
+   "products": [
+    "42: Purito Wonder Releaf Centella Cream Unscented"
+   ],
+   "source_page": "https://purito.com/product/wonder-releaf-centella-cream-unscented/",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/43.jpg",
+   "sha256": "82dc7af12818ddac68cdcc9c29d7276a305d902f515fa8248f62ed69a7a04768",
+   "bytes": 58350,
+   "width": 800,
+   "height": 800,
+   "products": [
+    "43: AXIS-Y Daily Purifying Treatment Toner"
+   ],
+   "source_page": "https://www.axis-y.com/products/daily-purifying-treatment-toner",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/44.jpg",
+   "sha256": "cb523a07d51b74716178ee6f26c01b575fde62876824d8e60bae9f6938d03aca",
+   "bytes": 29761,
+   "width": 800,
+   "height": 800,
+   "products": [
+    "44: Mixsoon Soondy Centella Asiatica Essence"
+   ],
+   "source_page": "https://mixsoon.us/products/mixsoon-soondy-centella-essence-100ml",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/45.jpg",
+   "sha256": "d1c12a767274ad9a259fe3e67bab055e12b510cec43fb39d2c85b74dd54380ba",
+   "bytes": 25551,
+   "width": 800,
+   "height": 800,
+   "products": [
+    "45: Dr.Althea 345 Relief Cream"
+   ],
+   "source_page": "https://doctoraltheaglobal.com/products/345-relief-cream",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/46.jpg",
+   "sha256": "9af4455bd867e152ff075609ba6b19d9a35be203e9da6ea1cf793c9b9d6de8a9",
+   "bytes": 55798,
+   "width": 800,
+   "height": 800,
+   "products": [
+    "46: Aestura Atobarrier 365 Cream"
+   ],
+   "source_page": "https://int.aestura.com/products/atobarrier365-cream",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/47.jpg",
+   "sha256": "edcf1a46446eed5816a697ad3b7df9659e57f888a6e2391e48291649d6c84b5c",
+   "bytes": 12438,
+   "width": 800,
+   "height": 800,
+   "products": [
+    "47: Celimax Dual Barrier Creamy Toner"
+   ],
+   "source_page": "https://celimax.us/products/celimax-dual-barrier-creamy-toner",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/48.jpg",
+   "sha256": "3951d535690f70c3a82d27af50ae5e1d75020116adb6c5f7d15d04678c2dba55",
+   "bytes": 60917,
+   "width": 800,
+   "height": 800,
+   "products": [
+    "48: Medicube PDRN Pink Collagen Capsule Cream"
+   ],
+   "source_page": "https://medicube.us/products/pdrn-pink-collagen-capsule-cream",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
    "licence_recorded": "none",
    "rights_status": "not_cleared",
    "evidence": null,

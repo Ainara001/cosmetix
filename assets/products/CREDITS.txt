@@ -50,3 +50,17 @@ the INCI of palettes 02, 03 and 07 is the series formula taken from 01 Pampas Ga
 36.jpg  Laneige Lip Sleeping Mask   https://incidecoder.com/products/laneige-lip-sleeping-mask
 37.jpg  COSRX Low pH Good Morning Gel Cleanser   https://incidecoder.com/products/cosrx-low-ph-good-morning-gel-cleanser
 38.jpg  Dr.Jart+ Ceramidin Cream   https://incidecoder.com/products/dr-jart-ceramidin-cream-3
+
+Photos 39-48 (added 2026-12-20): the main pack shot from the brand's own product
+page, the same page the composition was taken from. Resized to at most 800 px;
+43 and 46 were transparent PNGs, put on a white background.
+39.jpg  Moroccanoil Treatment Original   https://ca.moroccanoil.com/products/moroccanoil-treatment-original
+40.jpg  Vichy Dercos Anti-Dandruff Normal to Oily   https://www.vichy.ca/en_CA/DERCOS-ANTI-DANDRUFF-NORMAL-OILY.html
+41.jpg  Kerastase Chroma Absolu Bain Riche Chroma Respect   https://www.kerastase-usa.com/collections/chroma-absolu/bain-riche-chroma-respect-shampoo.html
+42.jpg  Purito Wonder Releaf Centella Cream Unscented   https://purito.com/product/wonder-releaf-centella-cream-unscented/
+43.jpg  AXIS-Y Daily Purifying Treatment Toner   https://www.axis-y.com/products/daily-purifying-treatment-toner
+44.jpg  Mixsoon Soondy Centella Asiatica Essence   https://mixsoon.us/products/mixsoon-soondy-centella-essence-100ml
+45.jpg  Dr.Althea 345 Relief Cream   https://doctoraltheaglobal.com/products/345-relief-cream
+46.jpg  Aestura Atobarrier 365 Cream   https://int.aestura.com/products/atobarrier365-cream
+47.jpg  Celimax Dual Barrier Creamy Toner   https://celimax.us/products/celimax-dual-barrier-creamy-toner
+48.jpg  Medicube PDRN Pink Collagen Capsule Cream   https://medicube.us/products/pdrn-pink-collagen-capsule-cream
