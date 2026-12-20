@@ -177,6 +177,10 @@ class WhyItSuitsCard extends StatelessWidget {
         return trf('Для вашей задачи по волосам: {v}', {
           'v': tr(r.detail ?? ''),
         });
+      case MatchReasonType.hairTexture:
+        return trf('Производитель указывает для ваших волос: {v}', {
+          'v': tr(r.detail ?? ''),
+        });
     }
   }
 }

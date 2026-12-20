@@ -79,9 +79,31 @@ void main() {
       final chromaTypes = chroma.reasons.map((r) => r.type);
       expect(chromaTypes, contains(MatchReasonType.hairConcern));
       expect(chromaTypes, isNot(contains(MatchReasonType.hairType)));
+      // the conditioners of DB v31 whose makers state dry hair or frizz
+      for (final name in [
+        'Hydrating Conditioner',
+        'Frizz Control Conditioner',
+      ]) {
+        expect(
+          all
+              .singleWhere((r) => r.product.name == name)
+              .reasons
+              .map((m) => m.type),
+          anyOf(
+            contains(MatchReasonType.hairType),
+            contains(MatchReasonType.hairConcern),
+          ),
+          reason: name,
+        );
+      }
+      const stated = {
+        'Moroccanoil Treatment Original',
+        'Chroma Absolu Bain Riche Chroma Respect Shampoo',
+        'Hydrating Conditioner',
+        'Frizz Control Conditioner',
+      };
       for (final r in all) {
-        if (r.product.name == 'Moroccanoil Treatment Original') continue;
-        if (r.product.name == chroma.product.name) continue;
+        if (stated.contains(r.product.name)) continue;
         expect(
           r.reasons.map((m) => m.type),
           isNot(

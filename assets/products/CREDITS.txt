@@ -64,3 +64,9 @@ page, the same page the composition was taken from. Resized to at most 800 px;
 46.jpg  Aestura Atobarrier 365 Cream   https://int.aestura.com/products/atobarrier365-cream
 47.jpg  Celimax Dual Barrier Creamy Toner   https://celimax.us/products/celimax-dual-barrier-creamy-toner
 48.jpg  Medicube PDRN Pink Collagen Capsule Cream   https://medicube.us/products/pdrn-pink-collagen-capsule-cream
+49.jpg  Moroccanoil Curl Enhancing Conditioner   https://ca.moroccanoil.com/products/curl-enhancing-conditioner
+50.jpg  Moroccanoil Hydrating Conditioner   https://ca.moroccanoil.com/products/hydrating-conditioner
+51.jpg  Moroccanoil Frizz Control Conditioner   https://ca.moroccanoil.com/products/frizz-control-conditioner
+52.jpg  Moroccanoil Extra Volume Conditioner   https://ca.moroccanoil.com/products/extra-volume-conditioner
+53.jpg  Kerastase Chroma Absolu Fondant Cica Chroma Conditioner   https://www.kerastase-usa.com/collections/chroma-absolu/fondant-cica-chroma-conditioner.html
+54.jpg  Kerastase Curl Manifesto Fondant Hydratation Essentielle   https://www.kerastase-usa.com/collections/curl-manifesto/fondant-hydratation-essentielle-conditioner.html

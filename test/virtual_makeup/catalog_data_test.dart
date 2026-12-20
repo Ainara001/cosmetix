@@ -147,7 +147,7 @@ void main() {
       expect(withTryOn().length, 15);
       expect(
         catalog.products.length,
-        48, // + 7 face-care products of DB v29, none of them makeup
+        54, // + 7 face-care products of DB v29 and 6 conditioners of v31
         reason: 'no product added or removed',
       );
       final kinds = <String, int>{};
@@ -266,7 +266,7 @@ void main() {
         final h = DatabaseHelper(path: '${tmp.path}/a.db');
         addTearDown(h.close);
         final db = await h.database;
-        expect(DatabaseHelper.dbVersion, 30); // v19: skin_zone_marks
+        expect(DatabaseHelper.dbVersion, 31); // v19: skin_zone_marks
         expect((await db.query('product_shades')).length, 15);
         final r = (await db.rawQuery(
           'SELECT p.name, s.* FROM product_shades s JOIN products p ON p.id = s.product_id '

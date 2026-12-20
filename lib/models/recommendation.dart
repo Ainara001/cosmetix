@@ -83,6 +83,10 @@ enum MatchReasonType {
   /// A hair product the maker states for one of the person's hair concerns
   /// (detail: the concern).
   hairConcern,
+
+  /// A hair product the maker states for the person's hair texture: straight,
+  /// wavy or curly (detail: the texture).
+  hairTexture,
 }
 
 /// The person's own answers about a product (each may be unanswered).

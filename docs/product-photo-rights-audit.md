@@ -4,7 +4,7 @@
 
 ## Фото товаров (`assets/products/`)
 
-Файлов: 47. Подтверждённых прав: 0.
+Файлов: 53. Подтверждённых прав: 0.
 
 | Файл | Товар(ы) каталога | Размер, px | Откуда взят | Лицензия | Статус | В демо-сборке |
 |---|---|---|---|---|---|---|
@@ -55,6 +55,12 @@
 | 46.jpg | Aestura Atobarrier 365 Cream | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
 | 47.jpg | Celimax Dual Barrier Creamy Toner | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
 | 48.jpg | Medicube PDRN Pink Collagen Capsule Cream | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 49.jpg | Moroccanoil Curl Enhancing Conditioner | 800×1019 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 50.jpg | Moroccanoil Hydrating Conditioner | 800×1019 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 51.jpg | Moroccanoil Frizz Control Conditioner | 800×1019 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 52.jpg | Moroccanoil Extra Volume Conditioner | 800×1019 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 53.jpg | Kérastase Chroma Absolu Fondant Cica Chroma Conditioner | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 54.jpg | Kérastase Curl Manifesto Fondant Hydratation Essentielle Conditioner | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
 
 ## Общие фото (`assets/photos/`)
 

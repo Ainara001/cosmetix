@@ -154,14 +154,13 @@ class _ChatScreenState extends State<ChatScreen> {
     final chat = context.watch<ChatProvider>();
     final ai = context.watch<AiProvider>();
     final pal = context.pal;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return SafeArea(
       child: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Container(
-          color: isDark ? pal.background : const Color(0xFFF9EEF1),
+          color: pal.background,
           child: Column(
             children: [
               BackTitleBar(

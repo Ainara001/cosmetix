@@ -472,9 +472,11 @@ class RecommendationService {
     return adj;
   }
 
-  /// Hair products: a tag `hair_type:<code>` / `hair_concern:<code>` is set
-  /// in the catalog only where the MAKER states the product for that hair
-  /// (engineering weights: type +0.10, each concern +0.06, at most two).
+  /// Hair products: a tag `hair_type:<code>` / `hair_texture:<code>` /
+  /// `hair_concern:<code>` is set in the catalog only where the MAKER states
+  /// the product for that hair (engineering weights: type +0.10, texture
+  /// +0.12, each concern +0.06, at most two). The texture weighs a little more:
+  /// a conditioner made for curls is the more specific statement.
   static double _adjustForHair(
     ProductCandidate c,
     BeautyProfile profile,
@@ -486,6 +488,11 @@ class RecommendationService {
     if (t != null && c.tags.contains('hair_type:${t.code}')) {
       adj += 0.10;
       reasons.add(MatchReason(MatchReasonType.hairType, t.label));
+    }
+    final x = profile.hairTexture;
+    if (x != null && c.tags.contains('hair_texture:${x.code}')) {
+      adj += 0.12;
+      reasons.add(MatchReason(MatchReasonType.hairTexture, x.label));
     }
     var n = 0;
     for (final h in HairConcern.values) {

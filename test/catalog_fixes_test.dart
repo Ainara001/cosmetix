@@ -41,6 +41,13 @@ void main() {
           'Atobarrier 365 Cream',
           'Dual Barrier Creamy Toner',
           'PDRN Pink Collagen Capsule Cream',
+          // hair conditioners of DB v31: the brand's Canadian or US list
+          'Curl Enhancing Conditioner',
+          'Hydrating Conditioner',
+          'Frizz Control Conditioner',
+          'Extra Volume Conditioner',
+          'Chroma Absolu Fondant Cica Chroma Conditioner',
+          'Curl Manifesto Fondant Hydratation Essentielle Conditioner',
         ]),
       );
     },
@@ -80,7 +87,7 @@ void main() {
     expect(row['name'], newName); // the same row: favourites and cart stay
     expect((await db2.query('products')).length, count); // nothing added
     final notes = await db2.query('products', where: 'inci_note IS NOT NULL');
-    expect(notes, hasLength(12));
+    expect(notes, hasLength(18));
     await b.close();
   });
 }

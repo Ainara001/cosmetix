@@ -219,6 +219,28 @@ class BeautyProfileScreen extends StatelessWidget {
                     onSave: (v) => auth.updateBeauty(hairType: v),
                   ),
                 ),
+                ListTile(
+                  key: const Key('beauty-hair-texture'),
+                  dense: true,
+                  title: Text(
+                    tr('Структура волос'),
+                    style: AppTextStyles.small,
+                  ),
+                  subtitle: Text(
+                    user.hairTexture.isEmpty
+                        ? tr('Не указана')
+                        : tr(user.hairTexture),
+                    style: AppTextStyles.bodyBold,
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => _pick(
+                    context,
+                    title: tr('Структура волос'),
+                    options: AppConstants.hairTextures,
+                    current: user.hairTexture,
+                    onSave: (v) => auth.updateBeauty(hairTexture: v),
+                  ),
+                ),
                 for (final c in AppConstants.hairConcerns)
                   CheckboxListTile(
                     key: Key('beauty-hair-concern-$c'),

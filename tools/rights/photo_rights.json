@@ -796,6 +796,102 @@
    "rights_status": "not_cleared",
    "evidence": null,
    "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/49.jpg",
+   "sha256": "9f61abc3b95a5352049b45317c9b8aeba0ac3651699cee94cec052c5edec6114",
+   "bytes": 44974,
+   "width": 800,
+   "height": 1019,
+   "products": [
+    "49: Moroccanoil Curl Enhancing Conditioner"
+   ],
+   "source_page": "https://ca.moroccanoil.com/products/curl-enhancing-conditioner",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/50.jpg",
+   "sha256": "16e56c720258296ce015f4baa03d4e46613b270865c6f2bcb7c2923e7547d2d8",
+   "bytes": 42167,
+   "width": 800,
+   "height": 1019,
+   "products": [
+    "50: Moroccanoil Hydrating Conditioner"
+   ],
+   "source_page": "https://ca.moroccanoil.com/products/hydrating-conditioner",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/51.jpg",
+   "sha256": "f1f6a8cfe7c23de188c4de59431ecbfa116827afea80bb21a53ed7317ae0d6f5",
+   "bytes": 43152,
+   "width": 800,
+   "height": 1019,
+   "products": [
+    "51: Moroccanoil Frizz Control Conditioner"
+   ],
+   "source_page": "https://ca.moroccanoil.com/products/frizz-control-conditioner",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/52.jpg",
+   "sha256": "dd6a53f8ecf02abc8c9a333315c0e2b3f09186d60ebb46bc4d2f390ed97e88af",
+   "bytes": 42136,
+   "width": 800,
+   "height": 1019,
+   "products": [
+    "52: Moroccanoil Extra Volume Conditioner"
+   ],
+   "source_page": "https://ca.moroccanoil.com/products/extra-volume-conditioner",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/53.jpg",
+   "sha256": "f6284ef35d85df88f8160f19c351cb3ec3c6f6e6e8d8b965e0aa2b44d842e865",
+   "bytes": 38167,
+   "width": 800,
+   "height": 800,
+   "products": [
+    "53: Kérastase Chroma Absolu Fondant Cica Chroma Conditioner"
+   ],
+   "source_page": "https://www.kerastase-usa.com/collections/chroma-absolu/fondant-cica-chroma-conditioner.html",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/54.jpg",
+   "sha256": "cab16dd0e9a7ba962462b70cb5debf8b33bbe8b44128dee04b0e89a24bb3dde7",
+   "bytes": 34409,
+   "width": 800,
+   "height": 800,
+   "products": [
+    "54: Kérastase Curl Manifesto Fondant Hydratation Essentielle Conditioner"
+   ],
+   "source_page": "https://www.kerastase-usa.com/collections/curl-manifesto/fondant-hydratation-essentielle-conditioner.html",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
   }
  ]
 }

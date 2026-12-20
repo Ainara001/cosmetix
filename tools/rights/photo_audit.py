@@ -29,7 +29,7 @@ for line in open(P('assets/products/CREDITS.txt'), encoding='utf-8'):
 # the palettes 23-27 say "official shade photos from romandbeauty.com"
 official_shop = {f'{n}.jpg' for n in range(23, 28)}
 # 39-48: the pack shot of the brand's own product page (CREDITS.txt)
-brand_page = {f'{n}.jpg' for n in range(39, 49)}
+brand_page = {f'{n}.jpg' for n in range(39, 55)}
 
 def jpeg_size(path):
     with open(path, 'rb') as f:

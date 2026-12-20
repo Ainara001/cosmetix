@@ -97,6 +97,21 @@ enum HairType {
   static HairType? fromLabel(String? v) => _find(values, v, (e) => e.label);
 }
 
+/// How the hair falls: straight, wavy or curly. Products are matched only
+/// where the MAKER states the texture (`hair_texture:<code>` in the catalog).
+enum HairTexture {
+  straight('straight', 'Прямые'),
+  wavy('wavy', 'Волнистые'),
+  curly('curly', 'Кудрявые');
+
+  const HairTexture(this.code, this.label);
+  final String code;
+  final String label;
+
+  static HairTexture? fromCode(String? v) => _find(values, v, (e) => e.code);
+  static HairTexture? fromLabel(String? v) => _find(values, v, (e) => e.label);
+}
+
 /// What the person wants the hair care to deal with.
 enum HairConcern {
   colored('colored', 'Окрашенные'),

@@ -190,6 +190,7 @@ void main() {
         AppRoutes.favorites,
         AppRoutes.orders,
         AppRoutes.beautyProfile,
+        AppRoutes.quickRoutine,
         AppRoutes.colorTest,
         AppRoutes.editProfile,
         AppRoutes.settings,

@@ -17,6 +17,9 @@ enum ProductForm {
   peeling,
   lipCare,
   shampoo,
+
+  /// Hair conditioner / balm: rinsed off after the shampoo.
+  conditioner,
   makeup,
   perfume,
   giftSet,
@@ -145,6 +148,10 @@ class ProductClassifier {
     } else if (has(const ['shampoo', 'шампунь'])) {
       // "Serum Shampoo" is a shampoo: the washing word wins over "serum"
       pick(ProductForm.shampoo, 'shampoo', rinse: true);
+    } else if (has(const ['conditioner', 'кондиционер']) ||
+        (has(const ['бальзам']) && has(const ['волос', 'волосы']))) {
+      // "Curl Enhancing Conditioner", "бальзам для волос": rinsed off the hair
+      pick(ProductForm.conditioner, 'hair conditioner', rinse: true);
     } else if (has(const ['shower', 'душа', 'душ']) ||
         (has(const ['body', 'тела']) && has(const ['wash', 'мытья']))) {
       // "Shower Gel", "Cream-Oil Shower", "Body Wash": washed off the body,
@@ -246,7 +253,10 @@ class ProductClassifier {
       }
     }
 
-    if (!isMakeup && category != 'Парфюмерия' && form != ProductForm.shampoo) {
+    if (!isMakeup &&
+        category != 'Парфюмерия' &&
+        form != ProductForm.shampoo &&
+        form != ProductForm.conditioner) {
       if (form == ProductForm.cleanser ||
           form == ProductForm.micellar ||
           form == ProductForm.cleansingOil) {
@@ -301,6 +311,7 @@ class ProductClassifier {
         category != 'Парфюмерия' &&
         purposes.isEmpty &&
         form != ProductForm.shampoo &&
+        form != ProductForm.conditioner &&
         form != ProductForm.giftSet) {
       reasons.add('no purpose is supported by the name and the INCI list');
     }
@@ -323,7 +334,8 @@ class ProductClassifier {
             !(form == ProductForm.makeup ||
                 form == ProductForm.perfume ||
                 form == ProductForm.giftSet ||
-                form == ProductForm.shampoo) ||
+                form == ProductForm.shampoo ||
+                form == ProductForm.conditioner) ||
         form == null;
     return ProductClass(
       form: form,

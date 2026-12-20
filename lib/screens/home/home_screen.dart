@@ -117,6 +117,8 @@ class HomeScreen extends StatelessWidget {
             const _Banner(),
             const SizedBox(height: 12),
             const _QuickAccess(),
+            const SizedBox(height: 8),
+            const _QuickRoutineCard(),
             const _Collections(),
             if (recommended.isNotEmpty) ...[
               SectionTitle(
@@ -305,26 +307,25 @@ class _Collections extends StatelessWidget {
             style: AppTextStyles.caption.copyWith(color: pal.subtext),
           ),
         ),
-        // two cards a row, each row as tall as its longest card: Kazakh
-        // texts and a large system font make a card grow, never overflow
-        for (var i = 0; i < shown.length; i += 2)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(child: _card(context, shown[i])),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: i + 1 < shown.length
-                        ? _card(context, shown[i + 1])
-                        : const SizedBox.shrink(),
-                  ),
+        // one scrolling row, like the category pills above: four shelves take
+        // one line of the screen, not two. The row is as tall as its tallest
+        // card, so Kazakh texts and a large system font never overflow.
+        SingleChildScrollView(
+          key: const Key('home-collections-row'),
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < shown.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 8),
+                  SizedBox(width: 190, child: _card(context, shown[i])),
                 ],
-              ),
+              ],
             ),
           ),
+        ),
       ],
     );
   }
@@ -344,15 +345,36 @@ class _Collections extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: pal.surface,
-              shape: BoxShape.circle,
-              border: Border.all(color: pal.accent),
-            ),
-            child: Icon(c.icon, size: 18, color: pal.accent),
+          Row(
+            children: [
+              Container(
+                width: 30,
+                height: 30,
+                decoration: BoxDecoration(
+                  color: pal.surface,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: pal.accent),
+                ),
+                child: Icon(c.icon, size: 16, color: pal.accent),
+              ),
+              const SizedBox(width: 8),
+              // a longer label (kk, en, large system font) shrinks a little
+              // instead of running out of the card; the number stays visible
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    trf('Товаров: {v0}', {'v0': count}),
+                    maxLines: 1,
+                    style: AppTextStyles.small.copyWith(
+                      color: pal.accent,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 8),
           Text(
@@ -364,18 +386,9 @@ class _Collections extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             tr(c.subtitle),
-            maxLines: 2,
+            maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.small.copyWith(color: pal.subtext),
-          ),
-          const SizedBox(height: 6),
-          const Spacer(),
-          Text(
-            trf('Товаров: {v0}', {'v0': count}),
-            style: AppTextStyles.small.copyWith(
-              color: pal.accent,
-              fontWeight: FontWeight.w600,
-            ),
           ),
         ],
       ),
@@ -384,6 +397,49 @@ class _Collections extends StatelessWidget {
 }
 
 /// Six shortcuts to the main personal tools (search is the field above).
+/// Entry to the quick test "routine in a minute".
+class _QuickRoutineCard extends StatelessWidget {
+  const _QuickRoutineCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.pal;
+    return AppCard(
+      key: const Key('home-quick-routine'),
+      onTap: () => Navigator.pushNamed(context, AppRoutes.quickRoutine),
+      radius: 16,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      child: Row(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: pal.pinkSoft,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Icons.timer_outlined, size: 19, color: pal.text),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(tr('Рутина за минуту'), style: AppTextStyles.bodyBold),
+                Text(
+                  tr('5 вопросов — уход на утро, вечер и для волос'),
+                  style: AppTextStyles.small.copyWith(color: pal.subtext),
+                ),
+              ],
+            ),
+          ),
+          Icon(Icons.chevron_right, color: pal.subtext),
+        ],
+      ),
+    );
+  }
+}
+
 class _QuickAccess extends StatelessWidget {
   const _QuickAccess();
 

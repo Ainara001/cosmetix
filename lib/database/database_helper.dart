@@ -15,7 +15,7 @@ class DatabaseHelper {
   static const dbName = 'cosmetix.db';
 
   /// Increase this number and extend [_onUpgrade] when the schema changes.
-  static const dbVersion = 30;
+  static const dbVersion = 31;
 
   final String? path;
   Database? _db;
@@ -234,6 +234,14 @@ class DatabaseHelper {
     // photo of other products (Moroccanoil ... Medicube)
     30: (db) async {
       await SeedData.applyPhotos(db);
+    },
+    // hair: straight / wavy / curly in the profile, and six conditioners with
+    // the compositions and pack shots from their makers' pages (Moroccanoil,
+    // Kérastase); the texture tag only where the maker states it
+    31: (db) async {
+      await _addColumn(db, 'users', 'hair_texture', "TEXT NOT NULL DEFAULT ''");
+      await SeedData.applyNewProducts(db);
+      await SeedData.applyCatalogFixes(db);
     },
     // the person's own feedback on products (suited, liked the shade, wants
     // similar ones): it adapts the next picks. A new table only.
