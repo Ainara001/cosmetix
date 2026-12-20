@@ -28,6 +28,8 @@ for line in open(P('assets/products/CREDITS.txt'), encoding='utf-8'):
         credits[m.group(1) + '.jpg'] = m.group(3).strip()
 # the palettes 23-27 say "official shade photos from romandbeauty.com"
 official_shop = {f'{n}.jpg' for n in range(23, 28)}
+# 39-48: the pack shot of the brand's own product page (CREDITS.txt)
+brand_page = {f'{n}.jpg' for n in range(39, 49)}
 
 def jpeg_size(path):
     with open(path, 'rb') as f:
@@ -55,6 +57,8 @@ for fn in sorted(os.listdir(P('assets/products')), key=lambda s: (len(s), s)):
     src = credits.get(fn)
     if fn in official_shop:
         origin = 'romandbeauty.com (official shop of the brand) per CREDITS.txt; the catalog page for ingredients is INCIDecoder'
+    elif fn in brand_page:
+        origin = "brand's own product page (official site) per CREDITS.txt"
     elif src and 'costco.com' in src:
         origin = 'retailer page (Costco)'
     elif src:

@@ -9,8 +9,6 @@ import 'package:cosmetix/database/seed_data.dart';
 import 'package:cosmetix/repositories/user_repository.dart';
 import 'package:cosmetix/services/avatar_service.dart';
 
-import 'support/no_photo.dart';
-
 void main() {
   sqfliteFfiInit();
   databaseFactory = databaseFactoryFfi;
@@ -315,8 +313,6 @@ CREATE TABLE reviews (
           final inci = r['inci'] as String;
           if (inci.isEmpty) continue; // the Cosmetix gift set
           real++;
-          // no photo with confirmed rights yet: drawn as a placeholder
-          if (noPhotoYet.contains(r['name'])) continue;
           final art = (r['art'] as String).split('|');
           expect(art.length, 2, reason: r['name'] as String);
           expect(File(art[1]).existsSync(), isTrue, reason: art[1]);

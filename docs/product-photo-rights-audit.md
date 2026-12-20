@@ -4,7 +4,7 @@
 
 ## Фото товаров (`assets/products/`)
 
-Файлов: 37. Подтверждённых прав: 0.
+Файлов: 47. Подтверждённых прав: 0.
 
 | Файл | Товар(ы) каталога | Размер, px | Откуда взят | Лицензия | Статус | В демо-сборке |
 |---|---|---|---|---|---|---|
@@ -35,7 +35,7 @@
 | 26.jpg | Rom&nd Better Than Palette 03 Rosebud Garden | 760×473 | romandbeauty.com (official shop of the brand) per CREDITS.txt; the catalog page for ingredients is INCIDecoder | none | not_cleared | excluded |
 | 27.jpg | Rom&nd Better Than Palette 07 Berry Fuchsia Garden | 760×469 | romandbeauty.com (official shop of the brand) per CREDITS.txt; the catalog page for ingredients is INCIDecoder | none | not_cleared | excluded |
 | 28.jpg | Peripera Ink Mood Glowy Tint 03 Rose In Mind | 403×720 | INCIDecoder product page | none | not_cleared | excluded |
-| 29.jpg | Rom&nd Juicy Lasting Tint 01 Pomelo Skin | 424×519 | INCIDecoder product page | none | not_cleared | excluded |
+| 29.jpg | Rom&nd THE Juicy Lasting Tint 01 Pomelo Skin | 424×519 | INCIDecoder product page | none | not_cleared | excluded |
 | 30.jpg | 3CE Mood Recipe Face Blush | 481×462 | INCIDecoder product page | none | not_cleared | excluded |
 | 31.jpg | Torriden Dive-In Serum | 321×720 | INCIDecoder product page | none | not_cleared | excluded |
 | 32.jpg | Skin1004 Madagascar Centella Ampoule | 312×720 | INCIDecoder product page | none | not_cleared | excluded |
@@ -45,6 +45,16 @@
 | 36.jpg | Laneige Lip Sleeping Mask | 298×250 | INCIDecoder product page | none | not_cleared | excluded |
 | 37.jpg | COSRX Low pH Good Morning Gel Cleanser | 366×720 | INCIDecoder product page | none | not_cleared | excluded |
 | 38.jpg | Dr.Jart+ Ceramidin Cream | 255×720 | INCIDecoder product page | none | not_cleared | excluded |
+| 39.jpg | Moroccanoil Moroccanoil Treatment Original | 800×1019 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 40.jpg | Vichy Dercos Anti-Dandruff Shampoo Normal to Oily Hair | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 41.jpg | Kérastase Chroma Absolu Bain Riche Chroma Respect Shampoo | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 42.jpg | Purito Wonder Releaf Centella Cream Unscented | 768×768 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 43.jpg | AXIS-Y Daily Purifying Treatment Toner | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 44.jpg | Mixsoon Soondy Centella Asiatica Essence | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 45.jpg | Dr.Althea 345 Relief Cream | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 46.jpg | Aestura Atobarrier 365 Cream | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 47.jpg | Celimax Dual Barrier Creamy Toner | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 48.jpg | Medicube PDRN Pink Collagen Capsule Cream | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
 
 ## Общие фото (`assets/photos/`)
 
@@ -56,7 +66,6 @@
 | tube.jpg | Pexels License | pexels.com/photo/3373746 | needs_check | licence is known; logos/trademarks visible in the picture were not checked |
 | perfume.jpg | Pexels License | pexels.com/photo/264819 | needs_check | licence is known; logos/trademarks visible in the picture were not checked |
 | bottle.jpg | Pexels License | pexels.com/photo/34939732 | needs_check | licence is known; logos/trademarks visible in the picture were not checked |
-| banner.jpg | Pexels License | pexels.com/photo/24602068 | removed 2026-12-03 | showed BESOMA products that are not in the catalog; the home banner is now a flat try-on card |
 
 ## Что значит статус
 
