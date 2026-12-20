@@ -1,5 +1,5 @@
 {
- "comment": "Hand labels of the 37 real products of the catalog, made by the developer from product knowledge, NOT by a dermatologist or the manufacturer. They are the reference for the precision/recall of the classifier, not a proof of correctness: a specialist must review them. purposes = acceptable MAIN purposes (empty: outside the taxonomy, the classifier should send the product to review, or it is not skincare). key_actives = ingredient groups the product is known for. The 7 face-care products of DB v29 (2026-12-20) are labelled the same way, from the purposes their makers state.",
+ "comment": "Hand labels of the 37 real products of the catalog, made by the developer from product knowledge, NOT by a dermatologist or the manufacturer. They are the reference for the precision/recall of the classifier, not a proof of correctness: a specialist must review them. purposes = acceptable MAIN purposes (empty: outside the taxonomy, the classifier should send the product to review, or it is not skincare). key_actives = ingredient groups the product is known for. The 7 face-care products of DB v29 (2026-12-20) are labelled the same way, from the purposes their makers state. The 6 rinse-off hair conditioners of DB v31 (2026-12-20) are labelled as conditioners: hair care, outside the skincare purposes.",
  "products": {
   "Super Slim Waterproof Mascara": {
    "form": "makeup",
@@ -397,6 +397,42 @@
     "niacinamide",
     "hyaluronic"
    ]
+  },
+  "Curl Enhancing Conditioner": {
+   "form": "conditioner",
+   "rinse_off": true,
+   "purposes": [],
+   "key_actives": []
+  },
+  "Hydrating Conditioner": {
+   "form": "conditioner",
+   "rinse_off": true,
+   "purposes": [],
+   "key_actives": []
+  },
+  "Frizz Control Conditioner": {
+   "form": "conditioner",
+   "rinse_off": true,
+   "purposes": [],
+   "key_actives": []
+  },
+  "Extra Volume Conditioner": {
+   "form": "conditioner",
+   "rinse_off": true,
+   "purposes": [],
+   "key_actives": []
+  },
+  "Chroma Absolu Fondant Cica Chroma Conditioner": {
+   "form": "conditioner",
+   "rinse_off": true,
+   "purposes": [],
+   "key_actives": []
+  },
+  "Curl Manifesto Fondant Hydratation Essentielle Conditioner": {
+   "form": "conditioner",
+   "rinse_off": true,
+   "purposes": [],
+   "key_actives": []
   }
  }
 }

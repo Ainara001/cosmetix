@@ -2017,4 +2017,54 @@ You are responsible for the accuracy of the data you provide and for keeping you
   'Без отдушки и спирта': 'Fragrance- and alcohol-free',
   'И без ароматических аллергенов из списка ЕС': 'And free of fragrance allergens from the EU list',
   'Товаров: {v0}': 'Products: {v0}',
+  'Структура волос':
+      'Hair texture',
+  'Прямые':
+      'Straight',
+  'Волнистые':
+      'Wavy',
+  'Кудрявые':
+      'Curly',
+  'Бальзам-кондиционер':
+      'Conditioner',
+  'Тонер или эссенция':
+      'Toner or essence',
+  'Несмываемый уход для волос':
+      'Leave-in hair care',
+  'Дополнит ваш уход':
+      'Completes your routine',
+  'Шаг: {v0}':
+      'Step: {v0}',
+  'Следующие шаги ухода за волосами из каталога. Тип и структура волос учитываются, только если их указывает производитель.':
+      'Next hair-care steps from the catalogue. Hair type and texture count only where the manufacturer states them.',
+  'Следующие шаги ухода из каталога: по вашему профилю и без конфликта активов с этим средством.':
+      'Next care steps from the catalogue: by your profile and with no active-ingredient conflict with this product.',
+  'Рутина за минуту':
+      'Routine in a minute',
+  '5 вопросов — уход на утро, вечер и для волос':
+      '5 questions: morning, evening and hair care',
+  'Вопрос {v0} из {v1}':
+      'Question {v0} of {v1}',
+  'Что беспокоит больше всего?':
+      'What bothers you most?',
+  'Отдушка в составе':
+      'Fragrance in the formula',
+  'Лучше без отдушки':
+      'Rather fragrance-free',
+  'Средства с отдушкой опустятся ниже в подборке':
+      'Products with fragrance will rank lower',
+  'Не важно':
+      'Does not matter',
+  'Ничего особенного':
+      'Nothing in particular',
+  'Какие у вас волосы?':
+      'What is your hair like?',
+  'Какие волосы у корней и по длине?':
+      'How is your hair at the roots and along the length?',
+  'Подборка из каталога по вашим ответам: по одному средству на шаг, без конфликта активов между ними. Ответы сохранены в профиле.':
+      'Picked from the catalogue by your answers: one product per step, with no active-ingredient conflicts between them. Your answers are saved to your profile.',
+  'Это не медицинская рекомендация. При раздражении или заболеваниях кожи обратитесь к дерматологу.':
+      'This is not medical advice. For irritation or skin conditions, see a dermatologist.',
+  'В каталоге пока нет подходящих средств для этих шагов.':
+      'The catalogue has no suitable products for these steps yet.',
 };

@@ -40,6 +40,8 @@ class AppConstants {
     'Жирные у корней, сухие по длине',
   ];
 
+  static const hairTextures = ['Прямые', 'Волнистые', 'Кудрявые'];
+
   static const hairConcerns = [
     'Окрашенные',
     'Повреждённые, ломкие',

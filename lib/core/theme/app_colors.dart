@@ -54,7 +54,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color amberSoft;
 
   static const light = AppPalette(
-    background: Color(0xFFF8F4F5),
+    background: Colors.white,
     surface: Colors.white,
     text: Color(0xFF1E1A1C),
     subtext: Color(0xFF6A6265),

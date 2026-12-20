@@ -178,7 +178,13 @@ void main() {
       }
       // skincare the taxonomy does not cover: the classifier should say "review"
       if (gp.isEmpty &&
-          !['makeup', 'perfume', 'shampoo', 'giftSet'].contains(gForm)) {
+          ![
+            'makeup',
+            'perfume',
+            'shampoo',
+            'conditioner',
+            'giftSet',
+          ].contains(gForm)) {
         reviewShould++;
         if (c.needsReview) reviewDid++;
       }

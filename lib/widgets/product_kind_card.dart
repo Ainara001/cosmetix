@@ -44,6 +44,7 @@ class ProductKindCard extends StatelessWidget {
     v2.ProductForm.peeling => tr('Пилинг / эксфолиант'),
     v2.ProductForm.lipCare => tr('Уход за губами'),
     v2.ProductForm.shampoo => tr('Шампунь'),
+    v2.ProductForm.conditioner => tr('Бальзам-кондиционер'),
     v2.ProductForm.makeup => tr('Макияж'),
     v2.ProductForm.perfume => tr('Парфюмерия'),
     v2.ProductForm.giftSet => tr('Набор'),

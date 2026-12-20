@@ -31,6 +31,7 @@ import 'package:cosmetix/services/ingredient_catalog.dart';
 import 'package:cosmetix/services/age_safety.dart';
 import 'package:cosmetix/services/fragrance_allergens.dart';
 import 'package:cosmetix/services/routine_checks.dart';
+import 'package:cosmetix/services/routine_complement.dart';
 import 'package:cosmetix/widgets/app_card.dart';
 import 'package:cosmetix/widgets/common_widgets.dart';
 import 'package:cosmetix/widgets/custom_button.dart';
@@ -211,6 +212,46 @@ class _ProductBodyState extends State<_ProductBody> {
             }),
           ),
       ],
+    ];
+  }
+
+  /// "Goes with your care": the best product of each neighbouring care step
+  /// (toner -> cream, shampoo -> conditioner) for this person, never one that
+  /// clashes with this product. Hidden for makeup, perfume and body care.
+  List<Widget> _complement(BuildContext context, Product product) {
+    final catalog = context.watch<CatalogProvider>();
+    final picks = RoutineComplement.forProduct(
+      product,
+      catalog.recommend(catalog.products),
+    );
+    if (picks.isEmpty) return const [];
+    final pal = context.pal;
+    final hair = RoutineComplement.stepOf(product)?.isHair ?? false;
+    return [
+      SectionTitle(tr('Дополнит ваш уход')),
+      Text(
+        hair
+            ? tr(
+                'Следующие шаги ухода за волосами из каталога. Тип и структура волос учитываются, только если их указывает производитель.',
+              )
+            : tr(
+                'Следующие шаги ухода из каталога: по вашему профилю и без конфликта активов с этим средством.',
+              ),
+        style: AppTextStyles.small.copyWith(color: pal.subtext),
+      ),
+      for (final k in picks)
+        KeyedSubtree(
+          key: Key('complement-${k.product.id}'),
+          child: ProductMiniCard(
+            productId: k.product.id,
+            note: [
+              trf('Шаг: {v0}', {'v0': tr(k.step.label)}),
+              // the strongest personal reason, if there is one
+              if (k.recommendation.reasons.isNotEmpty)
+                WhyItSuitsCard.reasonText(k.recommendation.reasons.first),
+            ].join('\n'),
+          ),
+        ),
     ];
   }
 
@@ -438,6 +479,7 @@ class _ProductBodyState extends State<_ProductBody> {
                       ],
                       WhyItSuitsCard(productId: product.id),
                       ..._compat(context, product),
+                      ..._complement(context, product),
                       const SizedBox(height: 10),
                       CustomButton(
                         label: tr('Спросить ИИ: подойдёт ли мне?'),

@@ -43,6 +43,7 @@ import 'package:cosmetix/screens/stores/stores_map_screen.dart';
 import 'package:cosmetix/screens/scan/scan_screen.dart';
 import 'package:cosmetix/screens/safety/reaction_form_screen.dart';
 import 'package:cosmetix/screens/safety/reactions_screen.dart';
+import 'package:cosmetix/screens/beauty/quick_routine_screen.dart';
 import 'package:cosmetix/widgets/common_widgets.dart';
 import 'package:cosmetix/widgets/page_scaffold.dart';
 
@@ -68,6 +69,7 @@ class AppRoutes {
   static const orderSuccess = '/order-success';
   static const beautyProfile = '/beauty-profile';
   static const colorTest = '/color-test';
+  static const quickRoutine = '/quick-routine';
   static const undertoneTest = '/undertone-test';
   static const skinTest = '/skin-test';
   static const beautyPhoto = '/beauty-photo';
@@ -126,6 +128,8 @@ class AppRoutes {
         page = a is Order ? OrderSuccessScreen(order: a) : _bad();
       case beautyProfile:
         page = const BeautyProfileScreen();
+      case quickRoutine:
+        page = const QuickRoutineScreen();
       case colorTest:
         page = const ColorTestScreen();
       case undertoneTest:

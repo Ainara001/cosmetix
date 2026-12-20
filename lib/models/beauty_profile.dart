@@ -28,7 +28,10 @@ class BeautyProfile {
     this.age,
     this.hairType,
     this.hairConcerns = const {},
+    this.hairTexture,
   });
+
+  final HairTexture? hairTexture;
 
   final HairType? hairType;
   final Set<HairConcern> hairConcerns;
@@ -57,7 +60,8 @@ class BeautyProfile {
       '${skinType?.code}|${skinTone?.code}|${undertone?.code}|'
       '${colorType?.code}|${(concerns.map((c) => c.code).toList()..sort()).join(',')}|'
       '${(preferences.toList()..sort()).join(',')}|$age|${hairType?.code}|'
-      '${(hairConcerns.map((c) => c.code).toList()..sort()).join(',')}';
+      '${(hairConcerns.map((c) => c.code).toList()..sort()).join(',')}|'
+      '${hairTexture?.code}';
 
   factory BeautyProfile.fromLabels({
     String? skinType,
@@ -71,6 +75,7 @@ class BeautyProfile {
     int? age,
     String? hairType,
     List<String> hairConcerns = const [],
+    String? hairTexture,
   }) => BeautyProfile(
     skinType: SkinType.fromLabel(skinType),
     skinTone: SkinTone.fromLabel(skinTone),
@@ -89,6 +94,7 @@ class BeautyProfile {
       for (final c in hairConcerns)
         if (HairConcern.fromLabel(c) != null) HairConcern.fromLabel(c)!,
     },
+    hairTexture: HairTexture.fromLabel(hairTexture),
   );
 }
 

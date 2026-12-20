@@ -240,7 +240,8 @@ class CareSelectionService {
     return form != ProductForm.makeup &&
         form != ProductForm.perfume &&
         form != ProductForm.giftSet &&
-        form != ProductForm.shampoo;
+        form != ProductForm.shampoo &&
+        form != ProductForm.conditioner;
   }
 
   static List<CareFunction> functionsOf(CareNeed need) {
