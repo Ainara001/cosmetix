@@ -13,6 +13,8 @@ class CatalogArgs {
     this.zone,
     this.onlySale = false,
     this.ingredients = const {},
+    this.filter,
+    this.title,
   });
 
   final String query;
@@ -22,6 +24,13 @@ class CatalogArgs {
 
   /// Composition filter to start with (codes of `IngredientGroup`).
   final Set<String> ingredients;
+
+  /// A whole filter to start with (a home collection); when given, it is used
+  /// instead of the fields above.
+  final ProductFilter? filter;
+
+  /// Russian source title of the screen (a collection's name); null: "Каталог".
+  final String? title;
 }
 
 class FiltersArgs {

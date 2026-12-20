@@ -6,6 +6,7 @@ import 'package:cosmetix/core/theme/app_colors.dart';
 import 'package:cosmetix/core/theme/app_text_styles.dart';
 import 'package:cosmetix/core/utils/ui_helpers.dart';
 import 'package:cosmetix/models/product.dart';
+import 'package:cosmetix/models/product_collection.dart';
 import 'package:cosmetix/providers/auth_provider.dart';
 import 'package:cosmetix/providers/catalog_provider.dart';
 import 'package:cosmetix/routes/app_routes.dart';
@@ -116,6 +117,7 @@ class HomeScreen extends StatelessWidget {
             const _Banner(),
             const SizedBox(height: 12),
             const _QuickAccess(),
+            const _Collections(),
             if (recommended.isNotEmpty) ...[
               SectionTitle(
                 tr('Рекомендуем вам'),
@@ -267,6 +269,115 @@ class _Banner extends StatelessWidget {
             Icon(Icons.chevron_right, color: pal.accent),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Ready-made shelves picked by composition (see [ProductCollection]). A shelf
+/// with too few products in the catalog is left out; with none left, so is
+/// the whole section.
+class _Collections extends StatelessWidget {
+  const _Collections();
+
+  @override
+  Widget build(BuildContext context) {
+    final catalog = context.watch<CatalogProvider>();
+    final pal = context.pal;
+    final shown = [
+      for (final c in ProductCollection.all)
+        (c, catalog.collapseLines(c.productsOf(catalog.products)).length),
+    ].where((e) => e.$2 >= ProductCollection.minProducts).toList();
+    if (shown.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionTitle(
+          tr('Подборки по составу'),
+          padding: const EdgeInsets.only(top: 18, bottom: 2),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(
+            tr(
+              'Собраны по опубликованному составу, а не по отзывам о результате',
+            ),
+            style: AppTextStyles.caption.copyWith(color: pal.subtext),
+          ),
+        ),
+        // two cards a row, each row as tall as its longest card: Kazakh
+        // texts and a large system font make a card grow, never overflow
+        for (var i = 0; i < shown.length; i += 2)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: _card(context, shown[i])),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: i + 1 < shown.length
+                        ? _card(context, shown[i + 1])
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _card(BuildContext context, (ProductCollection, int) e) {
+    final (c, count) = e;
+    final pal = context.pal;
+    return AppCard(
+      key: Key('home-collection-${c.key}'),
+      radius: 16,
+      padding: const EdgeInsets.all(12),
+      onTap: () => Navigator.pushNamed(
+        context,
+        AppRoutes.catalog,
+        arguments: CatalogArgs(filter: c.filter, title: c.title),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: pal.surface,
+              shape: BoxShape.circle,
+              border: Border.all(color: pal.accent),
+            ),
+            child: Icon(c.icon, size: 18, color: pal.accent),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            tr(c.title),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.bodyBold.copyWith(color: pal.text),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            tr(c.subtitle),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.small.copyWith(color: pal.subtext),
+          ),
+          const SizedBox(height: 6),
+          const Spacer(),
+          Text(
+            trf('Товаров: {v0}', {'v0': count}),
+            style: AppTextStyles.small.copyWith(
+              color: pal.accent,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     );
   }
