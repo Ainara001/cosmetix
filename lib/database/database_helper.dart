@@ -15,7 +15,7 @@ class DatabaseHelper {
   static const dbName = 'cosmetix.db';
 
   /// Increase this number and extend [_onUpgrade] when the schema changes.
-  static const dbVersion = 31;
+  static const dbVersion = 32;
 
   final String? path;
   Database? _db;
@@ -240,6 +240,13 @@ class DatabaseHelper {
     // Kérastase); the texture tag only where the maker states it
     31: (db) async {
       await _addColumn(db, 'users', 'hair_texture', "TEXT NOT NULL DEFAULT ''");
+      await SeedData.applyNewProducts(db);
+      await SeedData.applyCatalogFixes(db);
+    },
+    // curls: a shampoo and a leave-in cream of Moroccanoil and Kérastase for
+    // the hair their makers name, and a hydrating shampoo for normal and dry
+    // hair; compositions and pack shots from the makers' pages
+    32: (db) async {
       await SeedData.applyNewProducts(db);
       await SeedData.applyCatalogFixes(db);
     },

@@ -48,6 +48,12 @@ void main() {
           'Extra Volume Conditioner',
           'Chroma Absolu Fondant Cica Chroma Conditioner',
           'Curl Manifesto Fondant Hydratation Essentielle Conditioner',
+          // curl care and a hydrating shampoo of DB v32, same sources
+          'Curl Enhancing Shampoo',
+          'Curl Defining Cream',
+          'Curl Manifesto Bain Hydratation Douceur Shampoo',
+          'Curl Manifesto Crème De Jour Fondamentale Hair Cream',
+          'Hydrating Shampoo',
         ]),
       );
     },
@@ -87,7 +93,7 @@ void main() {
     expect(row['name'], newName); // the same row: favourites and cart stay
     expect((await db2.query('products')).length, count); // nothing added
     final notes = await db2.query('products', where: 'inci_note IS NOT NULL');
-    expect(notes, hasLength(18));
+    expect(notes, hasLength(23));
     await b.close();
   });
 }

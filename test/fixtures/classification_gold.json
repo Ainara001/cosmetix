@@ -1,5 +1,5 @@
 {
- "comment": "Hand labels of the 37 real products of the catalog, made by the developer from product knowledge, NOT by a dermatologist or the manufacturer. They are the reference for the precision/recall of the classifier, not a proof of correctness: a specialist must review them. purposes = acceptable MAIN purposes (empty: outside the taxonomy, the classifier should send the product to review, or it is not skincare). key_actives = ingredient groups the product is known for. The 7 face-care products of DB v29 (2026-12-20) are labelled the same way, from the purposes their makers state. The 6 rinse-off hair conditioners of DB v31 (2026-12-20) are labelled as conditioners: hair care, outside the skincare purposes.",
+ "comment": "Hand labels of the 37 real products of the catalog, made by the developer from product knowledge, NOT by a dermatologist or the manufacturer. They are the reference for the precision/recall of the classifier, not a proof of correctness: a specialist must review them. purposes = acceptable MAIN purposes (empty: outside the taxonomy, the classifier should send the product to review, or it is not skincare). key_actives = ingredient groups the product is known for. The 7 face-care products of DB v29 (2026-12-20) are labelled the same way, from the purposes their makers state. The 6 rinse-off hair conditioners of DB v31 (2026-12-20) are labelled as conditioners: hair care, outside the skincare purposes. DB v32 adds 3 shampoos and 2 leave-in curl creams (form hairCare: leave-in hair care, like the hair oil).",
  "products": {
   "Super Slim Waterproof Mascara": {
    "form": "makeup",
@@ -296,7 +296,7 @@
    ]
   },
   "Moroccanoil Treatment Original": {
-   "form": "hairOil",
+   "form": "hairCare",
    "rinse_off": null,
    "purposes": [],
    "key_actives": []
@@ -431,6 +431,36 @@
   "Curl Manifesto Fondant Hydratation Essentielle Conditioner": {
    "form": "conditioner",
    "rinse_off": true,
+   "purposes": [],
+   "key_actives": []
+  },
+  "Curl Enhancing Shampoo": {
+   "form": "shampoo",
+   "rinse_off": true,
+   "purposes": [],
+   "key_actives": []
+  },
+  "Curl Manifesto Bain Hydratation Douceur Shampoo": {
+   "form": "shampoo",
+   "rinse_off": true,
+   "purposes": [],
+   "key_actives": []
+  },
+  "Hydrating Shampoo": {
+   "form": "shampoo",
+   "rinse_off": true,
+   "purposes": [],
+   "key_actives": []
+  },
+  "Curl Defining Cream": {
+   "form": "hairCare",
+   "rinse_off": false,
+   "purposes": [],
+   "key_actives": []
+  },
+  "Curl Manifesto Crème De Jour Fondamentale Hair Cream": {
+   "form": "hairCare",
+   "rinse_off": false,
    "purposes": [],
    "key_actives": []
   }

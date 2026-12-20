@@ -79,10 +79,12 @@ void main() {
       final chromaTypes = chroma.reasons.map((r) => r.type);
       expect(chromaTypes, contains(MatchReasonType.hairConcern));
       expect(chromaTypes, isNot(contains(MatchReasonType.hairType)));
-      // the conditioners of DB v31 whose makers state dry hair or frizz
+      // the products of DB v31-32 whose makers state dry hair or frizz
       for (final name in [
         'Hydrating Conditioner',
         'Frizz Control Conditioner',
+        'Hydrating Shampoo',
+        'Curl Manifesto Crème De Jour Fondamentale Hair Cream',
       ]) {
         expect(
           all
@@ -101,6 +103,8 @@ void main() {
         'Chroma Absolu Bain Riche Chroma Respect Shampoo',
         'Hydrating Conditioner',
         'Frizz Control Conditioner',
+        'Hydrating Shampoo',
+        'Curl Manifesto Crème De Jour Fondamentale Hair Cream',
       };
       for (final r in all) {
         if (stated.contains(r.product.name)) continue;

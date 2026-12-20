@@ -2344,6 +2344,199 @@
   "added_in_db_version": 31,
   "country": null,
   "country_source": null
+ },
+ {
+  "brand": "Moroccanoil",
+  "name": "Curl Enhancing Shampoo",
+  "category": "Волосы",
+  "zone": "",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "bottle",
+  "photo": "assets/products/55.jpg",
+  "color": 4293325810,
+  "description": "Шампунь для вьющихся волос с аргановым маслом и растительным протеином: по словам производителя, для всех типов кудрей, мягко очищает и делает локоны чётче и послушнее.",
+  "natural_percent": 0,
+  "inci": "AQUA/WATER/EAU, SODIUM LAUROYL METHYL ISETHIONATE, COCAMIDOPROPYL BETAINE, SODIUM METHYL COCOYL TAURATE, SODIUM COCOYL ISETHIONATE, ACRYLATES COPOLYMER, SODIUM HYDROXIDE, COCAMIDOPROPYL HYDROXYSULTAINE, ARGANIA SPINOSA (ARGAN) KERNEL OIL, VITIS VINIFERA (GRAPE) SEED EXTRACT, SALVIA OFFICINALIS (SAGE) LEAF EXTRACT, MACROCYSTIS PYRIFERA (KELP) EXTRACT, HELIANTHUS ANNUUS (SUNFLOWER) SEED EXTRACT, ACHILLEA MILLEFOLIUM (COMMON YARROW) EXTRACT, CRAMBE ABYSSINICA SEED OIL, PARFUM/FRAGRANCE, SODIUM METHYL ISETHIONATE, CITRIC ACID, LAURIC ACID, POLYQUATERNIUM-6, GLYCOL DISTEARATE, GLYCERIN, ETHYLHEXYLGLYCERIN, CETYLPYRIDINIUM CHLORIDE, BUTYLENE GLYCOL, COCONUT ACID, LAURETH-4, LAURETH-23, POLYQUATERNIUM-53, CAPRYLYL GLYCOL, ZINC LAURATE, SODIUM LAURATE, COCAMIDOPROPYL DIMETHYLAMINE, SODIUM ISETHIONATE, POLYQUATERNIUM-55, BHT, PANTHENOL, HYDROLYZED VEGETABLE PROTEIN PG-PROPYL SILANETRIOL, POLYQUATERNIUM-68, SODIUM METHYLTAURATE, DISODIUM EDTA, ETHYLHEXYL METHOXYCINNAMATE (OCTINOXATE), BUTYL METHOXYDIBENZOYLMETHANE (AVOBENZONE), HYDROLYZED SOY PROTEIN, ETHYLHEXYL SALICYLATE (OCTISALATE), PEG-8, SODIUM CARBONATE, TETRASODIUM EDTA, CHLOROACETIC ACID, TOCOPHERYL ACETATE, PEG-8/SMDI COPOLYMER, SODIUM POLYACRYLATE, PALMITOYL MYRISTYL SERINATE, BIOTIN, POTASSIUM SORBATE, FORMIC ACID, CHLORPHENESIN, PHENOXYETHANOL, ALPHA-ISOMETHYL IONONE, LINALOOL",
+  "source_url": "https://ca.moroccanoil.com/products/curl-enhancing-shampoo",
+  "inci_note": "Состав со страницы Moroccanoil для Канады. Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   2,
+   14
+  ],
+  "traits": {
+   "skin_types": [],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [],
+   "tags": [
+    "fragrance",
+    "hair_texture:wavy",
+    "hair_texture:curly"
+   ]
+  },
+  "added_in_db_version": 32,
+  "country": null,
+  "country_source": null
+ },
+ {
+  "brand": "Moroccanoil",
+  "name": "Curl Defining Cream",
+  "category": "Волосы",
+  "zone": "",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "cream",
+  "photo": "assets/products/56.jpg",
+  "color": 4293457138,
+  "description": "Несмываемый крем для кудрей с аргановым маслом: по словам производителя, для волнистых и кудрявых волос, наносится на влажные волосы после мытья, формирует локоны и уменьшает пушение.",
+  "natural_percent": 0,
+  "inci": "AQUA/WATER/EAU, CETEARYL ALCOHOL, GLYCOL STEARATE, CETYL ALCOHOL, BEHENTRIMONIUM METHOSULFATE, PARFUM/FRAGRANCE, DIMETHICONE, PHENYL TRIMETHICONE, POLYQUATERNIUM-11, STEARETH-2, ARGANIA SPINOSA (ARGAN) KERNEL OIL, HYDROLYZED VEGETABLE PROTEIN PG-PROPYL SILANETRIOL, CELLULOSE, HYDROXYETHYLCELLULOSE, PG-HYDROXYETHYLCELLULOSE COCODIMONIUM CHLORIDE, GLUCOSE, CETEARYL GLUCOSIDE, SORBITAN OLEATE, DIPHENYL DIMETHICONE, ACRYLATES COPOLYMER, POLYQUATERNIUM-10, POLYQUATERNIUM-37, POLYQUATERNIUM-55, PPG-1 TRIDECETH-6, BUTYLENE GLYCOL, CAPRYLYL GLYCOL, PROPYLENE GLYCOL DICAPRYLATE/DICAPRATE, CITRIC ACID, DISODIUM EDTA, C10-40 ISOALKYLAMIDOPROPYLETHYLDIMONIUM ETHOSULFATE, SODIUM ACETATE, POTASSIUM SORBATE, CHLORPHENESIN, PHENOXYETHANOL, ALPHA-ISOMETHYL IONONE, BENZYL BENZOATE, HYDROXYCITRONELLAL, LINALOOL",
+  "source_url": "https://ca.moroccanoil.com/products/curl-defining-cream",
+  "inci_note": "Состав со страницы Moroccanoil для Канады (код MOCDC04). Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   7,
+   14
+  ],
+  "traits": {
+   "skin_types": [],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [],
+   "tags": [
+    "fragrance",
+    "hair_texture:wavy",
+    "hair_texture:curly"
+   ]
+  },
+  "added_in_db_version": 32,
+  "country": null,
+  "country_source": null
+ },
+ {
+  "brand": "Kérastase",
+  "name": "Curl Manifesto Bain Hydratation Douceur Shampoo",
+  "category": "Волосы",
+  "zone": "",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "bottle",
+  "photo": "assets/products/57.jpg",
+  "color": 4294371809,
+  "description": "Мягкий кремовый шампунь с экстрактом мёда и церамидом: по словам производителя, для кудрявых, очень кудрявых и мелко вьющихся волос.",
+  "natural_percent": 0,
+  "inci": "Aqua / Water / Eau, Sodium C14-16 Olefin Sulfonate, Glycerin, Cocamide Mea, Cocamidopropyl Betaine, Glycol Distearate, Sodium Chloride, Sodium Lauroyl Sarcosinate, Hexylene Glycol, Citric Acid, Sodium Hydroxide, Sodium Benzoate, Coco-Betaine, Hydroxypropyl Guar Hydroxypropyltrimonium Chloride, Salicylic Acid, Carbomer, Benzyl Salicylate, Benzoic Acid, Linalool, Polyquaternium-7, Benzyl Alcohol, Mel Extract / Honey Extract, 2-Oleamido-1,3-Octadecanediol, Parfum / Fragrance",
+  "source_url": "https://www.kerastase-usa.com/collections/curl-manifesto/bain-hydration-douceur-shampoo.html",
+  "inci_note": "Состав со страницы Kérastase для США. Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   2,
+   4,
+   14
+  ],
+  "traits": {
+   "skin_types": [],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [],
+   "tags": [
+    "fragrance",
+    "hair_texture:curly"
+   ]
+  },
+  "added_in_db_version": 32,
+  "country": null,
+  "country_source": null
+ },
+ {
+  "brand": "Kérastase",
+  "name": "Curl Manifesto Crème De Jour Fondamentale Hair Cream",
+  "category": "Волосы",
+  "zone": "",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "cream",
+  "photo": "assets/products/58.jpg",
+  "color": 4294438116,
+  "description": "Несмываемый увлажняющий крем против пушения с экстрактом мёда и церамидом: по словам производителя, для ежедневного ухода за кудрявыми, очень кудрявыми и мелко вьющимися волосами.",
+  "natural_percent": 0,
+  "inci": "Aqua / Water / Eau, Glycerin, Cetearyl Alcohol, Helianthus Annuus Seed Oil / Sunflower Seed Oil, Hydroxypropyl Guar, Stearamidopropyl Dimethylamine, Cetyl Esters, Caprylyl Glycol, Glyceryl Stearate, Salicylic Acid, Benzyl Salicylate, Linalool, Benzyl Alcohol, Tartaric Acid, Mel Extract / Honey Extract, 2-Oleamido-1,3-Octadecanediol, Citric Acid, Parfum / Fragrance",
+  "source_url": "https://www.kerastase-usa.com/collections/curl-manifesto/creme-de-jour-fondamentale-hair-cream.html",
+  "inci_note": "Состав со страницы Kérastase для США. Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   2,
+   4,
+   14
+  ],
+  "traits": {
+   "skin_types": [],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [],
+   "tags": [
+    "fragrance",
+    "hair_texture:curly",
+    "hair_concern:frizz"
+   ]
+  },
+  "added_in_db_version": 32,
+  "country": null,
+  "country_source": null
+ },
+ {
+  "brand": "Moroccanoil",
+  "name": "Hydrating Shampoo",
+  "category": "Волосы",
+  "zone": "",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "bottle",
+  "photo": "assets/products/59.jpg",
+  "color": 4293325300,
+  "description": "Ежедневный увлажняющий шампунь с аргановым маслом, витаминами A и E и красными водорослями: по словам производителя, для обезвоженных и сухих волос, подходит для нормальных и окрашенных волос.",
+  "natural_percent": 0,
+  "inci": "AQUA/WATER/EAU, SODIUM LAUROYL SARCOSINATE, COCAMIDOPROPYL HYDROXYSULTAINE, COCAMIDOPROPYL BETAINE, PARFUM/FRAGRANCE, LACTAMIDE MEA, GLYCERIN, ACRYLATES/PALMETH-25 ACRYLATE COPOLYMER, ARGANIA SPINOSA (ARGAN) KERNEL OIL, CHONDRUS CRISPUS EXTRACT, ASCOPHYLLUM NODOSUM EXTRACT, LAMINARIA SACCHARINA EXTRACT, PALMARIA PALMATA EXTRACT, UNDARIA PINNATIFIDA EXTRACT, XYLITYLGLUCOSIDE, PEG-150 PENTAERYTHRITYL TETRASTEARATE, ANHYDROXYLITOL, SODIUM PCA, STYRENE/ACRYLATES COPOLYMER, PEG-6 CAPRYLIC/CAPRIC GLYCERIDES, CITRIC ACID, LAURIC ACID, POLYQUATERNIUM-7, PROPYLENE GLYCOL, XYLITOL, SODIUM SARCOSINATE, TETRASODIUM EDTA, POLYSORBATE 20, DISODIUM EDTA, ETHYLHEXYLGLYCERIN, PEG-20 GLYCERYL LAURATE, GLUCOSE, TOCOPHEROL, LINOLEIC ACID, RETINYL PALMITATE, CAPRYLIC/CAPRIC TRIGLYCERIDE, DIETHYLHEXYL SYRINGYLIDENEMALONATE, PHENOXYETHANOL, SODIUM BENZOATE, POTASSIUM SORBATE, CHLORPHENESIN, ALPHA-ISOMETHYL IONONE, LINALOOL, HYDROXYCITRONELLAL",
+  "source_url": "https://ca.moroccanoil.com/products/hydrating-shampoo",
+  "inci_note": "Состав со страницы Moroccanoil для Канады (код MOHS04). Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   2,
+   3,
+   14
+  ],
+  "traits": {
+   "skin_types": [],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [],
+   "tags": [
+    "fragrance",
+    "hair_type:normal",
+    "hair_type:dry",
+    "hair_concern:colored"
+   ]
+  },
+  "added_in_db_version": 32,
+  "country": null,
+  "country_source": null
  }
  ]
 }

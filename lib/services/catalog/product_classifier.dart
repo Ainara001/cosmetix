@@ -20,6 +20,10 @@ enum ProductForm {
 
   /// Hair conditioner / balm: rinsed off after the shampoo.
   conditioner,
+
+  /// Leave-in hair care (a curl cream, a hair oil): stays on the hair, and the
+  /// skin-care purposes (exfoliation, acne care...) do not apply to it.
+  hairCare,
   makeup,
   perfume,
   giftSet,
@@ -152,6 +156,10 @@ class ProductClassifier {
         (has(const ['бальзам']) && has(const ['волос', 'волосы']))) {
       // "Curl Enhancing Conditioner", "бальзам для волос": rinsed off the hair
       pick(ProductForm.conditioner, 'hair conditioner', rinse: true);
+    } else if (category == 'Волосы' && !has(const ['mask', 'маска'])) {
+      // "Curl Defining Cream", "Treatment Original" (oil): left on the hair,
+      // never a face cream; an acid in it is no peeling of the skin
+      pick(ProductForm.hairCare, 'leave-in hair care', rinse: false);
     } else if (has(const ['shower', 'душа', 'душ']) ||
         (has(const ['body', 'тела']) && has(const ['wash', 'мытья']))) {
       // "Shower Gel", "Cream-Oil Shower", "Body Wash": washed off the body,
@@ -256,7 +264,8 @@ class ProductClassifier {
     if (!isMakeup &&
         category != 'Парфюмерия' &&
         form != ProductForm.shampoo &&
-        form != ProductForm.conditioner) {
+        form != ProductForm.conditioner &&
+        form != ProductForm.hairCare) {
       if (form == ProductForm.cleanser ||
           form == ProductForm.micellar ||
           form == ProductForm.cleansingOil) {
@@ -312,6 +321,7 @@ class ProductClassifier {
         purposes.isEmpty &&
         form != ProductForm.shampoo &&
         form != ProductForm.conditioner &&
+        form != ProductForm.hairCare &&
         form != ProductForm.giftSet) {
       reasons.add('no purpose is supported by the name and the INCI list');
     }
@@ -335,7 +345,8 @@ class ProductClassifier {
                 form == ProductForm.perfume ||
                 form == ProductForm.giftSet ||
                 form == ProductForm.shampoo ||
-                form == ProductForm.conditioner) ||
+                form == ProductForm.conditioner ||
+                form == ProductForm.hairCare) ||
         form == null;
     return ProductClass(
       form: form,

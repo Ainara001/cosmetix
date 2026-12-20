@@ -50,9 +50,9 @@ void main() {
     late CatalogData catalog;
     setUpAll(() async => catalog = await CatalogData.load());
 
-    test('54 products and their ingredients are in the JSON files', () {
+    test('59 products and their ingredients are in the JSON files', () {
       // 41 + 7 face-care products of DB v29
-      expect(catalog.products.length, 54);
+      expect(catalog.products.length, 59);
       expect(catalog.ingredients.length, 19);
       // ids are 1-based positions, as in the old Dart seed
       expect(catalog.ingredients.first.name, 'Вода / Aqua');
@@ -117,7 +117,7 @@ void main() {
         catalog.ingredients.length,
       );
       final traits = catalog.products.where((p) => p.traits != null);
-      expect(traits.length, 53);
+      expect(traits.length, 58);
       expect(
         (await db.query('product_color_types')).length,
         traits.fold<int>(0, (n, p) => n + p.traits!.colorTypes.length),
@@ -237,7 +237,7 @@ void main() {
           'PRAGMA table_info(products)',
         )).map((c) => c['name']);
         expect(cols, containsAll(['country', 'country_source']));
-        expect((await db.query('products')).length, 55);
+        expect((await db.query('products')).length, 60);
         expect(
           (await db.query('products', where: 'id = 500')).single['country'],
           isNull,

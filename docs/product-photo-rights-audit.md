@@ -4,7 +4,7 @@
 
 ## Фото товаров (`assets/products/`)
 
-Файлов: 53. Подтверждённых прав: 0.
+Файлов: 58. Подтверждённых прав: 0.
 
 | Файл | Товар(ы) каталога | Размер, px | Откуда взят | Лицензия | Статус | В демо-сборке |
 |---|---|---|---|---|---|---|
@@ -61,6 +61,11 @@
 | 52.jpg | Moroccanoil Extra Volume Conditioner | 800×1019 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
 | 53.jpg | Kérastase Chroma Absolu Fondant Cica Chroma Conditioner | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
 | 54.jpg | Kérastase Curl Manifesto Fondant Hydratation Essentielle Conditioner | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 55.jpg | Moroccanoil Curl Enhancing Shampoo | 800×1019 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 56.jpg | Moroccanoil Curl Defining Cream | 800×1019 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 57.jpg | Kérastase Curl Manifesto Bain Hydratation Douceur Shampoo | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 58.jpg | Kérastase Curl Manifesto Crème De Jour Fondamentale Hair Cream | 800×800 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
+| 59.jpg | Moroccanoil Hydrating Shampoo | 800×1019 | brand's own product page (official site) per CREDITS.txt | none | not_cleared | excluded |
 
 ## Общие фото (`assets/photos/`)
 

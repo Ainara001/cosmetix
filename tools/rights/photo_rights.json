@@ -892,6 +892,86 @@
    "rights_status": "not_cleared",
    "evidence": null,
    "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/55.jpg",
+   "sha256": "07284b05bb1a24ee7d3f24da7702910afa35aa5dbeab91388461f2cd0f3be78e",
+   "bytes": 48648,
+   "width": 800,
+   "height": 1019,
+   "products": [
+    "55: Moroccanoil Curl Enhancing Shampoo"
+   ],
+   "source_page": "https://ca.moroccanoil.com/products/curl-enhancing-shampoo",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/56.jpg",
+   "sha256": "f0b6c54bc991337e6aeb63436ee60c5d9d183ac48e880d4b3ee88e8e1e553b29",
+   "bytes": 49323,
+   "width": 800,
+   "height": 1019,
+   "products": [
+    "56: Moroccanoil Curl Defining Cream"
+   ],
+   "source_page": "https://ca.moroccanoil.com/products/curl-defining-cream",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/57.jpg",
+   "sha256": "408be111e36ba7c3b6af1caf4d07b8e136473a4caaff4c6f64d2dda181bc3ec0",
+   "bytes": 34574,
+   "width": 800,
+   "height": 800,
+   "products": [
+    "57: Kérastase Curl Manifesto Bain Hydratation Douceur Shampoo"
+   ],
+   "source_page": "https://www.kerastase-usa.com/collections/curl-manifesto/bain-hydration-douceur-shampoo.html",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/58.jpg",
+   "sha256": "90c8418c66e3ebfc990f5ebeff1a6fbe39775924c83856005b329fefc0a48ddf",
+   "bytes": 37086,
+   "width": 800,
+   "height": 800,
+   "products": [
+    "58: Kérastase Curl Manifesto Crème De Jour Fondamentale Hair Cream"
+   ],
+   "source_page": "https://www.kerastase-usa.com/collections/curl-manifesto/creme-de-jour-fondamentale-hair-cream.html",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
+  },
+  {
+   "file": "assets/products/59.jpg",
+   "sha256": "f8a97766e0b1ce0ed73ad26edbd6e23bb5807d35bf8db073203adef05f3e12c0",
+   "bytes": 46086,
+   "width": 800,
+   "height": 1019,
+   "products": [
+    "59: Moroccanoil Hydrating Shampoo"
+   ],
+   "source_page": "https://ca.moroccanoil.com/products/hydrating-shampoo",
+   "image_origin": "brand's own product page (official site) per CREDITS.txt",
+   "licence_recorded": "none",
+   "rights_status": "not_cleared",
+   "evidence": null,
+   "share_build": "excluded"
   }
  ]
 }
