@@ -2067,4 +2067,5 @@ You are responsible for the accuracy of the data you provide and for keeping you
       'This is not medical advice. For irritation or skin conditions, see a dermatologist.',
   'В каталоге пока нет подходящих средств для этих шагов.':
       'The catalogue has no suitable products for these steps yet.',
+  'остаётся на волосах': 'stays on the hair',
 };

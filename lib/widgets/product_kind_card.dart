@@ -45,6 +45,7 @@ class ProductKindCard extends StatelessWidget {
     v2.ProductForm.lipCare => tr('Уход за губами'),
     v2.ProductForm.shampoo => tr('Шампунь'),
     v2.ProductForm.conditioner => tr('Бальзам-кондиционер'),
+    v2.ProductForm.hairCare => tr('Несмываемый уход для волос'),
     v2.ProductForm.makeup => tr('Макияж'),
     v2.ProductForm.perfume => tr('Парфюмерия'),
     v2.ProductForm.giftSet => tr('Набор'),
@@ -131,7 +132,12 @@ class ProductKindCard extends StatelessWidget {
           if (c.rinseOff != null)
             row(
               tr('Применение'),
-              c.rinseOff! ? tr('смывается') : tr('остаётся на коже'),
+              c.rinseOff!
+                  ? tr('смывается')
+                  // a leave-in hair cream or oil stays on the hair
+                  : form == v2.ProductForm.hairCare
+                  ? tr('остаётся на волосах')
+                  : tr('остаётся на коже'),
             ),
           if (c.purposes.isNotEmpty)
             row(tr('Назначение'), c.purposes.map(purposeLabel).join(', ')),
@@ -148,7 +154,9 @@ class ProductKindCard extends StatelessWidget {
             ),
           if (c.needsReview)
             Text(
-              tr('Тип или назначение не подтверждены: ждёт проверки специалистом.'),
+              tr(
+                'Тип или назначение не подтверждены: ждёт проверки специалистом.',
+              ),
               key: const Key('product-kind-review'),
               style: AppTextStyles.caption.copyWith(color: AppColors.warning),
             ),

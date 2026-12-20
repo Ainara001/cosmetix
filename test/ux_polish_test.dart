@@ -166,7 +166,7 @@ void main() {
         expect(p.shade, isNotNull, reason: p.name);
         expect(p.art, contains('assets/products/'), reason: p.name);
       }
-      expect(all.length, 54);
+      expect(all.length, 59);
     });
   });
 

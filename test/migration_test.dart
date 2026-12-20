@@ -118,9 +118,9 @@ CREATE TABLE reviews (
       (await db.query('products', where: 'id = 6')).single['name'],
       'Мой товар',
     );
-    // the two products of the old database + the 36 catalog products that
+    // the two products of the old database + the 41 catalog products that
     // the later migrations add (they never replace a user's product)
-    expect((await db.query('products')).length, 2 + 36);
+    expect((await db.query('products')).length, 2 + 41);
     expect(
       (await db.query('products', where: 'id = 19')).single['brand'],
       'The Ordinary',
@@ -318,7 +318,7 @@ CREATE TABLE reviews (
           expect(File(art[1]).existsSync(), isTrue, reason: art[1]);
           expect(r['source_url'] as String, startsWith('https://'));
         }
-        expect(real, 53); // + 7 face-care (DB v29) + 6 conditioners (v31)
+        expect(real, 58); // + 7 face-care (DB v29) + 11 hair (v31-32)
       },
     );
   });

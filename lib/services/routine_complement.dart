@@ -72,8 +72,10 @@ class RoutineComplement {
       return switch (form) {
         ProductForm.shampoo => CareStep.shampoo,
         ProductForm.conditioner => CareStep.condition,
-        // a hair oil or treatment that is neither washed nor rinsed off
-        _ => CareStep.hairCare,
+        // a curl cream or hair oil: neither washed nor rinsed off
+        ProductForm.hairCare => CareStep.hairCare,
+        // a hair mask or a name that does not tell: no routine step
+        _ => null,
       };
     }
     if (p.category != 'Уход за лицом') return null;

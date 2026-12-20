@@ -70,3 +70,8 @@ page, the same page the composition was taken from. Resized to at most 800 px;
 52.jpg  Moroccanoil Extra Volume Conditioner   https://ca.moroccanoil.com/products/extra-volume-conditioner
 53.jpg  Kerastase Chroma Absolu Fondant Cica Chroma Conditioner   https://www.kerastase-usa.com/collections/chroma-absolu/fondant-cica-chroma-conditioner.html
 54.jpg  Kerastase Curl Manifesto Fondant Hydratation Essentielle   https://www.kerastase-usa.com/collections/curl-manifesto/fondant-hydratation-essentielle-conditioner.html
+55.jpg  Moroccanoil Curl Enhancing Shampoo   https://ca.moroccanoil.com/products/curl-enhancing-shampoo
+56.jpg  Moroccanoil Curl Defining Cream   https://ca.moroccanoil.com/products/curl-defining-cream
+57.jpg  Kerastase Curl Manifesto Bain Hydratation Douceur Shampoo   https://www.kerastase-usa.com/collections/curl-manifesto/bain-hydration-douceur-shampoo.html
+58.jpg  Kerastase Curl Manifesto Creme De Jour Fondamentale Hair Cream   https://www.kerastase-usa.com/collections/curl-manifesto/creme-de-jour-fondamentale-hair-cream.html
+59.jpg  Moroccanoil Hydrating Shampoo   https://ca.moroccanoil.com/products/hydrating-shampoo

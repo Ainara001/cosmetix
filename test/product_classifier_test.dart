@@ -183,6 +183,7 @@ void main() {
             'perfume',
             'shampoo',
             'conditioner',
+            'hairCare',
             'giftSet',
           ].contains(gForm)) {
         reviewShould++;

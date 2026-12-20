@@ -93,7 +93,7 @@ void main() {
       picks.first.recommendation.reasons.map((r) => r.type),
       contains(MatchReasonType.hairTexture),
     );
-    // only the two conditioners whose makers name curly hair get the reason
+    // only the products whose makers name curly hair get the reason
     final withReason = {
       for (final r in all)
         if (r.reasons.any((m) => m.type == MatchReasonType.hairTexture))
@@ -102,7 +102,87 @@ void main() {
     expect(withReason, {
       'Curl Enhancing Conditioner',
       'Curl Manifesto Fondant Hydratation Essentielle Conditioner',
+      'Curl Enhancing Shampoo',
+      'Curl Defining Cream',
+      'Curl Manifesto Bain Hydratation Douceur Shampoo',
+      'Curl Manifesto Crème De Jour Fondamentale Hair Cream',
     });
+    // the hair routine of a curly profile: a curl shampoo, a curl conditioner
+    final hair = RoutineComplement.routine(RoutineComplement.hair, all);
+    expect(hair.map((k) => k.step), RoutineComplement.hair);
+    for (final k in hair) {
+      expect(
+        k.recommendation.reasons.map((r) => r.type),
+        contains(MatchReasonType.hairTexture),
+        reason: k.product.name,
+      );
+    }
+    // after a curl conditioner: a curl shampoo and a leave-in curl cream
+    final after = RoutineComplement.forProduct(
+      byName(all, 'Curl Enhancing Conditioner'),
+      all,
+    );
+    expect(after.map((k) => k.step), [CareStep.shampoo, CareStep.hairCare]);
+    for (final k in after) {
+      expect(k.product.name, contains('Curl'), reason: k.step.name);
+    }
+  });
+
+  test('a v31 database gets the curl care and the hydrating shampoo', () async {
+    const added = [
+      'Curl Enhancing Shampoo',
+      'Curl Defining Cream',
+      'Curl Manifesto Bain Hydratation Douceur Shampoo',
+      'Curl Manifesto Crème De Jour Fondamentale Hair Cream',
+      'Hydrating Shampoo',
+    ];
+    final dir = await Directory.systemTemp.createTemp('cx_v32');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = '${dir.path}/c.db';
+    final a = DatabaseHelper(path: path);
+    final db = await a.database;
+    final ids = [
+      for (final n in added)
+        (await db.query(
+              'products',
+              columns: ['id'],
+              where: 'name = ?',
+              whereArgs: [n],
+            )).single['id']!
+            as int,
+    ];
+    for (final t in [
+      'product_ingredients',
+      'product_prices',
+      'product_concerns',
+      'product_color_types',
+      'product_traits',
+    ]) {
+      try {
+        await db.delete(t, where: 'product_id IN (${ids.join(',')})');
+      } on DatabaseException {
+        // a table this schema does not have
+      }
+    }
+    await db.delete('products', where: 'id IN (${ids.join(',')})');
+    final before = (await db.query('products')).length;
+    await db.setVersion(31);
+    await a.close();
+
+    final b = DatabaseHelper(path: path);
+    addTearDown(b.close);
+    final db2 = await b.database;
+    expect(await db2.getVersion(), DatabaseHelper.dbVersion);
+    expect((await db2.query('products')).length, before + 5);
+    for (final n in added) {
+      final row = (await db2.query(
+        'products',
+        where: 'name = ?',
+        whereArgs: [n],
+      )).single;
+      expect(row['category'], 'Волосы', reason: n);
+      expect(row['inci_note'], isNotNull, reason: n);
+    }
   });
 
   test('straight hair gets no texture reason at all', () async {
