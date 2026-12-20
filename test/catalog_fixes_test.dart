@@ -33,6 +33,14 @@ void main() {
           // compositions from a maker's page for another country
           'Dercos Anti-Dandruff Shampoo Normal to Oily Hair',
           'Chroma Absolu Bain Riche Chroma Respect Shampoo',
+          // face care of DB v29: the brand's US or international list
+          'Wonder Releaf Centella Cream Unscented',
+          'Daily Purifying Treatment Toner',
+          'Soondy Centella Asiatica Essence',
+          '345 Relief Cream',
+          'Atobarrier 365 Cream',
+          'Dual Barrier Creamy Toner',
+          'PDRN Pink Collagen Capsule Cream',
         ]),
       );
     },
@@ -72,7 +80,7 @@ void main() {
     expect(row['name'], newName); // the same row: favourites and cart stay
     expect((await db2.query('products')).length, count); // nothing added
     final notes = await db2.query('products', where: 'inci_note IS NOT NULL');
-    expect(notes, hasLength(5));
+    expect(notes, hasLength(12));
     await b.close();
   });
 }

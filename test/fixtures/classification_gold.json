@@ -1,5 +1,5 @@
 {
- "comment": "Hand labels of the 37 real products of the catalog, made by the developer from product knowledge, NOT by a dermatologist or the manufacturer. They are the reference for the precision/recall of the classifier, not a proof of correctness: a specialist must review them. purposes = acceptable MAIN purposes (empty: outside the taxonomy, the classifier should send the product to review, or it is not skincare). key_actives = ingredient groups the product is known for.",
+ "comment": "Hand labels of the 37 real products of the catalog, made by the developer from product knowledge, NOT by a dermatologist or the manufacturer. They are the reference for the precision/recall of the classifier, not a proof of correctness: a specialist must review them. purposes = acceptable MAIN purposes (empty: outside the taxonomy, the classifier should send the product to review, or it is not skincare). key_actives = ingredient groups the product is known for. The 7 face-care products of DB v29 (2026-12-20) are labelled the same way, from the purposes their makers state.",
  "products": {
   "Super Slim Waterproof Mascara": {
    "form": "makeup",
@@ -312,6 +312,91 @@
    "rinse_off": true,
    "purposes": [],
    "key_actives": []
+  },
+  "Wonder Releaf Centella Cream Unscented": {
+   "form": "cream",
+   "rinse_off": false,
+   "purposes": [
+    "soothing",
+    "barrierRepair"
+   ],
+   "key_actives": [
+    "centella",
+    "ceramide"
+   ]
+  },
+  "Daily Purifying Treatment Toner": {
+   "form": "toner",
+   "rinse_off": false,
+   "purposes": [
+    "exfoliation",
+    "acneCare"
+   ],
+   "key_actives": [
+    "salicylic",
+    "glycolic",
+    "pha",
+    "centella"
+   ]
+  },
+  "Soondy Centella Asiatica Essence": {
+   "form": "essence",
+   "rinse_off": false,
+   "purposes": [
+    "soothing"
+   ],
+   "key_actives": [
+    "centella"
+   ]
+  },
+  "345 Relief Cream": {
+   "form": "cream",
+   "rinse_off": false,
+   "purposes": [
+    "soothing",
+    "acneCare"
+   ],
+   "key_actives": [
+    "niacinamide",
+    "panthenol",
+    "centella"
+   ]
+  },
+  "Atobarrier 365 Cream": {
+   "form": "cream",
+   "rinse_off": false,
+   "purposes": [
+    "barrierRepair",
+    "hydration"
+   ],
+   "key_actives": [
+    "ceramide",
+    "squalane"
+   ]
+  },
+  "Dual Barrier Creamy Toner": {
+   "form": "toner",
+   "rinse_off": false,
+   "purposes": [
+    "barrierRepair",
+    "hydration"
+   ],
+   "key_actives": [
+    "ceramide",
+    "panthenol"
+   ]
+  },
+  "PDRN Pink Collagen Capsule Cream": {
+   "form": "cream",
+   "rinse_off": false,
+   "purposes": [
+    "hydration",
+    "brightening"
+   ],
+   "key_actives": [
+    "niacinamide",
+    "hyaluronic"
+   ]
   }
  }
 }

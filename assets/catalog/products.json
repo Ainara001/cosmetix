@@ -1814,6 +1814,297 @@
   "added_in_db_version": 27,
   "country": null,
   "country_source": null
+ },
+ {
+  "brand": "Purito",
+  "name": "Wonder Releaf Centella Cream Unscented",
+  "category": "Уход за лицом",
+  "zone": "Лицо",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "cream",
+  "color": 4293915628,
+  "description": "Крем без отдушки с экстрактом центеллы, церамидом NP и скваланом: по словам производителя, успокаивает чувствительную кожу и поддерживает её барьер.",
+  "natural_percent": 0,
+  "inci": "Water, Caprylic/Capric Triglyceride, Macadamia Ternifolia Seed Oil, Squalane, Butylene Glycol, Cetearyl Alcohol, Glycerin, Centella Asiatica Extract(29,891ppm), Niacinamide, 1,2-Hexanediol, Potassium Cetyl Phosphate, Ceramide NP, Madecassic Acid, Asiaticoside, Asiatic Acid, Behenic Acid, Betaine, Tromethamine, Butyrospermum Parkii (Shea) Butter, Hydrogenated Lecithin, Palmitic Acid, Stearic Acid, Caprylyl Glycol, Candida Bombicola/Glucose/Methyl Rapeseedate Ferment, Carbomer, Xanthan Gum, Hydroxyethylcellulose, Oryza Sativa (Rice) Germ Oil, Cocos Nucifera (Coconut) Oil, Sodium Carbomer, Adenosine, Phytosphingosine, Myristic Acid, Arachidic Acid, Tremella Fuciformis (Mushroom) Extract, Perilla Ocymoides Seed Extract, Sodium Hyaluronate, Beta-Glucan",
+  "source_url": "https://purito.com/product/wonder-releaf-centella-cream-unscented/",
+  "inci_note": "Состав с международного сайта бренда. Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   2,
+   12,
+   13
+  ],
+  "traits": {
+   "skin_types": [
+    "sensitive"
+   ],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [
+    "sensitivity"
+   ],
+   "tags": [
+    "soothing",
+    "fragrance_free"
+   ]
+  },
+  "added_in_db_version": 29,
+  "country": null,
+  "country_source": null
+ },
+ {
+  "brand": "AXIS-Y",
+  "name": "Daily Purifying Treatment Toner",
+  "category": "Уход за лицом",
+  "zone": "Лицо",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "bottle",
+  "color": 4293587694,
+  "description": "Тонер с AHA, PHA, 0,5% салициловой кислоты (BHA) и центеллой: по словам производителя, мягко отшелушивает и очищает поры. В составе есть масла лаванды и чайного дерева.",
+  "natural_percent": 0,
+  "inci": "Water, Centella Asiatica Leaf Water, Butylene Glycol, Propanediol, Aloe Barbadensis Leaf Water, Glycerin, Gluconolactone, 1,2-Hexanediol, Glycolic Acid, Betaine, Chlorphenesin, Ethylhexylglycerin, PEG-60 Hydrogenated Castor Oil, Sodium Citrate, Arginine, Centella Asiatica Extract, Salicylic Acid, Sodium Hyaluronate, Carbomer, Dimethyl Sulfone, Melaleuca Alternifolia (Tea Tree) Extract, Hieracium Umbellatum Extract, Aloe Barbadensis Leaf Extract, Laminaria Japonica Extract, Dioscorea Japonica Root Extract, Ulmus Davidiana Root Extract, Viola Mandshurica Flower Extract, Lavandula Angustifolia (Lavender) Oil, Linalool, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Illicium Verum (Anise) Fruit Extract, Citrus Paradisi (Grapefruit) Fruit Extract, Nelumbium Speciosum Flower Extract, Paeonia Suffruticosa Root Extract, Scutellaria Baicalensis Root Extract, Salvia Officinalis (Sage) Leaf Extract, Houttuynia Cordata Extract, Saccharum Officinarum (Sugarcane) Extract, Rheum Palmatum Root Extract, Artemisia Princeps Extract, Panax Ginseng Root Extract",
+  "source_url": "https://www.axis-y.com/products/daily-purifying-treatment-toner",
+  "inci_note": "Состав с международного сайта бренда. Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   2,
+   4,
+   13
+  ],
+  "traits": {
+   "skin_types": [
+    "oily",
+    "combination"
+   ],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [
+    "acne"
+   ],
+   "tags": [
+    "oil_control",
+    "fragrance"
+   ]
+  },
+  "added_in_db_version": 29,
+  "country": null,
+  "country_source": null
+ },
+ {
+  "brand": "Mixsoon",
+  "name": "Soondy Centella Asiatica Essence",
+  "category": "Уход за лицом",
+  "zone": "Лицо",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "bottle",
+  "color": 4294046958,
+  "description": "Эссенция из трёх компонентов с экстрактом центеллы: по словам производителя, для чувствительной и раздражённой кожи.",
+  "natural_percent": 0,
+  "inci": "Water/Aqua, Butylene Glycol, Centella Asiatica Extract",
+  "source_url": "https://mixsoon.us/products/mixsoon-soondy-centella-essence-100ml",
+  "inci_note": "Состав с сайта бренда для США. Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1
+  ],
+  "traits": {
+   "skin_types": [
+    "sensitive"
+   ],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [
+    "sensitivity"
+   ],
+   "tags": [
+    "soothing",
+    "fragrance_free"
+   ]
+  },
+  "added_in_db_version": 29,
+  "country": null,
+  "country_source": null
+ },
+ {
+  "brand": "Dr.Althea",
+  "name": "345 Relief Cream",
+  "category": "Уход за лицом",
+  "zone": "Лицо",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "cream",
+  "color": 4294373104,
+  "description": "Лёгкий крем с ниацинамидом, пантенолом, центеллой и резвератролом: по словам производителя, для кожи, склонной к акне, и чувствительной кожи после высыпаний.",
+  "natural_percent": 0,
+  "inci": "Aqua (Water), Melaleuca Alternifolia (Tea Tree) Leaf Water, Propanediol, Glycerin, 1,2-Hexanediol, Hydrogenated Polydecene, Vinyl Dimethicone, C14-22 Alcohols, Niacinamide, Caprylic/Capric Triglyceride, Panthenol, Dicaprylyl Carbonate, Butylene Glycol, Ammonium Acryloyldimethyltaurate/Vp Copolymer, Caprylyl Methicone, Polymethylsilsesquioxane, C12-20 Alkyl Glucoside, Hydroxyacetophenone, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Polyquaternium-51, Ethylhexylglycerin, Tromethamine, Sodium Hyaluronate, Sodium Stearoyl Glutamate, Coptis Japonica Root Extract, Centella Asiatica Leaf Water, Beta-Glucan, Resveratrol, Hydrolyzed Hyaluronic Acid, Camellia Sinensis Leaf Water, Tocopherol, Madecassoside, Sodium Dna, Centella Asiatica Extract, Ceramide Np, Tannic Acid, Disodium Edta, Sodium Phytate",
+  "source_url": "https://doctoraltheaglobal.com/products/345-relief-cream",
+  "inci_note": "Состав с международного сайта бренда. Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   2,
+   3,
+   12,
+   13
+  ],
+  "traits": {
+   "skin_types": [
+    "sensitive",
+    "combination"
+   ],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [
+    "acne",
+    "sensitivity"
+   ],
+   "tags": [
+    "soothing",
+    "fragrance_free"
+   ]
+  },
+  "added_in_db_version": 29,
+  "country": null,
+  "country_source": null
+ },
+ {
+  "brand": "Aestura",
+  "name": "Atobarrier 365 Cream",
+  "category": "Уход за лицом",
+  "zone": "Лицо",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "cream",
+  "color": 4293849590,
+  "description": "Крем с церамидом NP, холестерином и скваланом: по словам производителя, для сухой, очень сухой и чувствительной кожи с ослабленным барьером.",
+  "natural_percent": 0,
+  "inci": "WATER / AQUA / EAU, BUTYLENE GLYCOL, GLYCERIN, BUTYLENE GLYCOL DICAPRYLATE/ DICAPRATE, CETYL ETHYLHEXANOATE, SQUALANE, PENTAERYTHRITYL TETRAISOSTEARATE, DICAPRYLYL CARBONATE, BEHENYL ALCOHOL, DIMETHICONE, HYDROXYPROPYL BISPALMITAMIDE MEA, STEARIC ACID, BETAINE, MANNITOL, C14-22 ALCOHOLS, PALMITIC ACID, HYDROXYPROPYL BISLAURAMIDE MEA, ARACHIDYL ALCOHOL, CHOLESTEROL, POLYACRYLATE-13, C12-20 ALKYL GLUCOSIDE, ALLANTOIN, ARACHIDYL GLUCOSIDE, NIACINAMIDE, CERAMIDE NP, GLYCERYL CAPRYLATE, ETHYLHEXYLGLYCERIN, HYDROGENATED POLYISOBUTENE, CARBOMER, TROMETHAMINE, DIMETHICONOL, POLYGLYCERYL-10 LAURATE, HYDROGENATED LECITHIN, ETHYLHEXYL PALMITATE, ACRYLATES / AMMONIUM METHACRYLATE COPOLYMER, SORBITAN ISOSTEARATE, SILICA, PHYTOSPHINGOSINE, SPHINGOLIPIDS, ARACHIDIC ACID, TOCOPHEROL, OLEIC ACID",
+  "source_url": "https://int.aestura.com/products/atobarrier365-cream",
+  "inci_note": "Состав с международного сайта бренда. Там же написано, что крем содержит «менее 1% синтетической отдушки», хотя в списке состава отдушки нет. Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   2,
+   3,
+   7,
+   12
+  ],
+  "traits": {
+   "skin_types": [
+    "dry",
+    "sensitive"
+   ],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [
+    "dryness",
+    "sensitivity"
+   ],
+   "tags": [
+    "hydrating"
+   ]
+  },
+  "added_in_db_version": 29,
+  "country": null,
+  "country_source": null
+ },
+ {
+  "brand": "Celimax",
+  "name": "Dual Barrier Creamy Toner",
+  "category": "Уход за лицом",
+  "zone": "Лицо",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "bottle",
+  "color": 4294242794,
+  "description": "Кремовый тонер с пятью церамидами, пантенолом и аллантоином: по словам производителя, увлажняет и укрепляет барьер кожи.",
+  "natural_percent": 0,
+  "inci": "Water, Dipropylene Glycol, Glycerin, Glycereth-26, 1,2-Hexanediol, Dipentaerythrityl Hexa C5-9 Acid Esters, Panthenol, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Macadamia Integrifolia Seed Oil, Caprylic/Capric Triglyceride, Styrene/VP Copolymer, Phenyl Trimethicone, Ethylhexylglycerin, Phytosteryl/Octyldodecyl Lauroyl Glutamate, Allantoin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Tromethamine, Hydrogenated Lecithin, Disodium EDTA, Sodium Hyaluronate, Sorbitan Isostearate, Heptasodium Hexacarboxymethyl Dipeptide-12, Sorbic Acid, Glyceryl Stearate, Phytosphingosine, Ceramide NP, 2,3-Butanediol, Tocopherol, Ceramide NS, Ceramide AS, Ceramide AP, Cholesterol, Ceramide EOP",
+  "source_url": "https://celimax.us/products/celimax-dual-barrier-creamy-toner",
+  "inci_note": "Состав с сайта бренда для США. Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   2,
+   3,
+   13
+  ],
+  "traits": {
+   "skin_types": [
+    "dry",
+    "sensitive"
+   ],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [
+    "dryness"
+   ],
+   "tags": [
+    "hydrating",
+    "fragrance_free"
+   ]
+  },
+  "added_in_db_version": 29,
+  "country": null,
+  "country_source": null
+ },
+ {
+  "brand": "Medicube",
+  "name": "PDRN Pink Collagen Capsule Cream",
+  "category": "Уход за лицом",
+  "zone": "Лицо",
+  "price": 0,
+  "old_price": null,
+  "in_stock": true,
+  "art": "cream",
+  "color": 4294502638,
+  "description": "Крем с розовыми капсулами, ниацинамидом, гиалуроновой кислотой и натриевой солью ДНК (PDRN из лосося): по словам производителя, увлажняет и выравнивает тон кожи.",
+  "natural_percent": 0,
+  "inci": "Water, Glycerin, Niacinamide, Methylpropanediol, Propanediol, 1,2-Hexanediol, Dipropylene Glycol, Caprylic/Capric Triglyceride, Butylene Glycol, Glycereth-26, Arginine, Carbomer, Cetearyl Alcohol, Cetearyl Olivate, Ethylhexyl Palmitate, Sorbitan Olivate, Squalane, Ammonium Acryloyldimethyltaurate/VP Copolymer, Simethicone, Ethylhexylglycerin, Lithospermum Erythrorhizon Root Extract, Adenosine, Helianthus Annuus (Sunflower) Seed Oil, Polyacrylate-13, Sodium DNA, Disodium EDTA, Polyisobutene, Glyceryl Stearate, Hydrolyzed Sclerotium Gum, Pyrus Communis (Pear) Fruit Extract, Alkanna Tinctoria Root Extract, Rosa Damascena Flower Water, Iris Florentina Root Extract, Polysorbate 20, Cucumis Melo (Melon) Fruit Extract, Sorbitan Isostearate, Hedera Helix (Ivy) Leaf/Stem Extract, Glutathione, Sodium Hyaluronate, Octyldodecanol, Salmon Egg Extract, Hydroxypropyltrimonium Hyaluronate, Tocopherol, Hydrogenated Lecithin, Ceramide NP, Cyanocobalamin, Thioctic Acid, Sodium Acetylated Hyaluronate, Hydrolyzed Collagen Extract, Hydrolyzed Hyaluronic Acid, Acetyl Hexapeptide-8, Copper Tripeptide-1, Caprylyl Glycol, Hyaluronic Acid, Palmitoyl Pentapeptide-4, Palmitoyl Hexapeptide-12, Sodium Hyaluronate Crosspolymer, Hydrolyzed Sodium Hyaluronate, Potassium Hyaluronate",
+  "source_url": "https://medicube.us/products/pdrn-pink-collagen-capsule-cream",
+  "inci_note": "Состав с сайта бренда для США. Состав на упаковке для Казахстана может отличаться.",
+  "featured": false,
+  "trending": false,
+  "ingredients": [
+   1,
+   2,
+   3,
+   12,
+   13
+  ],
+  "traits": {
+   "skin_types": [],
+   "color_types": [],
+   "undertones": [],
+   "concerns": [
+    "dryness",
+    "pigmentation"
+   ],
+   "tags": [
+    "hydrating",
+    "brightening"
+   ]
+  },
+  "added_in_db_version": 29,
+  "country": null,
+  "country_source": null
  }
  ]
 }
